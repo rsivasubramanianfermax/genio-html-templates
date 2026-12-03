@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omnia Login and Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reference column with a sticky contents strip; tables carry the detail, status pills carry the state. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5b6676;
+  --line: #d8dde5;
+  --accent: #1f5f8b;
+  --accent-soft: #e4eef6;
+  --ok: #1d7a4c;  --ok-soft: #e1f2e8;
+  --view: #4b5bb5; --view-soft: #e8eaf8;
+  --gap: #a8590b; --gap-soft: #fbeedd;
+  --no: #a2322a;  --no-soft: #f8e4e1;
+  --font-display: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+    --accent: #7fb6de; --accent-soft: #1b2c3b;
+    --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+    --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+  --accent: #7fb6de; --accent-soft: #1b2c3b;
+  --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+  --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 36px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+code { font-family: var(--font-mono); font-size: 0.8em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+header { display: grid; gap: 14px; }
+.lede { font-size: 18px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fact { background: var(--surface); padding: 12px 16px; display: grid; gap: 2px; }
+.fact .k { font-size: 12.5px; color: var(--muted); }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 4px; overflow-x: auto; }
+nav.toc a { white-space: nowrap; text-decoration: none; color: var(--fg); font-size: 14px; padding: 5px 10px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+
+section { display: grid; gap: 16px; scroll-margin-top: 70px; }
+.head { display: grid; gap: 8px; border-top: 3px solid var(--fg); padding-top: 14px; }
+
+/* hierarchy ladder */
+.ladder { display: grid; gap: 8px; }
+.rung { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.rung.hq { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.lvl { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 2px; }
+.rung.hq .lvl { color: var(--accent); }
+.rung h3 { font-size: 16px; }
+.rung p { font-size: 14.5px; color: var(--muted); }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); color: var(--muted); font-size: 13px; width: 36px; font-variant-numeric: tabular-nums; }
+td small { color: var(--muted); display: block; margin-top: 2px; }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.p-ok { color: var(--ok); background: var(--ok-soft); }
+.p-view { color: var(--view); background: var(--view-soft); }
+.p-gap { color: var(--gap); background: var(--gap-soft); }
+.p-no { color: var(--no); background: var(--no-soft); }
+.key { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; color: var(--muted); }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* capability cards */
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.area-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.area ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14.5px; }
+.codes { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+
+.limits { display: grid; gap: 10px; }
+.limit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--no); border-radius: 0 10px 10px 0; padding: 12px 16px; }
+.limit p { font-size: 14.5px; color: var(--muted); }
+
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.rules li { max-width: 72ch; }
+
+.callout { background: var(--gap-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.callout ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+footer { color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+@media (max-width: 520px) {
+  .rung { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+.wrap h3 + .tbl, .wrap h3 + .areas, .wrap h3 + p, .wrap h3 + .rules, .wrap h3 + .limits { margin-top: -6px; }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Omnia · module reference · QA</span>
+    <h1>Login, sign-up and onboarding in Omnia</h1>
+    <p class="lede">How every kind of user gets an account, signs in, stays signed in, recovers a password and moves between condos. Every rule, limit and message below is taken from the Omnia backend code, so QA can test against it directly.</p>
+    <div class="facts">
+      <div class="fact"><span class="k">Login code (OTP)</span><span class="v">6 digits · 5 min · 5 tries</span></div>
+      <div class="fact"><span class="k">Account lockout</span><span class="v">5 failures → 15 min</span></div>
+      <div class="fact"><span class="k">Session</span><span class="v">15 min access · 7-day refresh</span></div>
+      <div class="fact"><span class="k">Activation link</span><span class="v">Valid 24 hours</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#where">Who signs in where</a>
+    <a href="#accounts">How accounts start</a>
+    <a href="#signup">Resident sign-up</a>
+    <a href="#approval">Office approval</a>
+    <a href="#login">Login</a>
+    <a href="#refused">Login refusals</a>
+    <a href="#sessions">Sessions</a>
+    <a href="#passwords">Passwords and PIN</a>
+    <a href="#condos">Add and switch condo</a>
+    <a href="#migrated">Migrated residents</a>
+    <a href="#tests">Test scenarios</a>
+  </nav>
+
+  <!-- WHERE -->
+  <section id="where">
+    <div class="head">
+      <span class="eyebrow">1</span>
+      <h2>Who signs in where</h2>
+      <p>Each app tells the server which app it is. The server refuses an account that does not belong in that app before any session is created, with the same "email or password doesn't match" message as a wrong password, so the response never reveals which app an account belongs to.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>App</th><th>Who may sign in</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Admin portal</td><td>HQ, Distributor, Installer (and their staff)</td><td>L1 to L3 only.</td></tr>
+        <tr><td>PM portal</td><td>Property Manager, Condo Staff</td><td>Condo Staff use the PM portal; their permissions decide the menu.</td></tr>
+        <tr><td>Security app</td><td>Security Guard</td><td>A Property Manager cannot open the guard's app, and a guard cannot open the PM portal.</td></tr>
+        <tr><td>Resident app</td><td>Residents (owner, owner not staying, tenant, partial tenant, occupant)</td><td>A Property Manager signing in to the resident app is refused today. This is marked in the code as not yet confirmed with Fermax.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ACCOUNTS -->
+  <section id="accounts">
+    <div class="head">
+      <span class="eyebrow">2</span>
+      <h2>How each kind of account starts</h2>
+      <p>Nobody can create an account above resident level for themselves. Each tier is created by the tier above it.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Account</th><th>Created by</th><th>How the person gets in</th></tr></thead>
+      <tbody>
+        <tr><td>HQ staff</td><td>HQ</td><td rowspan="1">Invitation email with an activation link (valid 24 hours). The account stays "pending activation" until the password is set.</td></tr>
+        <tr><td>Distributor admin and staff</td><td>HQ / the distributor</td><td>Invitation email. The tier above can resend the invitation or reset the password.</td></tr>
+        <tr><td>Installer admin and backend users</td><td>Distributor / the installer</td><td>Invitation email.</td></tr>
+        <tr><td>Property Manager</td><td>Installer (when setting up the condo)</td><td>Invitation email, on by default. An email that already has an Omnia account is reused and linked to the condo.</td></tr>
+        <tr><td>Condo Staff, Security Guard</td><td>Property Manager (Data Setup → Staff)</td><td>Invitation email.</td></tr>
+        <tr><td>Resident, self sign-up</td><td>The resident, then approved by the office</td><td>Activation email sent on approval (see sections 3 and 4).</td></tr>
+        <tr><td>Resident, unit CSV import</td><td>Installer</td><td>Welcome email, unless the import was run with emails off; then the office invites them later from Manage Users.</td></tr>
+        <tr><td>Resident added by the office</td><td>Property Manager (Units → residents)</td><td>Invitation email.</td></tr>
+        <tr><td>Resident migrated from iPlus</td><td>Migration</td><td>No password is brought across. First sign-in is by one-time code (section 10).</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signup">
+    <div class="head">
+      <span class="eyebrow">3</span>
+      <h2>Resident sign-up</h2>
+      <p>In the resident app. Sign-up only records a request; <b>no account exists until the office approves it</b>. Until then nothing appears in the condo switcher.</p>
+    </div>
+    <ol class="rules">
+      <li><b>Choose the country.</b> Narrows the property search, because one name can belong to buildings in several countries.</li>
+      <li><b>Search for the property.</b> At least 2 characters; up to 20 results.</li>
+      <li><b>Pick the block, then the unit.</b> The unit must be in that block.</li>
+      <li><b>Pick how they live there:</b> owner, owner not staying, tenant, partial tenant or occupant.</li>
+      <li><b>Upload proof of residence, if the condo asks for it for that resident type.</b> JPG, PNG, WebP or PDF, up to 5 MB. The file type is checked from its content, not its name.</li>
+      <li><b>Enter their details</b> and submit.</li>
+      <li><b>See the confirmation:</b> "Your registration has been sent to the management office. You will receive an email once it has been reviewed."</li>
+    </ol>
+
+    <h3>Sign-up fields</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules</th></tr></thead>
+      <tbody>
+        <tr><td>First name</td><td><span class="pill p-ok">Required</span></td><td>Up to 100 characters.</td></tr>
+        <tr><td>Surname</td><td><span class="pill p-ok">Required</span></td><td>Up to 100 characters.</td></tr>
+        <tr><td>Country dial code</td><td><span class="pill p-ok">Required</span></td><td>From the country list, e.g. +65.</td></tr>
+        <tr><td>Phone number</td><td><span class="pill p-ok">Required</span></td><td>4 to 15 digits.</td></tr>
+        <tr><td>Email</td><td><span class="pill p-ok">Required</span></td><td>Becomes the login. One email = one account.</td></tr>
+        <tr><td>Property, block, unit</td><td><span class="pill p-ok">Required</span></td><td>Must agree with each other.</td></tr>
+        <tr><td>Resident type</td><td><span class="pill p-ok">Required</span></td><td>Owner, owner not staying, tenant, partial tenant, occupant.</td></tr>
+        <tr><td>Proof of residence</td><td>Depends on condo</td><td>Required when the condo's Residency Verification asks this resident type for a document.</td></tr>
+        <tr><td>Country, gender</td><td>Optional</td><td></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>When sign-up is refused</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Situation</th><th>Result</th><th>What the person should do</th></tr></thead>
+      <tbody>
+        <tr><td>Email already has an account</td><td>Refused, code <code>ACCOUNT_EXISTS</code></td><td>Sign in and use Add Condo. This includes someone the office removed from their unit.</td></tr>
+        <tr><td>Email already has a request waiting</td><td>Refused, code <code>SIGNUP_PENDING</code></td><td>Wait for the office's email.</td></tr>
+        <tr><td>Property, block and unit don't match, or one doesn't exist</td><td>Refused (400)</td><td>Pick again.</td></tr>
+        <tr><td>Unit is full (maximum users per unit reached)</td><td>Refused with the condo's own message</td><td>Contact the office.</td></tr>
+        <tr><td>Proof required but missing</td><td>Refused (400)</td><td>Upload the document.</td></tr>
+        <tr><td>Proof file wrong type or too large</td><td>Refused (415 / 413)</td><td>Use JPG, PNG, WebP or PDF up to 5 MB.</td></tr>
+      </tbody>
+    </table></div>
+    <p>A previously <b>rejected</b> request is no bar: the person may apply again for the same unit.</p>
+  </section>
+
+  <!-- APPROVAL -->
+  <section id="approval">
+    <div class="head">
+      <span class="eyebrow">4</span>
+      <h2>Office approval and activation</h2>
+      <p>PM portal → Approval. The office has three queues.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Queue</th><th>What the office can do</th></tr></thead>
+      <tbody>
+        <tr><td>Sign-up requests</td><td>List, open, export as CSV, add a profile picture, approve or reject. Add Condo requests are also decided here.</td></tr>
+        <tr><td>Add Condo requests</td><td>Existing residents asking to join another unit. Now decided through the sign-up queue; the separate route is being retired.</td></tr>
+        <tr><td>Unit users</td><td>List, open, export as CSV, edit, mark one or many users inactive.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="limits">
+      <div class="limit"><h3>Approving a sign-up creates the account</h3><p>The login, profile, resident role and condo membership are all created at this moment. An activation email goes out with a link (valid 24 hours) that sets the first password, which also proves the email belongs to them. The app then shows: "Your registration has been approved. Check your email to set your password and sign in."</p></div>
+      <div class="limit"><h3>Rejecting needs a reason</h3><p>The reason is emailed to the applicant. They may apply again once it is resolved.</p></div>
+      <div class="limit"><h3>Two approvers, one request</h3><p>A request already decided is refused (409) rather than silently re-run, so the second approver is told what happened.</p></div>
+      <div class="limit"><h3>Every decision is recorded</h3><p>Who acted, what they decided, why and when, in a history that cannot be edited.</p></div>
+      <div class="limit"><h3>Auto-approval</h3><p>If the condo has "auto-approve resident sign-up" switched on, the request is approved without the office.</p></div>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login">
+    <div class="head">
+      <span class="eyebrow">5</span>
+      <h2>Login</h2>
+      <p>Email and password, then a one-time code for some users.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Who</th><th>After the password</th></tr></thead>
+      <tbody>
+        <tr><td>Residents</td><td><b>Always</b> a one-time code.</td></tr>
+        <tr><td>Installer's backend users</td><td><b>Always</b> a one-time code.</td></tr>
+        <tr><td>Property Manager, Condo Staff, Security Guard</td><td>A one-time code <b>only if</b> their condo has two-factor sign-in switched on.</td></tr>
+        <tr><td>HQ, Distributor, the installer admin itself</td><td>Signed in straight away.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>The one-time code</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Length</td><td>6 digits</td></tr>
+        <tr><td>Valid for</td><td>5 minutes</td></tr>
+        <tr><td>Wrong tries allowed</td><td>5. After that the code is retired; start again from the password.</td></tr>
+        <tr><td>Resend</td><td>Once a minute (or the interval set in the condo's 2FA policy). Resending replaces the old code but does <b>not</b> reset the 5 tries.</td></tr>
+        <tr><td>Delivered by</td><td>SMS if the condo has the SMS module and the person has a reachable number; otherwise email.</td></tr>
+        <tr><td>Error codes</td><td><code>OTP_INVALID</code> (retype) · <code>OTP_EXPIRED</code> and <code>OTP_ATTEMPTS_EXHAUSTED</code> (get a new code) · <code>OTP_RESEND_TOO_SOON</code> · <code>OTP_RESEND_LIMIT</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Other login rules</h3>
+    <ol class="rules">
+      <li><b>One device at a time.</b> Completing a login ends any other session for that account. For residents this happens when the code is verified, so an unused code leaves the existing session alone.</li>
+      <li><b>Remember me</b> keeps the session across browser restarts.</li>
+      <li><b>Rate limit:</b> 10 login attempts a minute from one IP address, then <code>RATE_LIMITED</code> with the seconds to wait.</li>
+      <li><b>Account lockout:</b> 5 wrong passwords in a row lock the account for 15 minutes; even the right password is refused during the lock. The condo's 2FA policy can change the number of tries and the lock time, or keep the account locked until the office unblocks it.</li>
+      <li><b>The same message for every credential failure:</b> unknown email, wrong password and wrong app all read "The email or password doesn't match our records", so the response never reveals which emails are registered.</li>
+    </ol>
+  </section>
+
+  <!-- REFUSED -->
+  <section id="refused">
+    <div class="head">
+      <span class="eyebrow">6</span>
+      <h2>Why a correct password can still be refused</h2>
+      <p>Checked at every login and every session refresh, from the top of the hierarchy down. The message names the highest thing that is closed.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Situation</th><th>Message shown</th></tr></thead>
+      <tbody>
+        <tr><td>Locked after failed attempts</td><td>"Your account has been temporarily locked due to 5 consecutive failed login attempts…" (<code>ACCOUNT_LOCKED</code>, with time left)</td></tr>
+        <tr><td>Sign-up still waiting for the office</td><td>"Your resident sign-up request is still with the management office. You will receive an email once it has been reviewed."</td></tr>
+        <tr><td>Account not yet activated</td><td>"Account is not active"</td></tr>
+        <tr><td>Resident deactivated at this property</td><td>"Your access to this property has been deactivated. Please contact the management office."</td></tr>
+        <tr><td>Account suspended by the tier above</td><td>"Your account has been suspended. Please contact … for further assistance." (names who can reverse it; <code>ACCOUNT_SUSPENDED</code>)</td></tr>
+        <tr><td>Distributor or installer company suspended</td><td>"Your organisation's account has been suspended. Please contact your administrator."</td></tr>
+        <tr><td>Condo set to inactive</td><td>"This condo is inactive. Please contact your administrator."</td></tr>
+        <tr><td>Subscription end date passed (condo, installer or distributor)</td><td>"Your subscription has expired. Please contact your administrator."</td></tr>
+        <tr><td>Subscription start date still ahead</td><td>"Your subscription has not started yet. Please contact your administrator."</td></tr>
+        <tr><td>Idle longer than the condo's force-logout time</td><td><code>SESSION_IDLE</code>: sign in again</td></tr>
+        <tr><td>Resident with no approved home yet</td><td><code>NO_ACTIVE_HOME</code>: wait for approval or use Add Condo</td></tr>
+      </tbody>
+    </table></div>
+    <p>Suspending a distributor or installer, or letting its subscription lapse, blocks everyone underneath it. Renewing the subscription reopens access with nothing else to undo.</p>
+  </section>
+
+  <!-- SESSIONS -->
+  <section id="sessions">
+    <div class="head">
+      <span class="eyebrow">7</span>
+      <h2>Sessions</h2>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Rule</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Access token</td><td>Valid 15 minutes; renewed silently with the refresh token.</td></tr>
+        <tr><td>Refresh token</td><td>Valid 7 days, held in a secure cookie. A new one is issued on every refresh.</td></tr>
+        <tr><td>Stolen-token protection</td><td>Reusing an old refresh token is treated as theft: every session for that account ends.</td></tr>
+        <tr><td>App identity on refresh</td><td>The app must send the same identity on refresh as at login, so a person who is a Property Manager in one condo and a resident in another stays in the right portal.</td></tr>
+        <tr><td>Logout</td><td>Ends this session, or every session if requested. Logging out twice is not an error.</td></tr>
+        <tr><td>Force logout</td><td>If the condo's security policy is on, idle sessions end after the set minutes (separately for web and mobile).</td></tr>
+        <tr><td>Password change or reset</td><td>Ends every session for the account.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- PASSWORDS -->
+  <section id="passwords">
+    <div class="head">
+      <span class="eyebrow">8</span>
+      <h2>Passwords and PIN</h2>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Topic</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Minimum length</td><td>8 characters.</td></tr>
+        <tr><td>Complex passwords (condo policy)</td><td>When on: three of upper case, lower case, number, special character.</td></tr>
+        <tr><td>Force password reset (condo policy)</td><td>When on: passwords expire after the staff or resident period, with a warning first; the last 12 passwords cannot be reused.</td></tr>
+        <tr><td>Same password again</td><td>A reset to the same password as before is refused.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Forgot password</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Where</th><th>How it works</th></tr></thead>
+      <tbody>
+        <tr><td>Admin and PM portals</td><td>A single-use link is emailed, valid 30 minutes. The screen answers the same way whether or not the email is registered.</td></tr>
+        <tr><td>Resident app</td><td>A 6-digit code by SMS or email (same rules as the login code). After the code is accepted, the person has 30 minutes to set the new password. An unregistered email is told it is not found, because the app would otherwise wait for a code that never comes.</td></tr>
+        <tr><td>Both</td><td>A reset code cannot be used to sign in, and a login code cannot be used to reset. Completing a reset ends every session. A reset also activates an account still "pending activation", but never reopens a suspended or deactivated one.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Other password actions</h3>
+    <ol class="rules">
+      <li><b>Change password</b> (signed in): needs the current password, so a stolen session alone cannot take over the account.</li>
+      <li><b>Force Update</b>: an installer can require a user to set new credentials. The user requests a code to their own email, enters it with a new password (condo rules apply), and must sign in again. The email itself is never changed.</li>
+      <li><b>PIN</b>: a 6-digit PIN for door actions, set or changed by entering the account <b>password</b>. Stored hashed; changing it does not end sessions.</li>
+    </ol>
+  </section>
+
+  <!-- CONDOS -->
+  <section id="condos">
+    <div class="head">
+      <span class="eyebrow">9</span>
+      <h2>Add Condo and Switch Condo</h2>
+      <p>One person can belong to several condos and several units, with one account.</p>
+    </div>
+    <h3>Add Condo (residents only)</h3>
+    <ol class="rules">
+      <li>Search the property, pick block, unit and resident type; upload proof if that condo asks for it.</li>
+      <li>The request is pending; the condo does not appear in the switcher until the office approves.</li>
+      <li>If the condo auto-approves, the answer is immediate and the condo appears at once.</li>
+      <li>Asking twice is refused (409) with a message saying whether it is waiting or already active.</li>
+      <li>A unit the person was removed from, marked inactive in, or turned down for can be requested again. This is how a resident removed from their last unit gets back in.</li>
+      <li>Property Managers cannot use Add Condo; their condos are assigned by the tier above.</li>
+    </ol>
+    <h3>Switch Condo</h3>
+    <ol class="rules">
+      <li>Returns a new session for the chosen condo; the app reloads everything for that condo.</li>
+      <li>The person stays signed in on their other devices.</li>
+      <li>A condo the person is not an active member of is refused (403).</li>
+      <li>For several units in one condo, the person picks the unit; otherwise the primary unit opens. The last unit used opens at the next sign-in.</li>
+      <li>A resident with no approved home yet cannot switch; once approved, the app refreshes the session to pick it up.</li>
+    </ol>
+  </section>
+
+  <!-- MIGRATED -->
+  <section id="migrated">
+    <div class="head">
+      <span class="eyebrow">10</span>
+      <h2>Residents migrated from iPlus</h2>
+    </div>
+    <ol class="rules">
+      <li><b>No iPlus password or PIN is migrated.</b> The migrated login has an unusable password, so the first sign-in is by one-time code to the resident's email.</li>
+      <li><b>A resident with a placeholder (dummy) email in iPlus gets a profile but no login</b>, because there is nowhere to send a code. The office must correct the email before that resident can sign in.</li>
+      <li><b>An email already used by another account is not given a second login.</b> The migration ledger records why each resident did or did not get a login.</li>
+      <li>Confirm with DP exactly which app screen migrated residents use for their first sign-in, so the communication to residents matches it.</li>
+    </ol>
+  </section>
+
+  <!-- TESTS -->
+  <section id="tests">
+    <div class="head">
+      <span class="eyebrow">11</span>
+      <h2>Test scenarios</h2>
+      <p>A starting checklist for QA. Each line is one test case; expected results come from the sections above.</p>
+    </div>
+    <div class="areas">
+      <div class="area"><h3>Sign-up</h3><ul>
+        <li>Sign up as each resident type</li>
+        <li>Search with 1 character (no search) and 2+ characters</li>
+        <li>Unit from a different block is refused</li>
+        <li>Proof required: missing, wrong type (rename an HTML file to .pdf), over 5 MB</li>
+        <li>Existing email → ACCOUNT_EXISTS; pending email → SIGNUP_PENDING</li>
+        <li>Full unit is refused with the condo's message</li>
+        <li>Re-apply after rejection succeeds</li>
+        <li>Login before approval shows the "still with the office" message</li>
+      </ul></div>
+      <div class="area"><h3>Approval and activation</h3><ul>
+        <li>Approve: activation email arrives; link sets the password</li>
+        <li>Activation link after 24 hours is refused</li>
+        <li>Reject without a reason is refused; with a reason the email arrives</li>
+        <li>Two approvers decide the same request: second gets 409</li>
+        <li>Auto-approve condo: sign-up goes straight through</li>
+        <li>Mark unit user inactive (single and bulk) → their login is refused</li>
+      </ul></div>
+      <div class="area"><h3>Login and OTP</h3><ul>
+        <li>Each role in each app: allowed / refused with the generic message</li>
+        <li>Resident always gets a code; PM gets one only with condo 2FA on</li>
+        <li>Wrong code 5 times → code retired</li>
+        <li>Code after 5 minutes → OTP_EXPIRED</li>
+        <li>Resend within 60 s → OTP_RESEND_TOO_SOON; resend does not reset tries</li>
+        <li>Code by SMS vs email depending on the condo's SMS module</li>
+        <li>5 wrong passwords → locked 15 min; right password refused during lock</li>
+        <li>11 attempts in a minute from one IP → RATE_LIMITED</li>
+        <li>Login on a second device ends the first session</li>
+      </ul></div>
+      <div class="area"><h3>Refusals</h3><ul>
+        <li>Suspend the distributor → everyone below is refused</li>
+        <li>Condo inactive; condo subscription expired; subscription not started</li>
+        <li>Renew the subscription → access returns without other changes</li>
+        <li>Condo force-logout: idle past the limit → SESSION_IDLE</li>
+      </ul></div>
+      <div class="area"><h3>Passwords</h3><ul>
+        <li>Password under 8 characters refused</li>
+        <li>Complex-password policy on: weak password refused</li>
+        <li>Forgot password on portal for an unregistered email: same response as registered</li>
+        <li>Forgot password in app: code → 30-minute window → new password; all sessions end</li>
+        <li>Reset to the same password refused; reset link used twice refused</li>
+        <li>Forgot password cannot reopen a suspended account</li>
+        <li>Force Update flow ends with a fresh sign-in</li>
+        <li>Set PIN with wrong account password refused</li>
+      </ul></div>
+      <div class="area"><h3>Sessions and condos</h3><ul>
+        <li>Access token expires after 15 min and renews silently</li>
+        <li>Reusing an old refresh token ends all sessions</li>
+        <li>PM who is also a resident elsewhere stays in the PM portal after refresh</li>
+        <li>Add Condo twice → 409; rejoin after removal works</li>
+        <li>Switch to a condo you don't belong to → 403</li>
+        <li>Switch between two units in one condo</li>
+        <li>Migrated resident: first sign-in by code; dummy-email resident has no login</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Traced from the genio360-backend code: <code>auth/auth.controller.ts</code>, <code>auth/auth.service.ts</code>, <code>auth/dto/*</code>, <code>libs/auth/client-audience.ts</code>, <code>common/activation-token.ts</code>, the approval and Switch Condo controllers in <code>switch-condo/</code>, and <code>migration/resident-migrator.ts</code>.</span>
+    <span>Messages are quoted from the backend. The apps may word some of them differently on screen.</span>
+  </footer>
+</div>
+
+</body>
+</html>
