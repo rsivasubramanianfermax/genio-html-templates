@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omnia Distributor Role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reference column with a sticky contents strip; tables carry the detail, status pills carry the state. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5b6676;
+  --line: #d8dde5;
+  --accent: #1f5f8b;
+  --accent-soft: #e4eef6;
+  --ok: #1d7a4c;  --ok-soft: #e1f2e8;
+  --view: #4b5bb5; --view-soft: #e8eaf8;
+  --gap: #a8590b; --gap-soft: #fbeedd;
+  --no: #a2322a;  --no-soft: #f8e4e1;
+  --font-display: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+    --accent: #7fb6de; --accent-soft: #1b2c3b;
+    --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+    --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+  --accent: #7fb6de; --accent-soft: #1b2c3b;
+  --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+  --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 36px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+code { font-family: var(--font-mono); font-size: 0.8em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+header { display: grid; gap: 14px; }
+.lede { font-size: 18px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fact { background: var(--surface); padding: 12px 16px; display: grid; gap: 2px; }
+.fact .k { font-size: 12.5px; color: var(--muted); }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 4px; overflow-x: auto; }
+nav.toc a { white-space: nowrap; text-decoration: none; color: var(--fg); font-size: 14px; padding: 5px 10px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+
+section { display: grid; gap: 16px; scroll-margin-top: 70px; }
+.head { display: grid; gap: 8px; border-top: 3px solid var(--fg); padding-top: 14px; }
+
+/* hierarchy ladder */
+.ladder { display: grid; gap: 8px; }
+.rung { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.rung.hq { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.lvl { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 2px; }
+.rung.hq .lvl { color: var(--accent); }
+.rung h3 { font-size: 16px; }
+.rung p { font-size: 14.5px; color: var(--muted); }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); color: var(--muted); font-size: 13px; width: 36px; font-variant-numeric: tabular-nums; }
+td small { color: var(--muted); display: block; margin-top: 2px; }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.p-ok { color: var(--ok); background: var(--ok-soft); }
+.p-view { color: var(--view); background: var(--view-soft); }
+.p-gap { color: var(--gap); background: var(--gap-soft); }
+.p-no { color: var(--no); background: var(--no-soft); }
+.key { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; color: var(--muted); }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* capability cards */
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.area-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.area ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14.5px; }
+.codes { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+
+.limits { display: grid; gap: 10px; }
+.limit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--no); border-radius: 0 10px 10px 0; padding: 12px 16px; }
+.limit p { font-size: 14.5px; color: var(--muted); }
+
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.rules li { max-width: 72ch; }
+
+.callout { background: var(--gap-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.callout ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+footer { color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+@media (max-width: 520px) {
+  .rung { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Omnia · roles and permissions reference</span>
+    <h1>The Distributor role in Omnia</h1>
+    <p class="lede">A distributor runs one part of the Fermax network, such as Fermax APAC. It onboards and manages its installers, decides which of the modules HQ gave it each installer may use, and manages MeetMe licences in its area. It sees the condos its installers build, but does not build them, and it cannot see residents' personal data.</p>
+    <div class="facts">
+      <div class="fact"><span class="k">Role name</span><span class="v">Distributor Admin</span></div>
+      <div class="fact"><span class="k">Role code · level</span><span class="v"><code>distributor_admin</code> · L2</span></div>
+      <div class="fact"><span class="k">Console menu</span><span class="v">12 screens</span></div>
+      <div class="fact"><span class="k">Default permissions</span><span class="v">45</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#hierarchy">Where it sits</a>
+    <a href="#console">Distributor console</a>
+    <a href="#can">What it can do</a>
+    <a href="#only">Its own actions</a>
+    <a href="#cannot">What it cannot do</a>
+    <a href="#rules">How the rules work</a>
+  </nav>
+
+  <section id="hierarchy">
+    <div class="head">
+      <span class="eyebrow">1</span>
+      <h2>Where the distributor sits</h2>
+      <p>Each tier creates and manages the tier directly below it, and only views its own level and further down.</p>
+    </div>
+    <div class="ladder">
+      <div class="rung"><span class="lvl">L1</span><div><h3>HQ (Fermax global)</h3><p>Creates the distributor, sets its subscription and decides which modules it may sell.</p></div></div>
+      <div class="rung hq"><span class="lvl">L2</span><div><h3>Distributor (e.g. Fermax APAC)</h3><p>Creates and manages installers, enables modules for them, manages MeetMe licences, oversees the condos below.</p></div></div>
+      <div class="rung"><span class="lvl">L3</span><div><h3>Installer (e.g. FAP)</h3><p>Builds condos, blocks and units, sets up intercom and access control.</p></div></div>
+      <div class="rung"><span class="lvl">L4</span><div><h3>Property management</h3><p>Runs day-to-day condo operations.</p></div></div>
+      <div class="rung"><span class="lvl">—</span><div><h3>Residents</h3><p>Use the mobile app.</p></div></div>
+    </div>
+    <p>A distributor only ever sees its own part of the network: its own installers, and the condos those installers built. Another distributor's installers and condos are invisible to it.</p>
+  </section>
+
+  <section id="console">
+    <div class="head">
+      <span class="eyebrow">2</span>
+      <h2>The distributor console, screen by screen</h2>
+      <p>The 12 menu items a distributor admin with the full default grant sees. The menu is built from permissions, so a distributor staff member with fewer permissions sees fewer screens.</p>
+    </div>
+    <div class="key">
+      <span><span class="pill p-ok">Manage</span> can create or change</span>
+      <span><span class="pill p-view">View only</span> can look, not change</span>
+      <span><span class="pill p-gap">No backend yet</span> menu item exists, no API behind it</span>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>Screen</th><th>What the distributor does there</th><th>Access</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>Dashboard</td><td>Totals for its installers, properties, users and assigned MeetMe licences, plus monthly licence usage.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">2</td><td>Installer Management</td><td>Create installers, edit them, activate or deactivate them, preview and confirm deletion, reset an installer admin's password, resend the invitation, export the list.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">3</td><td>Property Management</td><td>See the condos and blocks its installers have built.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">4</td><td>Staff &amp; Internal Roles</td><td>Add and edit the distributor's own staff accounts, and deactivate them. Staff are never deleted.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">5</td><td>Module Enablement</td><td>Choose which of the modules HQ assigned to it each installer may use.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">6</td><td>Roles &amp; Permissions</td><td>Create and edit roles for its own staff. These roles belong to this distributor only.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">7</td><td>Unit Visibility</td><td>See units in its condos, without resident details.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">8</td><td>Reports &amp; Analytics</td><td>Reports for its part of the network.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">9</td><td>MeetMe Licences</td><td>See unit licences and change a licence's password or validity.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">10</td><td>Document Library</td><td>Publish documents to its installers and manage them.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">11</td><td>Audit Trail &amp; Compliance</td><td>Who did what, and when.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+          <tr><td class="n">12</td><td>Escalated Temp Access</td><td>Temporary, approved access beyond the normal role.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="can">
+    <div class="head">
+      <span class="eyebrow">3</span>
+      <h2>What the distributor can do, by area</h2>
+      <p>The full default permission grant for <code>distributor_admin</code>, grouped by business area.</p>
+    </div>
+    <div class="areas">
+      <div class="area">
+        <div class="area-top"><h3>Installers</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Full create, edit and delete of installer companies</li><li>Manages installer admin logins: password reset and invitations</li></ul>
+        <div class="codes">hierarchy:installer: read · create · update · delete · credentials · datasetup:company: read · create · update · delete</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Own distributor profile</h3><span class="pill p-view">View only</span></div>
+        <ul><li>Sees its own distributor record</li><li>Changes to it, including subscription, are made by HQ</li></ul>
+        <div class="codes">hierarchy:distributor:read</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Condos, blocks, units</h3><span class="pill p-view">View only</span></div>
+        <ul><li>Sees every condo, block and unit its installers built</li><li>Cannot create or change them</li></ul>
+        <div class="codes">datasetup:condo:read · hierarchy:block:read · hierarchy:unit:read · datasetup:unit:read</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Modules</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Passes modules down to its installers</li><li>Can only pass on what HQ assigned to it</li></ul>
+        <div class="codes">module_config:assignment:update</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Staff and roles</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Adds and edits its own staff; deactivates rather than deletes</li><li>Creates roles that only exist inside this distributor</li></ul>
+        <div class="codes">identity:user: read · create · update · identity:role: read · create · update · delete</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>MeetMe licences</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Sees unit licences in its area</li><li>Changes a licence's password or validity</li></ul>
+        <div class="codes">license:meetme: read · update</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Intercom and panels</h3><span class="pill p-view">View only</span></div>
+        <ul><li>Oversight of panels and intercom server settings</li><li>Setup is the installer's job</li></ul>
+        <div class="codes">hardware:panel:read · hardware:server-setting:read</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Content for installers</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Document Library: publish and manage documents</li><li>Wall: posts to installers and chat blocks</li></ul>
+        <div class="codes">document:library:* · wall:installer_post:* · wall:chat_block: read · create · delete</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Reports and dashboard</h3><span class="pill p-view">View only</span></div>
+        <ul><li>Dashboard and analytics for its area</li><li>Read rights on audit and temp access, whose screens are not built yet</li></ul>
+        <div class="codes">dashboard:global:read · report:analytics:read · report:audit:read · identity:temp_access:read</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Every account</h3><span class="pill p-ok">Own data</span></div>
+        <ul><li>View and edit own profile</li><li>Raise support tickets; see emergency contacts</li></ul>
+        <div class="codes">identity:me: read · update · support:ticket:create · support:emergency_contact:read</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="only">
+    <div class="head">
+      <span class="eyebrow">4</span>
+      <h2>Actions that belong to the distributor</h2>
+      <p>HQ can open some of these screens, but only the distributor holds the permissions to make the change. No installer or property manager can reach them.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Area</th><th>Action</th><th>API route (under <code>/api/core/v1</code>)</th></tr></thead>
+        <tbody>
+          <tr><td>Installers</td><td>Create an installer</td><td><code>POST admin/hierarchy/installers</code></td></tr>
+          <tr><td>Installers</td><td>Edit, change status, preview deletion, delete</td><td><code>PATCH …/:id · PATCH …/:id/status · GET …/:id/deletion-preview · DELETE …/:id</code></td></tr>
+          <tr><td>Installers</td><td>Reset admin password, resend invitation</td><td><code>POST …/:id/reset-password · …/:id/resend-invitation</code></td></tr>
+          <tr><td>Installer companies</td><td>Create, edit and delete the installer company record</td><td><code>admin/data-setup/companies</code></td></tr>
+          <tr><td>Modules</td><td>Enable modules for each installer</td><td><code>admin/module-config</code> (enablement)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cannot">
+    <div class="head">
+      <span class="eyebrow">5</span>
+      <h2>What the distributor cannot do, by design</h2>
+      <p>Several of these rights are actively removed from the distributor even if someone tries to add them.</p>
+    </div>
+    <div class="limits">
+      <div class="limit"><h3>No access to residents' personal data</h3><p>The distributor holds no resident permissions. It sees units, never the people in them.</p></div>
+      <div class="limit"><h3>Cannot create or change condos</h3><p>Condo create, update and delete are explicitly revoked. The installer provisions the site and its structure.</p></div>
+      <div class="limit"><h3>Cannot change its own distributor record or subscription</h3><p>Creating, editing, deleting distributors and setting their subscriptions are HQ-only actions.</p></div>
+      <div class="limit"><h3>Cannot delete its staff</h3><p>Distributor staff are deactivated, never deleted. The delete right is explicitly revoked.</p></div>
+      <div class="limit"><h3>Cannot manage regions or the module catalogue</h3><p>Regions and the list of modules that exist are HQ's. The distributor only passes on modules it has been given.</p></div>
+      <div class="limit"><h3>Cannot set up intercom or panels</h3><p>It can look at panels and server settings; configuring them is the installer's job.</p></div>
+      <div class="limit"><h3>Cannot see other distributors</h3><p>Lists are filtered to the distributor's own region and its own installers.</p></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="head">
+      <span class="eyebrow">6</span>
+      <h2>How the permission rules work for a distributor</h2>
+    </div>
+    <ol class="rules">
+      <li><b>The menu follows permissions.</b> Distributor staff with fewer permissions see fewer screens. Custom roles made by the distributor use the same distributor menu.</li>
+      <li><b>Being allowed to change something includes seeing it.</b> On the distributor console, any create, update or delete right automatically brings the matching read right.</li>
+      <li><b>Its roles are private to it.</b> Roles a distributor creates are tied to that distributor and cannot be seen or used by another one.</li>
+      <li><b>Modules flow down.</b> HQ assigns modules to the distributor, the distributor enables them for installers, and installers switch them on for condos.</li>
+      <li><b>Subscriptions cascade.</b> If HQ lets the distributor's subscription lapse, login is blocked for the distributor and everyone below it.</li>
+      <li><b>Deactivating a role takes effect immediately.</b> The person falls back to their other roles rather than being locked out.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Traced from the genio360-backend code: the role seed (<code>tools/seed/seed-rbac.ts</code>), the console menu (<code>identity/navigation.config.ts</code>), role resolution (<code>common/rbac/membership-role.ts</code>) and the hierarchy, data-setup and module-config routes.</span>
+    <span>The permission count is the default seed. A live environment may differ if roles were edited on the Roles &amp; Permissions screen.</span>
+  </footer>
+</div>
+
+</body>
+</html>
