@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omnia Condo Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reference column with a sticky contents strip; tables carry the detail, status pills carry the state. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5b6676;
+  --line: #d8dde5;
+  --accent: #1f5f8b;
+  --accent-soft: #e4eef6;
+  --ok: #1d7a4c;  --ok-soft: #e1f2e8;
+  --view: #4b5bb5; --view-soft: #e8eaf8;
+  --gap: #a8590b; --gap-soft: #fbeedd;
+  --no: #a2322a;  --no-soft: #f8e4e1;
+  --font-display: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+    --accent: #7fb6de; --accent-soft: #1b2c3b;
+    --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+    --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+  --accent: #7fb6de; --accent-soft: #1b2c3b;
+  --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+  --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 36px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+code { font-family: var(--font-mono); font-size: 0.8em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+header { display: grid; gap: 14px; }
+.lede { font-size: 18px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fact { background: var(--surface); padding: 12px 16px; display: grid; gap: 2px; }
+.fact .k { font-size: 12.5px; color: var(--muted); }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 4px; overflow-x: auto; }
+nav.toc a { white-space: nowrap; text-decoration: none; color: var(--fg); font-size: 14px; padding: 5px 10px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+
+section { display: grid; gap: 16px; scroll-margin-top: 70px; }
+.head { display: grid; gap: 8px; border-top: 3px solid var(--fg); padding-top: 14px; }
+
+/* hierarchy ladder */
+.ladder { display: grid; gap: 8px; }
+.rung { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.rung.hq { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.lvl { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 2px; }
+.rung.hq .lvl { color: var(--accent); }
+.rung h3 { font-size: 16px; }
+.rung p { font-size: 14.5px; color: var(--muted); }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); color: var(--muted); font-size: 13px; width: 36px; font-variant-numeric: tabular-nums; }
+td small { color: var(--muted); display: block; margin-top: 2px; }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.p-ok { color: var(--ok); background: var(--ok-soft); }
+.p-view { color: var(--view); background: var(--view-soft); }
+.p-gap { color: var(--gap); background: var(--gap-soft); }
+.p-no { color: var(--no); background: var(--no-soft); }
+.key { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; color: var(--muted); }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* capability cards */
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.area-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.area ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14.5px; }
+.codes { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+
+.limits { display: grid; gap: 10px; }
+.limit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--no); border-radius: 0 10px 10px 0; padding: 12px 16px; }
+.limit p { font-size: 14.5px; color: var(--muted); }
+
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.rules li { max-width: 72ch; }
+
+.callout { background: var(--gap-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.callout ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+footer { color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+@media (max-width: 520px) {
+  .rung { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+.wrap h3 + .tbl, .wrap h3 + .areas, .wrap h3 + p, .wrap h3 + .rules, .wrap h3 + .limits { margin-top: -6px; }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Omnia · installer runbook</span>
+    <h1>Setting up a condo in Omnia</h1>
+    <p class="lede">Every step an installer takes to bring a new condominium onto Omnia, from creating the condo record to handing it over to the property management office. Each field, rule and limit below is taken from the Omnia backend code.</p>
+    <div class="facts">
+      <div class="fact"><span class="k">Who does it</span><span class="v">Installer Admin (L3) only</span></div>
+      <div class="fact"><span class="k">Required to create</span><span class="v">Condo name · installer company</span></div>
+      <div class="fact"><span class="k">Unit upload</span><span class="v">CSV, 63 columns, max 5 MB</span></div>
+      <div class="fact"><span class="k">Steps</span><span class="v">10, then handover</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#overview">Overview</a>
+    <a href="#before">Before you start</a>
+    <a href="#create">1 Create</a>
+    <a href="#units">2 Blocks &amp; units</a>
+    <a href="#pm">3 Property manager</a>
+    <a href="#settings">4 Settings</a>
+    <a href="#intercom">5 Intercom</a>
+    <a href="#access">6 Access control</a>
+    <a href="#facilities">7 Facilities &amp; payments</a>
+    <a href="#modules-setup">8 Other modules</a>
+    <a href="#roles">9 Roles</a>
+    <a href="#handover">10 Handover</a>
+    <a href="#rules">Rules</a>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="head">
+      <span class="eyebrow">At a glance</span>
+      <h2>The setup sequence</h2>
+      <p>Steps 1 and 2 must come first and in this order: blocks and units hang off the condo, and everything later (panels, licences, mappings) hangs off the units. Steps 4 to 9 can be done in any order, but only for modules switched on in step 1.</p>
+    </div>
+    <div class="ladder">
+      <div class="rung hq"><span class="lvl">1</span><div><h3>Create the condo</h3><p>Name, address, contact, subscription, security policy, storage, integration codes, and the module checklist.</p></div></div>
+      <div class="rung hq"><span class="lvl">2</span><div><h3>Load blocks, floors and units</h3><p>Upload the unit CSV (preview first), or add blocks and units by hand.</p></div></div>
+      <div class="rung"><span class="lvl">3</span><div><h3>Create the Property Manager</h3><p>The office account that will run the condo, with an invitation email.</p></div></div>
+      <div class="rung"><span class="lvl">4</span><div><h3>Condo settings</h3><p>QR and face recognition, notices defaults, labels, season vehicles, feedback escalation, online-form alerts, residency verification.</p></div></div>
+      <div class="rung"><span class="lvl">5</span><div><h3>Intercom</h3><p>MeetMe server settings, MEET panels with their unit mapping, and each unit's MeetMe licence.</p></div></div>
+      <div class="rung"><span class="lvl">6</span><div><h3>Access control</h3><p>MEET access and face recognition, Virtual Buttons, Micro Engine and EPS, common access groups, door codes.</p></div></div>
+      <div class="rung"><span class="lvl">7</span><div><h3>Facilities and payments</h3><p>Facilities and their rules, payment settings, wallet token packages.</p></div></div>
+      <div class="rung"><span class="lvl">8</span><div><h3>Other modules</h3><p>Smart Home, IP cameras, visitor settings, online forms, neighbourhood chat.</p></div></div>
+      <div class="rung"><span class="lvl">9</span><div><h3>Roles for this condo</h3><p>What each staff role and each resident type may do in this condo; backend users.</p></div></div>
+      <div class="rung"><span class="lvl">10</span><div><h3>Hand over</h3><p>Check everything, send the resident invitations, and pass the condo to the office.</p></div></div>
+    </div>
+  </section>
+
+  <!-- BEFORE -->
+  <section id="before">
+    <div class="head">
+      <span class="eyebrow">Step 0</span>
+      <h2>Before you start</h2>
+      <p>Collect these first. Missing any of them stops the setup part-way.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>What you need</th><th>Why</th><th>Who provides it</th></tr></thead>
+        <tbody>
+          <tr><td>The installer company exists under the distributor</td><td>A condo must belong to an installer company in your scope, or creation fails with "not found".</td><td>Distributor</td></tr>
+          <tr><td>Modules enabled for your installer company</td><td>A condo can only be given modules your installer already holds. Modules HQ has closed to new sales cannot be added.</td><td>Distributor (from what HQ assigned)</td></tr>
+          <tr><td>Condo name, address, map coordinates, time zone</td><td>The time zone decides how door schedules and access windows are read on site.</td><td>Project team</td></tr>
+          <tr><td>Facility code (Micro Engine prefix), if Micro Engine is used</td><td>1–3 letters or digits, unique in the region. Devices are addressed by it, so a duplicate would route to the wrong building.</td><td>Project / A&amp;A team</td></tr>
+          <tr><td>CRM project code</td><td>Must match the CRM exactly, including upper and lower case. A different case is treated as a different project.</td><td>SRM / CRM</td></tr>
+          <tr><td>Subscription start and end dates</td><td>When the subscription ends, nobody in the condo can log in.</td><td>Sales / contract</td></tr>
+          <tr><td>Unit list as a CSV in the iPlus export format</td><td>Loads blocks, floors, units and optionally residents in one go.</td><td>Project team / developer</td></tr>
+          <tr><td>Property Manager's name, email and phone with country code</td><td>Creates the office account and sends its invitation.</td><td>Managing agent</td></tr>
+          <tr><td>MEET panel IDs, panel types and door layouts</td><td>Each panel's SIP/MQTT ID must be unique; it is what residents dial.</td><td>Site installation team</td></tr>
+          <tr><td>MeetMe licence for each unit</td><td>Residents receive intercom calls through the unit's licence.</td><td>Fermax HQ (licence allocation)</td></tr>
+          <tr><td>Panel firmware versions</td><td>Face model 7 works only on panels with firmware 3.71 or newer. A condo with older panels must stay on model 6.</td><td>Site installation team</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section id="create">
+    <div class="head">
+      <span class="eyebrow">Step 1</span>
+      <h2>Create the condo</h2>
+      <p>Installer console → Condos → Create. Only the installer level can create a condo; HQ and distributors can only view it. The condo and its module checklist are saved together: if the checklist is refused, no condo is created.</p>
+    </div>
+
+    <h3>Identity</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules and meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Condo name</td><td><span class="pill p-ok">Required</span></td><td>2–100 characters. Leading and trailing spaces are removed.</td></tr>
+        <tr><td>Installer company</td><td><span class="pill p-ok">Required</span></td><td>The installer company the condo belongs to. Must be in your scope. Can be changed later to move the condo.</td></tr>
+        <tr><td>Code</td><td>Optional</td><td>2–50 letters, digits, hyphens or underscores, unique in the region. Made from the name if left blank. <b>Set once; it cannot be changed later</b>, because integrations store it.</td></tr>
+        <tr><td>Status</td><td>Optional</td><td>Active (default) or inactive.</td></tr>
+        <tr><td>Developer</td><td>Optional</td><td>The developer the condo is attributed to.</td></tr>
+        <tr><td>Package type</td><td>Optional</td><td>Fermax-hosted or self-hosted: who runs the on-site systems.</td></tr>
+        <tr><td>Zone</td><td>Optional</td><td>Zone name, e.g. Central Region. Stored as text.</td></tr>
+        <tr><td>Name in URL</td><td>Optional</td><td>The condo's public web address, e.g. orchard-residences. Can change without breaking integrations.</td></tr>
+        <tr><td>Display condo name in web</td><td>Optional</td><td>On by default. Off hides the condo name in the office portal header.</td></tr>
+        <tr><td>Licence number</td><td>Optional</td><td>The MCST number, e.g. MCST-45872.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Location and size</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules and meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Address, city, postal code, country</td><td>Optional</td><td>The building's own address. Country as a two-letter code, e.g. SG.</td></tr>
+        <tr><td>Latitude, longitude</td><td>Optional</td><td>Decimal degrees with up to 7 decimals, e.g. 1.2792700 and 103.8509400.</td></tr>
+        <tr><td>Time zone</td><td>Optional</td><td>IANA name, e.g. Asia/Singapore. Drives how schedules and access windows are interpreted on site.</td></tr>
+        <tr><td>Currency</td><td>Optional</td><td>e.g. SGD.</td></tr>
+        <tr><td>Number of units, blocks, floors</td><td>Optional</td><td>Planned size of the development.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Subscription and contact</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules and meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Subscription start and end date</td><td>Optional</td><td>After the end date, logins for this condo are blocked until it is renewed.</td></tr>
+        <tr><td>Contact name, email, phone</td><td>Optional</td><td>The management office contact, usually not at the building itself. Phone is free text with its country prefix.</td></tr>
+        <tr><td>Contact address, city, postcode, country</td><td>Optional</td><td>The office's address.</td></tr>
+        <tr><td>Account deletion contact</td><td>Optional</td><td>Where residents' account-deletion requests go, e.g. privacy@….</td></tr>
+        <tr><td>BCC support</td><td>Optional</td><td>Off by default. Copies Genio360 support on account-deletion notifications.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Residents and sign-up</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules and meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Maximum users per unit</td><td>Optional</td><td>How many resident logins one unit may have.</td></tr>
+        <tr><td>Message when the limit is reached</td><td>Optional</td><td>e.g. "Maximum-occupancy limit reached for this unit. Please contact the Management Office."</td></tr>
+        <tr><td>Auto-approve resident sign-up</td><td>Optional</td><td>Off by default. On lets a sign-up through without the office approving it.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Security policy</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Policy</th><th>Default</th><th>Settings behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Two-factor sign-in (one-time code)</td><td>Off</td><td>Wrong attempts before block: 5 (1–20) · code resends allowed: 3 (0–20) · seconds between resends: 60 · minutes blocked: 15 · or stay blocked until the office unblocks</td></tr>
+        <tr><td>Force logout after inactivity</td><td>Off</td><td>Separate minutes for web and for mobile (up to 7 days)</td></tr>
+        <tr><td>Complex passwords</td><td>Off</td><td>Three of: upper case, lower case, number, special character</td></tr>
+        <tr><td>Force password reset</td><td>Off</td><td>Separate period for staff and for residents (in months or days), warning days before expiry; the last 12 passwords cannot be reused</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Storage, handover and terms</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules and meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Condo storage quota</td><td>Optional</td><td>For the whole condo, with a unit such as GB.</td></tr>
+        <tr><td>Unit storage quota</td><td>Optional</td><td>For a single unit.</td></tr>
+        <tr><td>Maximum video size</td><td>Optional</td><td>Upload limit in MB, 1–2048.</td></tr>
+        <tr><td>Weekly days off</td><td>Optional</td><td>Weekdays the office is closed, as ISO day numbers (6 = Saturday, 7 = Sunday).</td></tr>
+        <tr><td>Handover days off</td><td>Optional</td><td>Weekdays on which key handovers are not scheduled.</td></tr>
+        <tr><td>Custom terms</td><td>Optional</td><td>Rich-text house rules residents agree to, up to 16,000 characters.</td></tr>
+        <tr><td>Notes</td><td>Optional</td><td>Internal notes for whoever configures the condo. Never shown to residents.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Integration codes</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules and meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Facility code</td><td>Optional</td><td>Micro Engine hardware prefix, 1–3 letters or digits, e.g. A1. Unique in the region.</td></tr>
+        <tr><td>CRM project code</td><td>Optional</td><td>Exactly as in the CRM, e.g. GENIO360_CONDO_01. Case-sensitive.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Module checklist</h3>
+    <p>Tick the modules this condo will run. You can only tick modules your installer company holds. Left empty, the condo starts with no modules, and the matching screens stay hidden for the office and the app. The catalogue includes:</p>
+    <div class="areas">
+      <div class="area"><h3>Intercom and access</h3><div class="codes">INTERCOM_CALL · DOORBELL · FACIAL_RECOGNITION · AC_DIGITAL_QR · AC_CARD_MANAGEMENT · AC_VISITOR_QR_ME · AC_ME_VISITOR_PIN · AC_FACILITIES_ME · VIRTUAL_BUTTONS_ME · CAMERA_VIEWER · IP_CAMERA · SECURITY_GUARD · MEETME_LICENCE_RENEWAL</div></div>
+      <div class="area"><h3>Residents and community</h3><div class="codes">VISITOR_MANAGEMENT · WALL_NOTICES · NEIGHBOURHOOD_CHAT · DIRECTORY · DOCUMENTS · ONLINE_FORM · SURVEY · EAGM · GENERAL_FEEDBACK · SERVICE_REQUEST · INBOX · NOTIFICATIONS · EMERGENCY_CONTACT · BUY_SELL · CAMPAIGN</div></div>
+      <div class="area"><h3>Facilities and services</h3><div class="codes">FACILITIES · FACILITIES_ME_ENERGY · FACILITY_ORIENTATION · CAR_WASHING_BAY · PACKAGES · KEY_COLLECTION · HOME_SERVICES · SMART_HOME · SMART_HOME_JOURNEY · ENERGY_MONITORING · HEALTH_READS · NEXT_BUS_LTA</div></div>
+      <div class="area"><h3>Vehicles and payments</h3><div class="codes">VEHICLE · BICYCLE · VEHICLE_LPR_HIKVISION · EPS_SEASON_PARKING_ME · EPS_SEASON_PARKING_VHF · WALLET · STRIPE · PAYNOW_OCBC · PAYLAH_DBS · MCST</div></div>
+    </div>
+
+    <h3>What can stop the condo being created</h3>
+    <div class="limits">
+      <div class="limit"><h3>Code or facility code already used in this region</h3><p>Rejected as a conflict. Choose another code; for the facility code, check which building already has it.</p></div>
+      <div class="limit"><h3>Installer company not in your scope</h3><p>Reported as "not found". Ask the distributor to check the company.</p></div>
+      <div class="limit"><h3>Module checklist refused</h3><p>A module your installer does not hold, an unknown or retired module, or one HQ has closed to new assignments. Nothing is saved.</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="units">
+    <div class="head">
+      <span class="eyebrow">Step 2</span>
+      <h2>Load blocks, floors and units</h2>
+      <p>The fastest route is the unit CSV. It uses the same columns iPlus exports, so a file from iPlus imports as it is. Blocks can also be added by hand first, and single units added one at a time.</p>
+    </div>
+
+    <h3>Uploading the unit CSV</h3>
+    <ol class="rules">
+      <li><b>Download the template or use an iPlus export.</b> Column headings are matched ignoring case, spaces and underscores, so "Unit Name", "unit_name" and "UNIT NAME" are the same column. Keep the iPlus column order.</li>
+      <li><b>Only block name and unit name are required.</b> Every other cell may be blank. Blank means "not set", not zero.</li>
+      <li><b>Preview first.</b> Run the upload as a preview (dry run). Nothing is written; you see every error by row and column, and how many units would be created and how many updated.</li>
+      <li><b>Decide on welcome emails.</b> By default, residents in the file get their invitation email straight away. Turn this off to set a building up quietly months before handover; accounts are still created, and residents are invited later from Manage Users. An invitation sent too early cannot be taken back.</li>
+      <li><b>Upload for real.</b> The upload is all or nothing: if any row fails, nothing is saved and every problem is listed at once.</li>
+    </ol>
+    <div class="limits">
+      <div class="limit"><h3>Blocks are created for you</h3><p>A block named in the file that does not exist yet is created. Existing blocks are reused, so uploading again does not duplicate them.</p></div>
+      <div class="limit"><h3>Uploading again overwrites units</h3><p>A unit that already exists under the same name is rewritten from the file. A blank cell clears that field. Never upload a half-filled file over a finished condo.</p></div>
+      <div class="limit"><h3>Size limit</h3><p>The file must be a CSV of 5 MB or less, sent under the field name "file".</p></div>
+    </div>
+
+    <h3>The 63 CSV columns</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Group</th><th>Columns</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Building</td><td>block_name · block_sort_order · block_prefix · floor_name · floor_sort_order · stack_name · stack_sort_order</td><td>block_name is required. Prefixes feed QR generation.</td></tr>
+        <tr><td>Unit</td><td>unit_name · unit_sort_order · Unit Type · Drawing · Floor Plan · Floor Plan Image</td><td>unit_name is required, e.g. #01-05. Letters, digits, #, / or hyphen.</td></tr>
+        <tr><td>Fees and voting</td><td>MCST · polling Quota · Poll Vote Weightage</td><td>MCST is the monthly maintenance amount.</td></tr>
+        <tr><td>Parking</td><td>Allocated Parking Spots · Allotted Vehicle Count</td><td>Lot reference and the number of vehicles allowed.</td></tr>
+        <tr><td>Assets and warranty</td><td>Asset Name · Asset Warranty Date[YY-mm-dd] · Asset Image(Image only) · Warranty docs · User Manual · DLP Start Date · DLP End Date</td><td>Defects-liability period dates.</td></tr>
+        <tr><td>Access codes</td><td>Controller Name · Floor Access Code · Door Access Code · panic alarm code · access card</td><td>Used by Micro Engine and lift/door control.</td></tr>
+        <tr><td>Letter boxes</td><td>Letter Box S1 Code · Letter Box S1 In Message · Letter Box S1 Out Message · Letter Box S2 Code · Letter1 Box S2 Out Message</td><td>Smart letter box codes and messages.</td></tr>
+        <tr><td>Owner</td><td>owner first name · owner last name · owner_username · Owner Login start date · Owner Login End date</td><td>Fill to create the owner's account.</td></tr>
+        <tr><td>Occupant</td><td>occupant_first_name · occupant_last_name · occupant_username · Login start date · Login End date</td><td>Fill to create the occupant's account.</td></tr>
+        <tr><td>Tenant</td><td>tenant_first_name · tenant_last_name · tenant_username · Login start date · Login End date</td><td>Tenancy dates limit when the tenant can log in.</td></tr>
+        <tr><td>Accounts and handover</td><td>Default Password · Is hand over completed · is_payment_completed · max_number_of_user_in_unit</td><td>Handover and payment are Yes / No.</td></tr>
+        <tr><td>Memberships and limits</td><td>iliving_membership_quota · is_maximum_quota_allowed_for_ilving · owner_iliving_membership_access · occupant_iliving_membership_access · tenant_iliving_membership_access · number_of_face · qrcode_limit</td><td>number_of_face = face photos allowed per unit; qrcode_limit = QR access users.</td></tr>
+        <tr><td>Partner address</td><td>address_for_partner · postal_code_for_partner</td><td>Address shared with partner services.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Adding by hand and other unit tools</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Create a block</td><td>Name (unique within the condo; a duplicate is refused), sort order, status.</td></tr>
+        <tr><td>Create a unit</td><td>Block (must be in the same condo), unit name, floor, sort order, square footage, maximum users, parking lot, vehicle count, poll weight, MCST amount, access card, face count, QR limit.</td></tr>
+        <tr><td>QR quota CSV</td><td>Sets QR access quotas for many units from a CSV.</td></tr>
+        <tr><td>Bulk edit</td><td>Changes the same fields on many units at once.</td></tr>
+        <tr><td>Export units</td><td>Downloads the condo's units as a CSV in the same format.</td></tr>
+        <tr><td>Per-unit actions</td><td>Set the monthly MCST fee, record key collection (handover), record payment settled, force residents to confirm their email, add residents and change how they occupy the unit.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="pm">
+    <div class="head">
+      <span class="eyebrow">Step 3</span>
+      <h2>Create the Property Manager</h2>
+      <p>Condos → the condo → Property Managers → Add. This creates the office account that will run the condo after handover.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Rules and meaning</th></tr></thead>
+      <tbody>
+        <tr><td>First name, last name</td><td><span class="pill p-ok">Required</span></td><td></td></tr>
+        <tr><td>Email</td><td><span class="pill p-ok">Required</span></td><td>Their login. If the person already has an Omnia account, it is reused and linked to this condo.</td></tr>
+        <tr><td>Country code and phone</td><td><span class="pill p-ok">Required</span></td><td>The office rings this number.</td></tr>
+        <tr><td>Country, occupation, About Us</td><td>Optional</td><td>Shown on the manager's profile.</td></tr>
+        <tr><td>Profile photo</td><td>Optional</td><td>Can be added or removed later.</td></tr>
+        <tr><td>Send invitation email</td><td>Optional</td><td>On by default.</td></tr>
+      </tbody>
+    </table></div>
+    <p>A condo can have several property managers. Each can be edited, have their photo changed, or be removed from the condo.</p>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="settings">
+    <div class="head">
+      <span class="eyebrow">Step 4</span>
+      <h2>Condo settings</h2>
+      <p>Five settings screens under the condo. The office can maintain most of these after handover.</p>
+    </div>
+    <div class="areas">
+      <div class="area">
+        <div class="area-top"><h3>Manage Condo Settings</h3></div>
+        <ul>
+          <li><b>QR:</b> visitor prefix, block prefixes to leave out of QR generation, QR bit format (e.g. 26_8)</li>
+          <li><b>Face recognition:</b> photo helper text, send the face-enrolment link in visitor emails, auto-approve face photos, notification mode and messages to inviter, resident and staff, upload instructions in English and Chinese</li>
+          <li><b>Display:</b> show condo name in the menu; labels for occupants, lost and found, and "My Residence"</li>
+          <li><b>Residents:</b> allow resident auto-approval</li>
+          <li><b>Vehicles:</b> disallow motorcycles, allow bicycles</li>
+          <li><b>Notices defaults:</b> posts public, likes, comments, push notifications, event RSVP, auto-approve events, happenings and classifieds</li>
+          <li><b>Emails:</b> MCST email, report-an-issue email</li>
+        </ul>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Season Vehicles</h3></div>
+        <ul><li>Season parking quota wording</li><li>Terms document</li><li>Duplicate-plate rule</li><li>Removing vehicles when a resident's role changes</li></ul>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>General Feedback escalation</h3></div>
+        <ul><li>Turn escalation on; choose which roles get the escalation email</li><li>Escalate after a number of days without a status change; interval between reminders</li><li>Auto-close after the resident stops replying, with the closing message</li></ul>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Online form notifications</h3></div>
+        <ul><li>Which roles are told when a form is submitted, approved or rejected</li></ul>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Residency verification</h3></div>
+        <ul><li>Master switch for asking for proof of residence</li><li>Which resident types must upload a document (owner, tenant, occupant…)</li><li>The prompts shown to owners and tenants at sign-up</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section id="intercom">
+    <div class="head">
+      <span class="eyebrow">Step 5</span>
+      <h2>Intercom</h2>
+      <p>Installer console → the condo → Intercom. Needs the intercom module.</p>
+    </div>
+    <h3>MeetMe server settings</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Use a custom SIP URL</td><td>When on, the app uses the SIP URL below instead of the platform default.</td></tr>
+        <tr><td>SIP URL and domain</td><td>The calling server for this condo.</td></tr>
+        <tr><td>TS server</td><td>Switch for the TS server.</td></tr>
+        <tr><td>Setup instructions</td><td>Rich-text instructions for residents: Android and iOS, each in English and Chinese.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>MEET panels</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Field</th><th></th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Name</td><td><span class="pill p-ok">Required</span></td><td>The label admins see (the old "panel description").</td></tr>
+        <tr><td>Panel SIP/MQTT ID</td><td><span class="pill p-ok">Required</span></td><td>The extension or licence residents dial. Must be unique.</td></tr>
+        <tr><td>Display name</td><td>Optional</td><td>The caller name residents see on an incoming call.</td></tr>
+        <tr><td>QR panel ID</td><td>Optional</td><td>Only when the Digital QR ID differs from the SIP/MQTT ID.</td></tr>
+        <tr><td>Panel type</td><td>Optional</td><td>Lobby panel or guard console.</td></tr>
+        <tr><td>Panel mode</td><td>Optional</td><td>Door layout, for example 2-door or 4-door.</td></tr>
+        <tr><td>Allow resident call</td><td>Optional</td><td>Whether residents can browse to this panel and call it.</td></tr>
+        <tr><td>Unit mapping</td><td>Optional</td><td>The units this panel may call and that see it.</td></tr>
+        <tr><td>Description, status</td><td>Optional</td><td>Internal note; active or inactive.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Unit MeetMe licences</h3>
+    <p>For each unit, enter its MeetMe licence number. This is the number a guard dials to call the unit, and what residents' app calls arrive on. Activating the licence on the Fermax MeetMe server is planned to happen when a resident completes pairing in the app.</p>
+  </section>
+
+  <!-- STEP 6 -->
+  <section id="access">
+    <div class="head">
+      <span class="eyebrow">Step 6</span>
+      <h2>Access control</h2>
+      <p>Set up only the systems installed on site, and only where the module is switched on.</p>
+    </div>
+    <div class="areas">
+      <div class="area"><h3>MEET access and face recognition</h3><ul><li>Panel groups</li><li>Face model (6 or 7; 7 needs all panels on firmware 3.71+) and face sync to the panels</li><li>Schedules and holidays</li><li>Map units, visitors, staff groups and facilities to panels</li><li>CSV import and export</li></ul></div>
+      <div class="area"><h3>Virtual Buttons</h3><ul><li>Doors, lifts, lift floors, door groups and floor groups</li><li>Schedules and holidays for when they open</li><li>Unit, staff and facility mappings</li><li>Settings, CSV import and export</li></ul></div>
+      <div class="area"><h3>Micro Engine and EPS</h3><ul><li>Templates and floor templates, access groups</li><li>Unit and visitor mappings, visitor classifications, alert messages</li><li>EPS controllers, mappings and settings; CSV import</li></ul></div>
+      <div class="area"><h3>Common access groups and door codes</h3><ul><li>Access groups shared across systems</li><li>The Micro Engine connection and each facility's door codes. A wrong code here silently stops residents getting through a door.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section id="facilities">
+    <div class="head">
+      <span class="eyebrow">Step 7</span>
+      <h2>Facilities and payments</h2>
+    </div>
+    <div class="areas">
+      <div class="area"><h3>Facilities</h3><ul><li>Create each facility, its timeslots and rates</li><li>Groups, holidays, booking criteria, deposits, reminders, no-show rules</li><li>Attachments, out-of-service dates, staff and contractor booking access</li><li>Report recipients; then publish the facility</li></ul></div>
+      <div class="area"><h3>Payments</h3><ul><li>Payment settings for the condo</li><li>Wallet top-up token packages (the amounts residents can buy)</li><li>MCST demands</li></ul></div>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section id="modules-setup">
+    <div class="head">
+      <span class="eyebrow">Step 8</span>
+      <h2>Other modules</h2>
+    </div>
+    <div class="areas">
+      <div class="area"><h3>Smart Home</h3><ul><li>Installation rules and the weekly slot pattern</li><li>Holidays and special dates</li><li>Tiles and menus residents see</li></ul></div>
+      <div class="area"><h3>Visitors and cameras</h3><ul><li>Visitor settings</li><li>IP camera settings</li></ul></div>
+      <div class="area"><h3>Online forms</h3><ul><li>Build the condo's forms before handover</li><li>What residents submit belongs to the office</li></ul></div>
+      <div class="area"><h3>Neighbourhood chat</h3><ul><li>Pop-up text, the notification inbox and the expert</li><li>The office can edit these afterwards</li></ul></div>
+    </div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section id="roles">
+    <div class="head">
+      <span class="eyebrow">Step 9</span>
+      <h2>Roles for this condo</h2>
+    </div>
+    <ol class="rules">
+      <li><b>Manage Role Permissions.</b> Set what each staff role (Property Manager, Security Guard, Condo Staff, custom roles) may do in this condo. Once saved, the condo uses its own set instead of the defaults.</li>
+      <li><b>One column per resident type.</b> Owner, owner not staying, tenant, partial tenant and occupant each have their own column, so the condo can give an owner rights a tenant does not get. Until a type's column is saved, it follows the old single Resident column.</li>
+      <li><b>Backend users.</b> Add any other backend accounts the condo needs.</li>
+    </ol>
+  </section>
+
+  <!-- STEP 10 -->
+  <section id="handover">
+    <div class="head">
+      <span class="eyebrow">Step 10</span>
+      <h2>Hand over to the office</h2>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Check</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>All units and residents loaded</td><td>Export the units and compare with the source list.</td></tr>
+        <tr><td>Property Manager can log in</td><td>Confirm the invitation arrived and the manager sees the condo.</td></tr>
+        <tr><td>Panels call units, and units call panels</td><td>Test a call both ways for each block.</td></tr>
+        <tr><td>Doors, lifts and QR open</td><td>Test a resident QR, a visitor QR, a face, and each Virtual Button.</td></tr>
+        <tr><td>Facilities can be booked and paid for</td><td>Make and cancel a test booking.</td></tr>
+        <tr><td>Resident invitations</td><td>If the import was run without welcome emails, send the invitations from Manage Users.</td></tr>
+        <tr><td>Subscription dates</td><td>Confirm the end date, so logins are not blocked unexpectedly.</td></tr>
+      </tbody>
+    </table></div>
+    <p>After handover, the office runs residents, approvals, visitors, vehicles, facilities, notices, feedback and the wallet. Building-level configuration (condo structure, panels, Virtual Button setup, Micro Engine, payment settings, Smart Home rules) stays with the installer.</p>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules">
+    <div class="head">
+      <span class="eyebrow">Reference</span>
+      <h2>Rules to remember</h2>
+    </div>
+    <ol class="rules">
+      <li><b>The condo code is permanent.</b> Choose it carefully; it cannot be changed after creation.</li>
+      <li><b>Facility code and condo code are unique per region.</b> A duplicate is refused.</li>
+      <li><b>Modules come from above.</b> HQ → distributor → installer → condo. A condo cannot get a module its installer does not hold.</li>
+      <li><b>The time zone matters.</b> All on-site schedules and access windows are read in the condo's time zone.</li>
+      <li><b>The unit CSV is all or nothing, and a re-upload overwrites.</b> Always preview first.</li>
+      <li><b>Welcome emails cannot be unsent.</b> Turn them off for early set-ups.</li>
+      <li><b>The subscription end date blocks logins.</b> Renew before it passes.</li>
+      <li><b>Face model 7 needs firmware 3.71+ on every panel in the condo.</b></li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Traced from the genio360-backend code: condo creation and settings (<code>data-setup/condos.controller.ts</code>, <code>dto/condo.dto.ts</code>, <code>dto/condo-settings.dto.ts</code>), unit import (<code>data-setup/units.controller.ts</code>, <code>unit-csv-columns.ts</code>), blocks (<code>hierarchy/blocks.controller.ts</code>), property managers, intercom admin and the module catalogue.</span>
+    <span>Screen names follow the backend's descriptions; labels in the web console may differ slightly.</span>
+  </footer>
+</div>
+
+</body>
+</html>
