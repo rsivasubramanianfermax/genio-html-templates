@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omnia Property Management Roles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reference column with a sticky contents strip; tables carry the detail, status pills carry the state. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5b6676;
+  --line: #d8dde5;
+  --accent: #1f5f8b;
+  --accent-soft: #e4eef6;
+  --ok: #1d7a4c;  --ok-soft: #e1f2e8;
+  --view: #4b5bb5; --view-soft: #e8eaf8;
+  --gap: #a8590b; --gap-soft: #fbeedd;
+  --no: #a2322a;  --no-soft: #f8e4e1;
+  --font-display: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+    --accent: #7fb6de; --accent-soft: #1b2c3b;
+    --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+    --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+  --accent: #7fb6de; --accent-soft: #1b2c3b;
+  --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+  --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 36px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+code { font-family: var(--font-mono); font-size: 0.8em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+header { display: grid; gap: 14px; }
+.lede { font-size: 18px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fact { background: var(--surface); padding: 12px 16px; display: grid; gap: 2px; }
+.fact .k { font-size: 12.5px; color: var(--muted); }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 4px; overflow-x: auto; }
+nav.toc a { white-space: nowrap; text-decoration: none; color: var(--fg); font-size: 14px; padding: 5px 10px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+
+section { display: grid; gap: 16px; scroll-margin-top: 70px; }
+.head { display: grid; gap: 8px; border-top: 3px solid var(--fg); padding-top: 14px; }
+
+/* hierarchy ladder */
+.ladder { display: grid; gap: 8px; }
+.rung { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.rung.hq { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.lvl { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 2px; }
+.rung.hq .lvl { color: var(--accent); }
+.rung h3 { font-size: 16px; }
+.rung p { font-size: 14.5px; color: var(--muted); }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); color: var(--muted); font-size: 13px; width: 36px; font-variant-numeric: tabular-nums; }
+td small { color: var(--muted); display: block; margin-top: 2px; }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.p-ok { color: var(--ok); background: var(--ok-soft); }
+.p-view { color: var(--view); background: var(--view-soft); }
+.p-gap { color: var(--gap); background: var(--gap-soft); }
+.p-no { color: var(--no); background: var(--no-soft); }
+.key { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; color: var(--muted); }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* capability cards */
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.area-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.area ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14.5px; }
+.codes { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+
+.limits { display: grid; gap: 10px; }
+.limit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--no); border-radius: 0 10px 10px 0; padding: 12px 16px; }
+.limit p { font-size: 14.5px; color: var(--muted); }
+
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.rules li { max-width: 72ch; }
+
+.callout { background: var(--gap-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.callout ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+footer { color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+@media (max-width: 520px) {
+  .rung { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Omnia · roles and permissions reference</span>
+    <h1>The Property Management roles in Omnia</h1>
+    <p class="lede">Property management runs each condo day to day once the installer hands it over. The Property Manager handles residents, approvals, visitors, vehicles, facilities, notices, feedback and the wallet. Security Guards and Condo Staff share the same console with far narrower rights. This is the only level that works with residents' personal data.</p>
+    <div class="facts">
+      <div class="fact"><span class="k">Roles on this level</span><span class="v">Property Manager · Security Guard · Condo Staff</span></div>
+      <div class="fact"><span class="k">Role codes · level</span><span class="v"><code>property_manager</code> · L4</span></div>
+      <div class="fact"><span class="k">Console menu</span><span class="v">21 screens, 15 sub-screens</span></div>
+      <div class="fact"><span class="k">Default permissions</span><span class="v">PM ≈ 310 · Guard 22 · Staff 32</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#hierarchy">Where it sits</a>
+    <a href="#console">PM console</a>
+    <a href="#can">What the PM can do</a>
+    <a href="#guard">Guard and staff</a>
+    <a href="#cannot">What the PM cannot do</a>
+    <a href="#rules">How the rules work</a>
+  </nav>
+
+  <section id="hierarchy">
+    <div class="head">
+      <span class="eyebrow">1</span>
+      <h2>Where property management sits</h2>
+      <p>The bottom tier of the web consoles. Everything above it builds and governs; this tier serves the residents.</p>
+    </div>
+    <div class="ladder">
+      <div class="rung"><span class="lvl">L1</span><div><h3>HQ (Fermax global)</h3><p>Governs the platform.</p></div></div>
+      <div class="rung"><span class="lvl">L2</span><div><h3>Distributor</h3><p>Manages installers.</p></div></div>
+      <div class="rung"><span class="lvl">L3</span><div><h3>Installer</h3><p>Builds and commissions the condo, then hands it over.</p></div></div>
+      <div class="rung hq"><span class="lvl">L4</span><div><h3>Property management</h3><p>Property Manager, Security Guard and Condo Staff run the condo.</p></div></div>
+      <div class="rung"><span class="lvl">—</span><div><h3>Residents</h3><p>Owner, Tenant, Occupant and other resident types, using the mobile app.</p></div></div>
+    </div>
+    <p>All three roles on this level draw from the same menu. What each person actually sees is decided by their permissions, so a guard ends up with a handful of screens and a property manager with all of them.</p>
+  </section>
+
+  <section id="console">
+    <div class="head">
+      <span class="eyebrow">2</span>
+      <h2>The property management console, screen by screen</h2>
+      <p>The 21 menu items and 15 sub-screens a Property Manager with the full default grant sees. Screens marked with a module only appear when that module is switched on for the condo.</p>
+    </div>
+    <div class="key">
+      <span><span class="pill p-ok">Manage</span> can create or change</span>
+      <span><span class="pill p-view">View only</span> can look, not change</span>
+      <span><span class="pill p-gap">No backend yet</span> menu item exists, no API behind it</span>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>Screen</th><th>What the Property Manager does there</th><th>Access</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>Dashboard</td><td>The condo's figures at a glance.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">2</td><td>Approval</td><td>Approve resident sign-ups, condo join requests, unit users, face photos, vehicles and notices; see approval reports.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">3</td><td>Data Setup</td><td>Council members, staff accounts, categories, locations and visitor purposes.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">4</td><td>Digital Access<small>Access Control Logs · Virtual Button · Digital QR Access · Visitors</small></td><td>Door and lift access logs; staff access and overrides on Virtual Buttons; Digital QR credentials; visitor passes, approvals and check-ins.<small>Virtual Button, Digital QR and Visitors each need their module.</small></td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">5</td><td>Directory</td><td>Residents' directory, including other residents' profiles, and export.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">6</td><td>Card Management</td><td>Residents' access cards: view, add, edit and issue.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">7</td><td>Resources<small>Documents · Online Forms</small></td><td>Document folders and files; online forms and what residents submit, including export.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">8</td><td>Facilities<small>Facility Booking · Classes</small></td><td>Facilities, pricing, timeslots and rules; bookings, booking history, imports, exports and reports.<small>Classes has no backend yet.</small></td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">9</td><td>Resident Support<small>General Feedback · Service Request · Survey · Escalations</small></td><td>Handle feedback end to end (assign staff, reply, change status, export); run surveys; see service requests and escalations.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">10</td><td>Inbox</td><td>The office inbox.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">11</td><td>Inspection</td><td>Unit inspections.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+          <tr><td class="n">12</td><td>Key Collection</td><td>Key handover to residents. Today it appears as a key-collection status on units.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">13</td><td>Packages</td><td>Parcels for residents.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+          <tr><td class="n">14</td><td>Service Request</td><td>Residents' service requests.<small>Needs the Service Request module.</small></td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">15</td><td>Units</td><td>Units and the residents in them: add, view and edit residents, edit unit details.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">16</td><td>Vehicles<small>Bicycle · EPS Parking · Vehicle ANPR</small></td><td>Register vehicles and bicycles, approve applications, keep the blacklist, correct gate logs, set rules, run EPS season parking actions.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">17</td><td>Notices</td><td>The condo's notice board: posts, happenings, classifieds, events, polls, lost and found, neighbourhood chat; moderation, analytics and email opt-outs.<small>Needs the Wall module.</small></td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">18</td><td>Wallet Management</td><td>Resident wallet accounts: top-ups, manual top-ups, adjustments and refund requests.<small>Needs the Wallet module.</small></td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">19</td><td>Reports</td><td>Condo reports.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">20</td><td>Settings</td><td>Office settings for the condo.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">21</td><td>Switch Condo</td><td>Move between condos when one person manages several.</td><td><span class="pill p-ok">Own data</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="can">
+    <div class="head">
+      <span class="eyebrow">3</span>
+      <h2>What the Property Manager can do, by area</h2>
+      <p>The full default grant for <code>property_manager</code>, grouped by business area.</p>
+    </div>
+    <div class="areas">
+      <div class="area">
+        <div class="area-top"><h3>Residents and units</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Add, view and edit residents; edit unit details</li><li>Directory including other residents' profiles, with export</li><li>The only console level that holds resident data</li></ul>
+        <div class="codes">hierarchy:resident: create · read · update · hierarchy:unit: read · update · directory: other_profile:read · export:execute</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Approvals</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Resident sign-ups, condo joins and unit users</li><li>Face photos, vehicles, notices and visitors</li></ul>
+        <div class="codes">datasetup:approval · facial:approval · vehicle:approval · wall:approval · visitor:approval</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Condo set-up lists and staff</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Council members, staff accounts, categories, locations, visitor purposes</li><li>Roles for the condo's own staff</li></ul>
+        <div class="codes">datasetup: council_member · staff · category · location · visitor_purpose · identity:role:*</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Doors, QR and intercom</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Virtual Button staff access, overrides on any door or lift floor, access logs and export</li><li>Digital QR credentials; open a door from the keypad</li><li>Edit MEET panels and intercom server settings</li></ul>
+        <div class="codes">virtual_button: staff_access · override · access_point · access_log · meet_qr:credential · intercom:keypad:execute · hardware:panel:* · hardware:server-setting</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Visitors</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Visitor passes, approvals and check-ins</li><li>Unit visits and unit visitor logs</li></ul>
+        <div class="codes">visitor: visit · approval · pass · checkin · unit_visit · unit_log</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Face recognition</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Approve residents' face photos</li><li>Register faces for units and visitors</li></ul>
+        <div class="codes">facial: approval · unit_registration · visitor_registration · own_photo</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Access cards</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>View, add, edit and issue residents' access cards</li></ul>
+        <div class="codes">access_card:card: read · create · update · execute</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Facilities</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Facilities, timeslots, pricing, groups, holidays, deposits, reminders, no-show rules</li><li>Bookings, history, import, export, reports</li></ul>
+        <div class="codes">facility:* (same set as the installer)</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Vehicles</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Register, approve and blacklist vehicles</li><li>Read and correct gate logs; set the rules; EPS season parking actions</li></ul>
+        <div class="codes">vehicle: registration · approval · blacklist · log · settings · datasetup:eps_parking</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Notices and community</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Posts, polls, events, happenings, classifieds, lost and found, neighbourhood chat</li><li>Moderate others' posts, see analytics, manage email opt-outs and chat settings</li></ul>
+        <div class="codes">wall: post · poll · event · general_post · happening · classified · lost_found · forum · approval · analytics · settings · feed_block · email_optout · forum_settings</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Resident support and surveys</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Feedback: assign staff, reply, change status, export</li><li>Surveys and their responses; service requests, escalations, inbox</li></ul>
+        <div class="codes">support: feedback · ticket · service_request · escalation · inbox · survey:*</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Wallet and payments</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Resident wallet accounts, top-ups, manual top-ups, adjustments, refund requests</li><li>Raise MCST demands</li></ul>
+        <div class="codes">wallet: account · unit_account · topup · manual_topup · adjustment · refund_request · token_package:read · payment:mcst_demand:create</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Documents and online forms</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Document folders and files</li><li>Online forms, residents' submissions, cancellations and exports</li></ul>
+        <div class="codes">document: folder · file · online_form: form · submission · cancel · export</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Smart Home</h3><span class="pill p-view">View only</span></div>
+        <ul><li>Sees installation requests and the calendar</li><li>Configuration and decisions stay with the installer</li></ul>
+        <div class="codes">smarthome:request:read</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guard">
+    <div class="head">
+      <span class="eyebrow">4</span>
+      <h2>Security Guard and Condo Staff</h2>
+      <p>Both share the property management console. Their much smaller grants decide what they see.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Role</th><th>What they can do</th><th>What they cannot do</th></tr></thead>
+        <tbody>
+          <tr><td><b>Security Guard</b><small><code>security_guard</code> · 22 permissions</small></td><td>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:3px">
+              <li>Open doors and lifts from Virtual Buttons, and override any door or lift floor in the condo</li>
+              <li>Read the whole condo's access log</li>
+              <li>See visitors and check them in</li>
+              <li>Look up a vehicle's owner, check the blacklist, record arrivals and departures</li>
+              <li>Pick a unit when registering a delivery (unit name and block only)</li>
+              <li>See today's facility bookings (name, unit, time, status, no amounts)</li>
+              <li>Call a unit directly from the guard app</li>
+            </ul></td><td>Approve vehicles, change the blacklist or rules, see booking payments, open the admin units console, see resident details.</td></tr>
+          <tr><td><b>Condo Staff</b><small><code>condo_staff</code> · 32 permissions by default</small></td><td>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:3px">
+              <li>Use their own Virtual Buttons and read and export access logs</li>
+              <li>View the data setup lists, approvals, vehicle approvals, access cards and settings</li>
+              <li>Approve face photos</li>
+              <li>Handle general feedback: reply, assign, change status</li>
+              <li>Switch condo</li>
+            </ul></td><td>Change data setup, approve residents or vehicles, manage wallet or notices, unless the Property Manager extends that staff member's permissions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cannot">
+    <div class="head">
+      <span class="eyebrow">5</span>
+      <h2>What the Property Manager cannot do, by design</h2>
+      <p>Several of these rights are actively removed from the Property Manager even if someone tries to add them.</p>
+    </div>
+    <div class="limits">
+      <div class="limit"><h3>Cannot configure Smart Home</h3><p>Installation rules, slots, holidays, special dates and request decisions are explicitly revoked. The office only views requests and the calendar (Figma, 9 Oct 2026).</p></div>
+      <div class="limit"><h3>Cannot set up Virtual Buttons</h3><p>Door groups, floor groups, unit mappings, staff group changes and CSV export are explicitly revoked. That setup moved to the installer only (Figma, 28 Sep 2026).</p></div>
+      <div class="limit"><h3>Cannot build the condo</h3><p>Creating condos and blocks, Micro Engine and EPS commissioning, face model and face sync, payment settings and token packages are the installer's.</p></div>
+      <div class="limit"><h3>Cannot manage MeetMe licences</h3><p>The Property Manager is never given licence access. Only the guard reads a unit's licence, to call that unit.</p></div>
+      <div class="limit"><h3>Cannot switch on modules</h3><p>Paid modules are enabled from above. A screen whose module is off stays hidden.</p></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="head">
+      <span class="eyebrow">6</span>
+      <h2>How the permission rules work on this level</h2>
+    </div>
+    <ol class="rules">
+      <li><b>One menu, three roles.</b> Property Manager, Security Guard and Condo Staff all draw from the same console. Their permissions decide which screens appear.</li>
+      <li><b>The PM can extend a staff member.</b> Condo Staff start view-only. A Property Manager can give an individual staff account extra permissions.</li>
+      <li><b>Each resident type has its own column.</b> Owner, owner not staying, tenant, partial tenant and occupant each have their own role, so a condo can let an owner do what a tenant cannot.</li>
+      <li><b>Condo by condo.</b> A Property Manager's rights apply to the condo they are working in. Someone who manages several condos uses Switch Condo, and the condo's own role settings apply after the switch.</li>
+      <li><b>Staff and resident never mix in one condo.</b> The same person cannot be a manager and a resident of the same condo. They can be a manager in one condo and a resident in another.</li>
+      <li><b>Modules decide visibility.</b> Visitors, Virtual Button, Digital QR, Documents, Online Forms, Facilities, Feedback, Service Request, Vehicles, Bicycle, EPS Parking, Notices and Wallet only appear when the condo has that module.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Traced from the genio360-backend code: the role seed (<code>tools/seed/seed-rbac.ts</code>), the console menu (<code>identity/navigation.config.ts</code>), role resolution (<code>common/rbac/membership-role.ts</code>) and the property-level modules.</span>
+    <span>Permission counts are the default seed; the Property Manager figure is approximate because notice-board permissions are generated per tab. A live environment may differ if roles were edited.</span>
+  </footer>
+</div>
+
+</body>
+</html>
