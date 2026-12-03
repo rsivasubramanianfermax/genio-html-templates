@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omnia Installer Role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reference column with a sticky contents strip; tables carry the detail, status pills carry the state. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5b6676;
+  --line: #d8dde5;
+  --accent: #1f5f8b;
+  --accent-soft: #e4eef6;
+  --ok: #1d7a4c;  --ok-soft: #e1f2e8;
+  --view: #4b5bb5; --view-soft: #e8eaf8;
+  --gap: #a8590b; --gap-soft: #fbeedd;
+  --no: #a2322a;  --no-soft: #f8e4e1;
+  --font-display: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+    --accent: #7fb6de; --accent-soft: #1b2c3b;
+    --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+    --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #18202a; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3441;
+  --accent: #7fb6de; --accent-soft: #1b2c3b;
+  --ok: #6fd3a0; --ok-soft: #173326; --view: #a9b3f2; --view-soft: #23284a;
+  --gap: #f3b66e; --gap-soft: #3a2a15; --no: #f49488; --no-soft: #3d1f1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 36px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+code { font-family: var(--font-mono); font-size: 0.8em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+header { display: grid; gap: 14px; }
+.lede { font-size: 18px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fact { background: var(--surface); padding: 12px 16px; display: grid; gap: 2px; }
+.fact .k { font-size: 12.5px; color: var(--muted); }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 4px; overflow-x: auto; }
+nav.toc a { white-space: nowrap; text-decoration: none; color: var(--fg); font-size: 14px; padding: 5px 10px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+
+section { display: grid; gap: 16px; scroll-margin-top: 70px; }
+.head { display: grid; gap: 8px; border-top: 3px solid var(--fg); padding-top: 14px; }
+
+/* hierarchy ladder */
+.ladder { display: grid; gap: 8px; }
+.rung { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.rung.hq { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.lvl { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 2px; }
+.rung.hq .lvl { color: var(--accent); }
+.rung h3 { font-size: 16px; }
+.rung p { font-size: 14.5px; color: var(--muted); }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); color: var(--muted); font-size: 13px; width: 36px; font-variant-numeric: tabular-nums; }
+td small { color: var(--muted); display: block; margin-top: 2px; }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.p-ok { color: var(--ok); background: var(--ok-soft); }
+.p-view { color: var(--view); background: var(--view-soft); }
+.p-gap { color: var(--gap); background: var(--gap-soft); }
+.p-no { color: var(--no); background: var(--no-soft); }
+.key { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; color: var(--muted); }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* capability cards */
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.area-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.area ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14.5px; }
+.codes { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+
+.limits { display: grid; gap: 10px; }
+.limit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--no); border-radius: 0 10px 10px 0; padding: 12px 16px; }
+.limit p { font-size: 14.5px; color: var(--muted); }
+
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.rules li { max-width: 72ch; }
+
+.callout { background: var(--gap-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.callout ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+footer { color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+@media (max-width: 520px) {
+  .rung { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Omnia · roles and permissions reference</span>
+    <h1>The Installer role in Omnia</h1>
+    <p class="lede">The installer onboards each condominium. It builds the condo, its blocks and units, commissions the intercom panels, face recognition, Virtual Buttons, Micro Engine and EPS parking, sets up facilities, payments and Smart Home, and then hands the condo over to the property management office. It is the most technical role on the platform. It does not handle residents' personal data.</p>
+    <div class="facts">
+      <div class="fact"><span class="k">Role name</span><span class="v">Installer Admin</span></div>
+      <div class="fact"><span class="k">Role code · level</span><span class="v"><code>installer_admin</code> · L3</span></div>
+      <div class="fact"><span class="k">Console menu</span><span class="v">15 screens</span></div>
+      <div class="fact"><span class="k">Default permissions</span><span class="v">287</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#hierarchy">Where it sits</a>
+    <a href="#console">Installer console</a>
+    <a href="#can">What it can do</a>
+    <a href="#only">Its own actions</a>
+    <a href="#cannot">What it cannot do</a>
+    <a href="#rules">How the rules work</a>
+  </nav>
+
+  <section id="hierarchy">
+    <div class="head">
+      <span class="eyebrow">1</span>
+      <h2>Where the installer sits</h2>
+      <p>Each tier creates and manages the tier directly below it. The installer is the tier that turns a signed project into a working condo.</p>
+    </div>
+    <div class="ladder">
+      <div class="rung"><span class="lvl">L1</span><div><h3>HQ (Fermax global)</h3><p>Decides which modules exist.</p></div></div>
+      <div class="rung"><span class="lvl">L2</span><div><h3>Distributor (e.g. Fermax APAC)</h3><p>Creates the installer and enables the modules it may use.</p></div></div>
+      <div class="rung hq"><span class="lvl">L3</span><div><h3>Installer (e.g. FAP)</h3><p>Builds and commissions condos, manages backend users and condo roles, manages MeetMe licences.</p></div></div>
+      <div class="rung"><span class="lvl">L4</span><div><h3>Property management</h3><p>Receives the finished condo and runs it day to day.</p></div></div>
+      <div class="rung"><span class="lvl">—</span><div><h3>Residents</h3><p>Use the mobile app.</p></div></div>
+    </div>
+    <p>An installer usually looks after several condos. That is why most installer screens ask which condo you are working on.</p>
+  </section>
+
+  <section id="console">
+    <div class="head">
+      <span class="eyebrow">2</span>
+      <h2>The installer console, screen by screen</h2>
+      <p>The 15 menu items an installer admin with the full default grant sees. Most of the commissioning work happens inside the Condos screen.</p>
+    </div>
+    <div class="key">
+      <span><span class="pill p-ok">Manage</span> can create or change</span>
+      <span><span class="pill p-view">View only</span> can look, not change</span>
+      <span><span class="pill p-gap">No backend yet</span> menu item exists, no API behind it</span>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>Screen</th><th>What the installer does there</th><th>Access</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>Condos</td><td>Create, edit and delete condos, blocks and units, import the existing vehicle register, and configure everything inside the condo (see section 3).</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">2</td><td>Backend Users</td><td>Create, edit and delete backend user accounts for its condos.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">3</td><td>Bus Stops</td><td>Bus stop information for condos.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+          <tr><td class="n">4</td><td>Campaign</td><td>Campaigns shown to residents.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+          <tr><td class="n">5</td><td>Profile</td><td>Its own installer profile.</td><td><span class="pill p-ok">Own data</span></td></tr>
+          <tr><td class="n">6</td><td>Neighbourhood Chat</td><td>Set up the condo's neighbourhood chat before handover: pop-up text, notification inbox, the expert.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">7</td><td>Role Management</td><td>Create roles for its own users, and set what each role may do in each condo.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">8</td><td>Settings</td><td>Installer settings.</td><td><span class="pill p-view">View only</span></td></tr>
+          <tr><td class="n">9</td><td>Smart Home</td><td>Commission the condo's Smart Home installation rules, weekly slots, holidays and special dates, tiles and menus; decide on and complete installation requests.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">10</td><td>Document Library</td><td>Publish documents and manage them.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">11</td><td>Tutorial Library</td><td>Training material.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+          <tr><td class="n">12</td><td>User Search</td><td>Find a user across its condos.</td><td><span class="pill p-gap">No backend yet</span></td></tr>
+          <tr><td class="n">13</td><td>Wall Post</td><td>Posts to the installer network wall, and chat blocks.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">14</td><td>MeetMe Licensing</td><td>See unit licences and update them.</td><td><span class="pill p-ok">Manage</span></td></tr>
+          <tr><td class="n">15</td><td>Escalations</td><td>See escalated support cases.</td><td><span class="pill p-view">View only</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="can">
+    <div class="head">
+      <span class="eyebrow">3</span>
+      <h2>What the installer can do, by area</h2>
+      <p>The full default grant for <code>installer_admin</code>, grouped by what the installer is commissioning.</p>
+    </div>
+    <div class="areas">
+      <div class="area">
+        <div class="area-top"><h3>Condo structure</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Create, edit and delete condos, blocks and units</li><li>Import the existing vehicle register at commissioning</li></ul>
+        <div class="codes">datasetup:condo:* · hierarchy:property: create · read · hierarchy:block:* · datasetup:unit:* · hierarchy:unit: create · read · update · datasetup:vehicle:create</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Intercom panels</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Add, edit and remove MEET panels</li><li>Configure the intercom server settings</li></ul>
+        <div class="codes">hardware:panel: read · create · update · delete · hardware:server-setting: read · update</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>MEET access and face recognition</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Panel groups, schedules and holidays</li><li>Choose the face model and run face sync to panels</li><li>Map units, visitors, staff groups and facilities to panels; CSV import and export</li></ul>
+        <div class="codes">meet_access: panel_group · face_model · face_sync · schedule · holiday · unit_mapping · visitor_mapping · staff_group · facility_mapping · settings · csv</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Virtual Buttons</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Doors, lifts, lift floors and their groups</li><li>Schedules and holidays that say when they open</li><li>Unit, staff and facility mappings; access logs; CSV import and export</li></ul>
+        <div class="codes">virtual_button: door · door_group · lift · lift_floor · floor_group · schedule · holiday · unit_mapping · staff_group · staff_access · facility_mapping · settings · csv · access_log</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Micro Engine and EPS parking</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Templates, floor templates and access groups</li><li>Unit and visitor mappings, visitor classifications, alert messages</li><li>EPS controllers, mappings and settings; CSV import</li></ul>
+        <div class="codes">micro_engine: template · floor_template · access_group · unit_mapping · visitor_mapping · visitor_classification · alert_message · eps_controller · eps_mapping · eps_settings · csv:import</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Access control</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Common access groups across systems</li><li>The Micro Engine connection and each facility's door codes</li></ul>
+        <div class="codes">access_control:common_group:* · facility:access_control: read · update</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Facilities</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Set up, publish and retire facilities, timeslots, rates, groups, holidays, deposits, reminders, no-show rules, attachments, out-of-service dates</li><li>Book on behalf of residents and manage booking history, reports and recipients</li></ul>
+        <div class="codes">facility: facility · timeslot · rate · group · holiday · deposit_config · reminder_config · no_show_rule · criteria · attachment · out_of_service · staff_access · booking · slot_lock · report · report_recipient · settings</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Payments and wallet</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>The condo's payment settings</li><li>Wallet top-up token packages</li><li>Raise MCST demands</li></ul>
+        <div class="codes">payment:settings: read · update · wallet:token_package:* · payment:mcst_demand:create</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Smart Home</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Installation rules, weekly slots, holidays, special dates</li><li>Tiles and menus; decide on and complete installation requests</li></ul>
+        <div class="codes">smarthome: settings · slot · holiday · adhoc_date · tile · menu · request:read · decision:execute · completion:execute</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Other condo set-up</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Visitor settings and IP camera settings</li><li>Online forms (build only; residents' submissions belong to the office)</li><li>Neighbourhood chat settings</li></ul>
+        <div class="codes">visitor:settings · ipcam:settings · online_form:form:* · online_form:share:read · wall:forum_settings</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Users, roles, licences</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Backend users: create, edit, delete, search</li><li>Its own roles, and per-condo role permissions</li><li>MeetMe unit licences</li></ul>
+        <div class="codes">identity:user: read · create · update · delete · search · identity:role:* · license:meetme: read · update · module_config:assignment:update</div>
+      </div>
+      <div class="area">
+        <div class="area-top"><h3>Content, reports, every account</h3><span class="pill p-ok">Manage</span></div>
+        <ul><li>Document library, installer wall posts, chat blocks</li><li>Dashboard and analytics</li><li>Own profile, support tickets</li></ul>
+        <div class="codes">document:library:* · wall:installer_post:* · wall:chat_block · dashboard:global:read · report:analytics:read · identity:me · support:ticket:create</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="only">
+    <div class="head">
+      <span class="eyebrow">4</span>
+      <h2>Work only the installer does</h2>
+      <p>These are installer-only in the default seed. HQ and distributors can only view them, and property management either cannot reach them or can only maintain them after handover.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Area</th><th>What only the installer can do</th></tr></thead>
+        <tbody>
+          <tr><td>Condo structure</td><td>Create, edit and delete condos and blocks; create units</td></tr>
+          <tr><td>Virtual Buttons</td><td>Door groups, floor groups, unit mappings, staff groups and CSV export (moved to installer only, Figma 28 Sep 2026)</td></tr>
+          <tr><td>Micro Engine and EPS</td><td>All Micro Engine and EPS commissioning</td></tr>
+          <tr><td>Face recognition</td><td>Choosing the face model and running face sync to the panels</td></tr>
+          <tr><td>Access control</td><td>Door codes and the Micro Engine connection</td></tr>
+          <tr><td>Payments</td><td>Payment settings and wallet token packages</td></tr>
+          <tr><td>Smart Home</td><td>Installation rules, slots and request decisions (the office only views them)</td></tr>
+          <tr><td>Users</td><td>Deleting backend users and searching users across condos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cannot">
+    <div class="head">
+      <span class="eyebrow">5</span>
+      <h2>What the installer cannot do, by design</h2>
+    </div>
+    <div class="limits">
+      <div class="limit"><h3>No access to residents' personal data</h3><p>The installer holds no resident permissions. Residents, their approvals and their records belong to the property management office.</p></div>
+      <div class="limit"><h3>Does not run the condo day to day</h3><p>Visitor approvals, vehicle approvals, face photo approvals, wallet top-ups and refunds, feedback handling and notices are the office's work after handover.</p></div>
+      <div class="limit"><h3>Cannot see what residents submit in online forms</h3><p>The installer builds the forms; submissions and exports are the office's.</p></div>
+      <div class="limit"><h3>Cannot create installers, distributors or modules</h3><p>It only switches on, for its condos, modules its distributor enabled for it.</p></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="head">
+      <span class="eyebrow">6</span>
+      <h2>How the permission rules work for an installer</h2>
+    </div>
+    <ol class="rules">
+      <li><b>Build, then hand over.</b> The installer sets the condo up end to end. The office gets the same maintenance rights for many settings afterwards, such as facilities and neighbourhood chat.</li>
+      <li><b>Per-condo role permissions.</b> On Manage Role Permissions the installer can change what a role may do in one particular condo. That condo then uses its own set instead of the role's defaults, including a separate column for each resident type (owner, tenant, occupant).</li>
+      <li><b>Its roles are private to it.</b> Roles an installer creates belong to that installer company.</li>
+      <li><b>Several condos at once.</b> Installer screens take the condo as part of each request, because the installer's login does not name a single condo.</li>
+      <li><b>Being allowed to change something includes seeing it.</b> Any create, update or delete right brings the matching read right on the installer console.</li>
+      <li><b>Modules must be enabled.</b> A paid module's screens only work for a condo that has the module switched on.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Traced from the genio360-backend code: the role seed (<code>tools/seed/seed-rbac.ts</code>), the console menu (<code>identity/navigation.config.ts</code>), role resolution (<code>common/rbac/membership-role.ts</code>) and the data-setup, intercom, virtual-button, micro-engine, meet-access, facility, smart-home and payment modules.</span>
+    <span>The permission count is the default seed. A live environment may differ if roles were edited on the Role Management screen.</span>
+  </footer>
+</div>
+
+</body>
+</html>
