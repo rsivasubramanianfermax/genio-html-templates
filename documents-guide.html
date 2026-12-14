@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents module guide</title>
+<meta name="claude:search" content="A guide to the documents module: the condo's own documents, each unit's documents, bulk upload and the universal library published from HQ down to condos. Covers who can read and change what, file and storage limits, notifications, permissions, the messages to trigger and a test checklist, with a diagram of the three document stores. Also called a document management handbook or test plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5866,#9fbfcc);--line:light-dark(#b9d9e4,#1d4a5c);--pink:#ff2e7e;--pinkbg:light-dark(#ffe3ee,#3a1426);--ok:light-dark(#0b6b4b,#5fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Space Grotesk",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:light-dark(#d6f5e8,#0f3b2d);color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:light-dark(#fff1cc,#3b300c);color:light-dark(#7a5300,#ffd56b)}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--pink)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Documents: what it is, who sees what, how to test it</h1>
+<p class="lede">Documents holds three separate stores of files. The office keeps the condo's own documents and shares them with residents. Each unit has its own documents, kept by its residents in the Omnia app and by the office from the unit's page. A universal library lets HQ, distributors and installers publish a file once for everyone below them. This guide covers the module on <code>develop</code>, last merged 11–12 December 2026. It replaces iPlusLiving's Documents (general and unit documents); the universal library is new.</p>
+
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="Three stores. Condo documents are kept by the office and read by all residents, chosen residents, or the office alone. Unit documents are kept by a unit's residents and the office and read by the whole unit, chosen people, or the uploader alone. The universal library flows down from HQ to distributors, installers and condos.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+<!-- column 1 -->
+<text x="160" y="24" text-anchor="middle" font-weight="600" font-size="15">1 · Condo documents</text>
+<rect x="60" y="40" width="200" height="50" rx="10" fill="currentColor"/>
+<text x="160" y="70" text-anchor="middle" font-weight="600" fill="var(--bg)">Office uploads</text>
+<line x1="160" y1="90" x2="160" y2="118" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="20" y="122" width="280" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="160" y="147" text-anchor="middle">Public: every resident of the condo</text>
+<rect x="20" y="172" width="280" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="160" y="197" text-anchor="middle">Shared: the residents chosen</text>
+<rect x="20" y="222" width="280" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="160" y="247" text-anchor="middle">Private: the office only</text>
+<text x="160" y="290" text-anchor="middle" font-size="12">App: General documents, read-only</text>
+<!-- column 2 -->
+<text x="500" y="24" text-anchor="middle" font-weight="600" font-size="15">2 · Unit documents</text>
+<rect x="360" y="40" width="280" height="50" rx="10" fill="currentColor"/>
+<text x="500" y="62" text-anchor="middle" font-weight="600" fill="var(--bg)">Unit's residents (app), office</text>
+<text x="500" y="80" text-anchor="middle" font-size="12" fill="var(--bg)">(Units → Documents), bulk upload</text>
+<line x1="500" y1="90" x2="500" y2="118" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="360" y="122" width="280" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="500" y="147" text-anchor="middle">Share with my unit: everyone there</text>
+<rect x="360" y="172" width="280" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="500" y="197" text-anchor="middle">Shared: chosen people in the unit</text>
+<rect x="360" y="222" width="280" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="500" y="247" text-anchor="middle">Private: the uploader only</text>
+<text x="500" y="290" text-anchor="middle" font-size="12">500 MB per unit unless the condo sets its own</text>
+<!-- column 3 -->
+<text x="840" y="24" text-anchor="middle" font-weight="600" font-size="15">3 · Universal library</text>
+<rect x="760" y="40" width="160" height="40" rx="20" fill="currentColor"/>
+<text x="840" y="65" text-anchor="middle" font-weight="600" fill="var(--bg)">HQ</text>
+<line x1="840" y1="80" x2="840" y2="104" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="760" y="108" width="160" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="840" y="133" text-anchor="middle" font-weight="600">Distributor</text>
+<line x1="840" y1="148" x2="840" y2="172" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="760" y="176" width="160" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="840" y="201" text-anchor="middle" font-weight="600">Installer</text>
+<line x1="840" y1="216" x2="840" y2="240" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="760" y="244" width="160" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="840" y="269" text-anchor="middle" font-weight="600">Condo (reads only)</text>
+<text x="840" y="310" text-anchor="middle" font-size="12">each level publishes to all or chosen below</text>
+</g>
+</svg>
+<figcaption>Who can read what. The three stores never mix: a unit document never appears in the condo's list, and a library document is never copied into a condo's folders.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#what">What it is</a><a href="#files">Files and folders</a><a href="#unit">Unit documents</a><a href="#bulk">Bulk upload</a><a href="#library">Library</a><a href="#notify">Notifications</a><a href="#perm">Permissions</a><a href="#rules">Messages</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="what">
+<div class="in">
+<h2>Where each store lives</h2>
+<div class="grid">
+<div class="card"><h3>Resident · Omnia app</h3><ul>
+<li>Documents → General: the condo's documents shared with them, read-only</li>
+<li>Documents → Unit: the unit's own folders and files</li>
+<li>Add, edit, move and delete their own files; make folders and sub-folders</li>
+<li>View in the app or download</li></ul></div>
+<div class="card"><h3>Condo office · PM portal</h3><ul>
+<li>Resources → Documents: the condo's folders and files, storage used</li>
+<li>Units → Unit Details → Documents: any unit's documents</li>
+<li>Bulk Upload: many unit documents from one ZIP</li>
+<li>Audit log: every add, edit, move, delete and opening</li>
+<li>Document Library: read what HQ, distributor or installer published</li></ul></div>
+<div class="card"><h3>HQ, distributor, installer</h3><ul>
+<li>Document Library: publish, edit, replace with a new version, delete</li>
+<li>Publish to all below, or to the ones chosen</li>
+<li>Assign on: pass an HQ or distributor document to chosen nodes below</li>
+<li>Version history</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="files">
+<div class="in">
+<h2>Files, folders and storage</h2>
+<div class="grid">
+<div class="card"><h3>Accepted files</h3><ul>
+<li>PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, CSV, TXT, JPG, PNG, WebP</li>
+<li>Checked from the file's contents, not its name: a renamed .exe is refused</li>
+<li>Up to 25 MB a file; images up to 2 MB</li>
+<li>The name the uploader gave is kept for display and download</li></ul></div>
+<div class="card"><h3>Folders</h3><ul>
+<li>Two levels only: a folder and its sub-folders</li>
+<li>Names unique within the same place</li>
+<li>A folder must be empty before it can be deleted</li>
+<li>Folders and files can be moved; not into themselves</li></ul></div>
+<div class="card"><h3>Storage</h3><ul>
+<li>Condo: 50 GB unless set otherwise; counts documents and every other upload (wall posts, facility, vehicle and request files)</li>
+<li>Unit: 500 MB unless the condo sets Unit Storage</li>
+<li>Full: "Do not have space. Please Check Your Property storage quota" or "…your unit storage quota"</li></ul></div>
+<div class="card"><h3>Opening a file</h3><ul>
+<li>Preview shows it in the page; Download saves it</li>
+<li>Both check the reader may see it, then hand out a link that expires</li>
+<li>Every opening is written to the audit log</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="unit">
+<div class="in">
+<h2>Unit documents: who may change what</h2>
+<ol class="steps">
+<li><div><b>Folders belong to the unit</b>Everyone living in the unit sees the same folders.</div></li>
+<li><div><b>Each file has its own readers</b>Share With My Unit (everyone there), chosen people in the unit, or private to the uploader. A file can only be shared with people in that unit.</div></li>
+<li><div><b>Residents change only their own</b>A resident renames or deletes only folders they made, and edits only files they uploaded.</div></li>
+<li><div><b>The office can change anything</b>From Units → Unit Details → Documents the PM sees and changes everything in the unit, in the same store residents read in the app.</div></li>
+<li><div><b>The office is told</b>When a resident uploads, property managers get "New document in a unit".</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band ice" id="bulk">
+<div class="in">
+<h2>Bulk upload, in two steps</h2>
+<ol class="steps">
+<li><div><b>Download the template</b>Columns: Unit Name, Document Filename, Title, Folder Name, Sub-Folder Name. Title is optional (the file name is used). Folder Name is required on every line unless a folder was chosen on the screen. Sub-Folder Name needs a Folder Name.</div></li>
+<li><div><b>Validate</b>Attach the metadata CSV (up to 1,000 rows, 5 MB) and a ZIP of the files. Each row gets a result: Valid, Missing data, Unit not found, File missing, Invalid file or Duplicate. Download the validation report if you want it.</div></li>
+<li><div><b>Bulk Upload</b>Uploads only the valid rows, in the background. The screen shows processing until it says uploaded or failed. A run lost to a server restart is picked up again after 30 minutes.</div></li>
+<li><div><b>Result</b>Files go into each unit's own documents, shared with everybody living there. Each unit's residents get "New documents for your unit"; the uploader gets "Bulk upload complete" or "Bulk upload failed".</div></li>
+</ol>
+<p class="small">The ZIP limit is 10 MB on the current build; see Gaps.</p>
+</div>
+</section>
+
+<section class="band" id="library">
+<div class="in">
+<h2>The universal library</h2>
+<p>A document is uploaded once and read by every level below its publisher that it reaches. A condo reads the library but never publishes to it.</p>
+<div class="grid">
+<div class="card"><h3>Publishing</h3><ul>
+<li>HQ publishes to distributors, a distributor to its installers, an installer to its condos</li>
+<li>Public: everyone below at once. Selected: only the ones chosen</li>
+<li>A selected document then flows down only where each level assigns it on</li></ul></div>
+<div class="card"><h3>Versions</h3><ul>
+<li>Replace Existing Version publishes a new file in place</li>
+<li>Everyone it reaches sees the new file at once</li>
+<li>Old files stay in Version History and can still be opened</li></ul></div>
+<div class="card"><h3>Who is told</h3><ul>
+<li>New document: "New document in the library"</li>
+<li>New version: "Document updated"</li>
+<li>Assigned on: the newly reached levels are told</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="notify">
+<div class="in">
+<h2>Notifications</h2>
+<p>Only people a document is new to are told. Editing a title, or adding one more reader, does not alert everyone again. A failed notification never fails the upload.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Event</th><th>Who is told</th><th>Message title</th></tr></thead>
+<tbody id="notifyBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="perm">
+<div class="in">
+<h2>Permissions (Manage Role Permissions)</h2>
+<p>Each area has its own read, create, update and delete ticks. Test each screen with a role that lacks one tick at a time.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>Permission codes</th><th>Screen</th></tr></thead>
+<tbody id="permBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="rules">
+<div class="in">
+<h2>Messages you should be able to trigger</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>When</th><th>Message</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Use one SIT condo, two units (unit A with two residents, unit B with one), a PM account, and an installer and distributor account for the library. Prepare a PDF, a 3 MB JPG, a 30 MB PDF, an .exe renamed to .pdf, and a bulk ZIP under 10 MB. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail or need a decision on the current build.</p>
+</div>
+</section>
+
+<section class="band ice" id="gaps">
+<div class="in">
+<h2>Known gaps and risks</h2>
+<p>From a code review of <code>develop</code> against iPlusLiving's Documents. The module is well covered: 14 backend test files with 283 test cases.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Severity</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+fill('notifyBody',[
+["Condo document shared","Residents who can newly read it","New document (document.shared)"],
+["Resident uploads to their unit","Property managers","New document in a unit"],
+["Office shares a unit document","People in the unit who can newly read it","New document (document.shared)"],
+["Bulk upload finished","Each unit's residents; the uploader","New documents for your unit; Bulk upload complete"],
+["Bulk upload failed","The uploader","Bulk upload failed"],
+["Library document published or assigned on","The levels it newly reaches","New document in the library"],
+["Library document replaced","Everyone it reaches","Document updated"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+
+fill('permBody',[
+["Condo folders","document:folder:read / create / update / delete","Resources → Documents"],
+["Condo files","document:file:read / create / update / delete","Resources → Documents, audit log, bulk upload (create)"],
+["Unit folders and files (office)","document:unit_folder:* and document:unit_file:*","Units → Unit Details → Documents"],
+["Resident's unit folders and files","document:resident_folder:* and document:resident_file:*","App → Documents → Unit"],
+["General documents (resident)","document:general:read","App → Documents → General"],
+["Universal library","document:library:read / create / update / delete","Document Library"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`);
+
+fill('rulesBody',[
+["Files","Wrong format, or a renamed file","Only pdf, doc, docx, xls, xlsx, ppt, pptx, csv, txt, jpg, png, webp files are accepted, and the file sent is none of them."],
+["Files","File over 25 MB","The File Is Larger Than 25 MB."],
+["Storage","Condo quota full","Do not have space. Please Check Your Property storage quota"],
+["Storage","Unit quota full","Do not have space. Please Check Your unit storage quota"],
+["Folders","Same name in the same place","A folder with this name already exists here."],
+["Folders","Sub-folder inside a sub-folder","A sub-folder cannot hold another folder."],
+["Folders","Delete a folder with things in it","This folder is not empty. Move or delete what is inside first."],
+["Folders","Move a folder into itself","A folder cannot go inside itself."],
+["Unit","Resident edits another resident's file","Only the resident who uploaded this document can change it."],
+["Unit","Resident renames another resident's folder","Only the resident who made this folder can change it."],
+["Unit","Share with someone outside the unit","A document can only be shared with people in this unit."],
+["Bulk","More than 1,000 rows","The metadata file has more than 1000 rows."],
+["Bulk","Column missing","The metadata file is missing the … column."],
+["Bulk","ZIP over 10 MB","The documents archive (ZIP) cannot be larger than 10 MB."],
+["Bulk","No valid rows","There are no valid rows to upload."],
+["Bulk","Upload pressed twice","This bulk upload has already been uploaded."],
+["Library","Condo tries to publish","A condo reads the library; it does not publish to it."],
+["Library","Selected with nobody chosen","Choose at least one …, or publish to all."]
+],r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`);
+
+const tests=[
+["Condo","DO-01","Folders","Create a folder and a sub-folder; try a folder inside the sub-folder.","First two saved; third refused."],
+["Condo","DO-02","Duplicate name","Create two folders with the same name in one place, then in different places.","Refused in the same place; allowed in different places."],
+["Condo","DO-03","Public document","Upload a PDF as Public.","Every resident sees it under General documents and is notified once."],
+["Condo","DO-04","Shared document","Upload Shared with one resident of unit A.","Only that resident sees it and is notified; others do not see it."],
+["Condo","DO-05","Private document","Upload Private.","No resident sees it; it shows in the office list."],
+["Condo","DO-06","Edit without re-alert","Edit the title of the shared document; then add a second reader.","Only the new reader is notified."],
+["Condo","DO-07","Move and delete","Move a file to another folder; delete a non-empty folder; empty it and delete.","Move works; delete refused while not empty; allowed when empty."],
+["Files","DO-08","Formats","Upload PDF, DOCX, XLSX, PNG, CSV; then an .exe renamed to .pdf.","All accepted except the renamed file."],
+["Files","DO-09","Size limits","Upload a 30 MB PDF and a 3 MB JPG.","Both refused; a 20 MB PDF and a 1 MB JPG are accepted."],
+["Files","DO-10","Non-English name","Upload a file named in Chinese.","The name shows and downloads correctly."],
+["Files","DO-11","Preview and download","Preview, then download a file; open the audit log.","Both work; both openings are in the audit log."],
+["Files","DO-12","Link expiry","Copy a download link; open it again after it expires.","The old link no longer works."],
+["Storage","DO-13","Unit quota","Condo sets Unit Storage 1 MB; upload 2 files of 0.6 MB to one unit.","The second is refused with the unit storage message."],
+["Storage","DO-14","Condo quota","Set the condo storage just above current use; upload a bigger file.","Refused with the property storage message; storage screen shows usage."],
+["Unit","DO-15","Resident adds unit file","Resident 1 of unit A uploads with Share With My Unit.","Resident 2 sees it; property managers get New document in a unit."],
+["Unit","DO-16","Private to uploader","Resident 1 uploads Private.","Resident 2 does not see it."],
+["Unit","DO-17","Only own changes","Resident 2 tries to edit Resident 1's file and rename their folder.","Both refused with the own-only messages."],
+["Unit","DO-18","Share outside unit","Try to share a unit file with the unit B resident.","Refused, or unit B residents are not offered."],
+["Unit","DO-19","Office edits unit","PM: Units → unit A → Documents; edit and delete a resident's file.","Allowed; the resident sees the change in the app."],
+["Unit","DO-20","General is read-only","Resident opens General documents.","Can view and download; no edit, move or delete."],
+["Bulk","DO-21","Template","Download the template.","Columns: Unit Name, Document Filename, Title, Folder Name, Sub-Folder Name."],
+["Bulk","DO-22","Validation results","Metadata with one row each: valid, unknown unit, missing file, duplicate, missing data.","Each row shows the matching result; report downloads."],
+["Bulk","DO-23","Upload valid rows","Press Bulk Upload.","Shows processing, then uploaded; only valid rows filed into each unit; residents and uploader notified."],
+["Bulk","DO-24","Press twice","Press Bulk Upload again on the same batch.","Refused: already uploaded."],
+["Bulk","DO-25","Folder rules","No folder chosen on screen and a row without Folder Name.","That row shows Missing data."],
+["Library","DO-26","Installer publishes to all","Installer publishes Public.","Every condo of that installer sees it and is told."],
+["Library","DO-27","Selected condos","Installer publishes to 1 of 2 condos.","Only that condo sees it."],
+["Library","DO-28","Assign on","Distributor receives a selected HQ document; assigns it to one installer.","Only that installer and its condos see it."],
+["Library","DO-29","New version","Replace Existing Version.","Everyone sees the new file; the old one is in Version History; readers told Document updated."],
+["Library","DO-30","Condo cannot publish","PM tries to publish to the library.","Refused."],
+["Permissions","DO-31","Missing ticks","Remove document:file:create from a PM role.","Add document and Bulk Upload are hidden or refused."],
+["Gaps","DO-32","Gap: ZIP size","Validate a 50 MB ZIP of 300 files.","Decide the intended limit. Today it is refused over 10 MB, although the code elsewhere allows 200 MB."]
+];
+const KEY='documents-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" id="c-${esc(id)}" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["Bulk ZIP limit","t-part","Medium","A hard-coded 10 MB check was added in the controller (marked \"ADD THIS 10MB CHECK\"), while the upload limit and the service are built for 200 MB. 10 MB holds only a few scanned agreements, so a real bulk upload of 1,000 files will not fit. Agree the limit and remove the leftover code."],
+["Bulk upload is unit-only","t-ok","Note","Bulk upload files into unit documents only, never the condo's general documents. This is by design; check it matches how offices used iPlus."],
+["Universal library","t-ok","Note","New in Omnia with no iPlus equivalent; needs business sign-off of the publish and assign-on rules."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
