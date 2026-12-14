@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facility booking guide</title>
+<meta name="claude:search" content="A guide to the facility booking module: setting up facilities, the booking status flow, fees, deposits and payment methods, cancellations and refunds, no-show rules and bans, notifications, the validation messages to trigger, and a 47-case test checklist. Includes a status flow diagram and known gaps against the legacy amenity module. Also called an amenity booking handbook, onboarding guide or test plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5866,#9fbfcc);--line:light-dark(#b9d9e4,#1d4a5c);--pink:#ff2e7e;--pinkbg:light-dark(#ffe3ee,#3a1426);--ok:light-dark(#0b6b4b,#5fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Space Grotesk",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:light-dark(#d6f5e8,#0f3b2d);color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:light-dark(#fff1cc,#3b300c);color:light-dark(#7a5300,#ffd56b)}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--pink)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Facility booking: what it is, how it flows, how to test it</h1>
+<p class="lede">Residents book condo facilities such as BBQ pits, function rooms and tennis courts from the Omnia app. The office sets each facility up, approves bookings, collects fees and deposits, and handles refunds and no-shows in the Property Manager portal. Guards and door controllers confirm who turned up. This guide covers the module on <code>develop</code>, last merged 11–12 December 2026. It replaces the iPlusLiving "Amenity" module.</p>
+
+<figure>
+<svg viewBox="0 0 1000 360" role="img" aria-label="A booking can wait on the booking fee, then on office approval, then on the deposit, before it is confirmed and then completed. It can be rejected while pending, cancelled at any open stage, or cancelled as a no-show.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff2e7e"/></marker>
+</defs>
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="40" width="130" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="75" y="66" text-anchor="middle" font-weight="600">Resident</text>
+<text x="75" y="84" text-anchor="middle">or office books</text>
+<line x1="140" y1="70" x2="176" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="180" y="44" width="140" height="52" rx="26" fill="var(--bg)" stroke="currentColor"/>
+<text x="250" y="66" text-anchor="middle" font-weight="600">Awaiting</text>
+<text x="250" y="84" text-anchor="middle" font-weight="600">Booking Fee</text>
+<line x1="320" y1="70" x2="356" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="338" y="58" text-anchor="middle" font-size="11">paid</text>
+<rect x="360" y="44" width="140" height="52" rx="26" fill="var(--bg)" stroke="currentColor"/>
+<text x="430" y="66" text-anchor="middle" font-weight="600">Pending</text>
+<text x="430" y="84" text-anchor="middle" font-weight="600">Approval</text>
+<line x1="500" y1="70" x2="536" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="518" y="58" text-anchor="middle" font-size="11">approved</text>
+<rect x="540" y="44" width="140" height="52" rx="26" fill="var(--bg)" stroke="currentColor"/>
+<text x="610" y="66" text-anchor="middle" font-weight="600">Awaiting</text>
+<text x="610" y="84" text-anchor="middle" font-weight="600">Deposit</text>
+<line x1="680" y1="70" x2="716" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="698" y="58" text-anchor="middle" font-size="11">paid</text>
+<rect x="720" y="44" width="130" height="52" rx="26" fill="currentColor"/>
+<text x="785" y="75" text-anchor="middle" font-weight="600" fill="var(--bg)">Confirmed</text>
+<line x1="850" y1="70" x2="876" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="880" y="44" width="110" height="52" rx="26" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="935" y="75" text-anchor="middle" font-weight="600">Completed</text>
+<text x="935" y="118" text-anchor="middle" font-size="11">slot ends or</text>
+<text x="935" y="132" text-anchor="middle" font-size="11">checked out</text>
+<text x="430" y="20" text-anchor="middle" font-size="12">each step is skipped when it does not apply: no fee, auto-approval, no deposit</text>
+<!-- rejected -->
+<line x1="430" y1="96" x2="430" y2="166" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="438" y="136" font-size="11">office rejects</text>
+<rect x="360" y="170" width="140" height="44" rx="22" fill="none" stroke="currentColor"/>
+<text x="430" y="197" text-anchor="middle" font-weight="600">Rejected</text>
+<!-- cancelled -->
+<path d="M250 96 V 260 H 556" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="610" y1="96" x2="610" y2="238" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="760" y1="96" x2="680" y2="242" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="560" y="240" width="150" height="44" rx="22" fill="none" stroke="currentColor"/>
+<text x="635" y="267" text-anchor="middle" font-weight="600">Cancelled</text>
+<text x="400" y="252" text-anchor="middle" font-size="11">resident or office cancels; refunds follow the penalty rule</text>
+<!-- no show -->
+<line x1="800" y1="96" x2="840" y2="236" stroke="#ff2e7e" stroke-width="1.5" marker-end="url(#arp)"/>
+<rect x="760" y="240" width="230" height="44" rx="22" fill="var(--pinkbg)" stroke="#ff2e7e"/>
+<text x="875" y="267" text-anchor="middle" font-weight="600" fill="#ff2e7e">Cancelled - No Show</text>
+<text x="875" y="304" text-anchor="middle" font-size="11">nobody checked in by start + grace</text>
+<text x="875" y="320" text-anchor="middle" font-size="11">counts toward a soft or hard ban</text>
+<!-- gap -->
+<rect x="10" y="300" width="520" height="44" rx="8" fill="var(--pinkbg)" stroke="#ff2e7e"/>
+<text x="270" y="327" text-anchor="middle" fill="#ff2e7e" font-weight="600">Not built: auto-cancel when fee, deposit or approval is overdue</text>
+</g>
+</svg>
+<figcaption>Booking status flow, as the status chip shows it. Only one chip shows at a time, in this order: Cancelled or Rejected, Awaiting Booking Fee, Pending Approval, Awaiting Deposit, then Confirmed or Completed. The pink box is iPlus behaviour Omnia does not have yet.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#what">What it is</a><a href="#terms">Terms</a><a href="#setup">Setup</a><a href="#flow">Booking flow</a><a href="#money">Money</a><a href="#cancel">Cancel and refund</a><a href="#noshow">No-show</a><a href="#notify">Notifications</a><a href="#rules">Rules</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="what">
+<div class="in">
+<h2>Three apps, four kinds of user</h2>
+<div class="grid">
+<div class="card"><h3>Resident · Omnia app</h3><ul>
+<li>Facilities list, details, terms</li>
+<li>Pick a date on the calendar, then slots</li>
+<li>Review, pay by card, PayNow, wallet or cheque/cash</li>
+<li>My bookings, receipt, cancel, refunds</li>
+<li>Check in and out from the app, if the condo allows it</li>
+<li>Facility access: door access during the booking</li></ul></div>
+<div class="card"><h3>Condo office · PM portal</h3><ul>
+<li>Facilities: create, edit, publish, draft, delete</li>
+<li>Booking History and the Approval tab</li>
+<li>Manual booking on a resident's behalf</li>
+<li>Approve, reject, collect fee or deposit, refund, charge deposit, mark no-show</li>
+<li>Import and export bookings, receipts, monthly report</li>
+<li>No-show rules, holidays, facility groups</li></ul></div>
+<div class="card"><h3>Guard · guard app or portal</h3><ul>
+<li>Today's bookings for each facility</li>
+<li>Facility logs across facilities</li></ul></div>
+<div class="card"><h3>Installer and hardware</h3><ul>
+<li>Micro Engine connection for the condo</li>
+<li>Each facility's controller wiring</li>
+<li>A door tap during a booking counts as attendance</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="terms">
+<div class="in">
+<h2>Words you will meet</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody id="termsBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="setup">
+<div class="in">
+<h2>Setting up a facility</h2>
+<p>Most booking behaviour comes from the facility's setup, so know where each setting lives before you test. PM portal → Facilities → Add or Edit facility.</p>
+<div class="grid">
+<div class="card"><h3>General</h3><ul>
+<li>Name, description, images, amenity icon, display order</li>
+<li>Status: Draft or Published. Only published facilities show in the app.</li>
+<li>Booking required, auto-approval, one slot or many slots per booking</li>
+<li>Block same-day booking</li>
+<li>Terms and conditions</li></ul></div>
+<div class="card"><h3>Time and slots</h3><ul>
+<li>Slots per day of the week, each marked peak or non-peak</li>
+<li>Advance booking from and to (how early and how late you can book)</li>
+<li>Minimum reservation duration</li>
+<li>Cancellation policy: the latest time a resident can cancel before the start</li>
+<li>Holidays and non-working days; out-of-service periods</li></ul></div>
+<div class="card"><h3>Money</h3><ul>
+<li>Rates: peak and non-peak; fee type flat, per slot or per hour</li>
+<li>Cancellation penalty: percent, and how many days before the start it applies</li>
+<li>Manual (cheque/cash) payment allowed, with text</li>
+<li>Booking fee due by, and deposit due by</li>
+<li>Deposit amount, group deposit</li>
+<li>Group booking discount</li></ul></div>
+<div class="card"><h3>Quota (Criteria)</h3><ul>
+<li>Caps per unit over a period: hours, sessions, peak or non-peak</li>
+<li>Caps per unit per day</li>
+<li>Last-minute bookings can skip the quota, up to N per day</li>
+<li>Most facilities per group booking</li></ul></div>
+<div class="card"><h3>Access</h3><ul>
+<li>Staff and contractors allowed to book</li>
+<li>Blocks allowed to book</li>
+<li>Assisted booking: residents ask the office to book</li>
+<li>Micro Engine controllers, security and energy control</li></ul></div>
+<div class="card"><h3>Condo-wide settings</h3><ul>
+<li>Payment Settings: which methods are accepted for booking fee and for deposit</li>
+<li>Who pays processing fees: resident or condo</li>
+<li>No-show feature on or off; app check-in on or off</li>
+<li>Slot hold time, 10 minutes by default</li>
+<li>Days after the end that the office can still cancel</li>
+<li>Booking note, prompts and labels</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="flow">
+<div class="in">
+<h2>A booking, step by step</h2>
+<ol class="steps">
+<li><div><b>Eligibility and calendar</b>The app checks whether the resident's unit may book this facility at all (blocks, bans, assisted booking), then shows each date's status and the unit's remaining quota.</div></li>
+<li><div><b>Pick slots</b>Choosing slots holds them for the slot hold time (10 minutes by default) so nobody else can take them during checkout. Leaving releases the hold.</div></li>
+<li><div><b>Review and quote</b>The summary shows the booking fee (peak and non-peak), any processing fee for the chosen method, the deposit, and the due dates.</div></li>
+<li><div><b>Pay</b>Card: the card is authorised first, then charged. PayNow: a QR code is shown and the booking confirms when Stripe reports payment. Wallet: taken from the balance at once. Cheque or cash: the booking shows Awaiting Booking Fee until the office collects it.</div></li>
+<li><div><b>Approval</b>With auto-approval the booking moves on at once; otherwise it waits in the office's Approval tab as Pending Approval.</div></li>
+<li><div><b>Deposit</b>If the facility takes a deposit, it shows Awaiting Deposit until it is paid online or collected by the office.</div></li>
+<li><div><b>Confirmed and reminded</b>The resident gets a reminder before the start if the facility has a reminder lead time set.</div></li>
+<li><div><b>Use and check-in</b>A door tap or app check-in during the booking counts as attendance. Checking out ends it early.</div></li>
+<li><div><b>After</b>The booking shows Completed. The office refunds the deposit, or charges some or all of it, and finishes any refund in progress.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="money">
+<div class="in">
+<h2>Fees, deposits and payment methods</h2>
+<div class="grid">
+<div class="card"><h3>Booking fee</h3><ul>
+<li><b>Flat:</b> the first slot's rate, once</li>
+<li><b>Per slot:</b> each slot's rate, added up</li>
+<li><b>Per hour:</b> each slot's rate times its hours</li>
+<li>Peak and non-peak rates are separate</li>
+<li>Group booking discount, by number of facilities booked together</li></ul></div>
+<div class="card"><h3>Processing fee</h3><ul>
+<li>Card, unless the condo sets its own rate: $0.50 + 2.4% for a Singapore card, 3.4% for an overseas card, added so the condo receives the full amount</li>
+<li>None when the condo absorbs card fees, or bears processing fees</li>
+<li>Other methods: the configured rate, or none. PayNow has none by default.</li></ul></div>
+<div class="card"><h3>Methods</h3><ul>
+<li>Card (Stripe), PayNow (Stripe QR), wallet, cheque/cash</li>
+<li>Card and PayNow can only be paid by the resident, not by the office for them</li>
+<li>Each must be accepted in Payment Settings, separately for fee and deposit</li>
+<li class="gap" style="padding-left:8px">PayLah is offered in the app but is not connected to DBS yet: see Gaps</li></ul></div>
+</div>
+<h3>Ticket numbers</h3>
+<p>Booking <code>BK-2026-00125</code> (numbered per calendar year), group booking <code>GB-2026-00012</code>, payment transaction <code>SFAP00006120</code>.</p>
+</div>
+</section>
+
+<section class="band ice" id="cancel">
+<div class="in">
+<h2>Cancelling and refunds</h2>
+<div class="grid">
+<div class="card"><h3>Who can cancel</h3><ul>
+<li>A resident can cancel their own booking up to the facility's cancellation policy time before the start. After that they see the condo's message, or "Cancellation period has expired, kindly check with your condo management."</li>
+<li>The office can cancel anyone's booking with the Cancel Request permission, even after it ended, up to the condo's "past booking cancellation days".</li>
+<li>Cancelling one booking in a group booking cancels the whole group.</li></ul></div>
+<div class="card"><h3>Booking fee refund</h3><ul>
+<li>With a penalty set: cancelled before the penalty window means a full refund; inside it, the penalty percent is kept and the rest refunded.</li>
+<li>No penalty set: the fee is not refunded.</li>
+<li>The office marks a started refund as complete.</li>
+<li class="gap" style="padding-left:8px">The code marks this formula provisional, pending confirmation of the iPlus formula</li></ul></div>
+<div class="card"><h3>Deposit</h3><ul>
+<li>Refund Deposit: back to the resident, up to what was collected</li>
+<li>Charge Deposit: keep some or all of it for damage, up to what was collected</li>
+<li>Complete deposit refund when the money has gone back</li>
+<li>Pending Refund filter shows everything still owed back</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="noshow">
+<div class="in">
+<h2>No-show rules and bans</h2>
+<p>Turn on the no-show feature in condo settings, then create a rule (PM portal → Facilities → No-show rules) and attach facilities to it.</p>
+<ol class="steps">
+<li><div><b>Judged after the grace period</b>Every minute the job looks at approved bookings whose start plus grace period has passed. A booking made after the grace period already ended gets its own grace period from when it was booked.</div></li>
+<li><div><b>Attended or not</b>Any door tap on the facility's controller during the booking (P0 or P1), or an app check-in, counts as attended. Under a consecutive rule that resets the unit's count.</div></li>
+<li><div><b>No-show</b>Otherwise the booking becomes Cancelled - No Show. With "Release" its slot opens for others; with "Do Not Release" it stays blocked. It counts against the unit across all facilities in the rule.</div></li>
+<li><div><b>Ban</b>At the limit, a <b>soft ban</b> stops new bookings; a <b>hard ban</b> also cancels the unit's upcoming bookings on the rule's facilities. A ban lasts the set number of days, and counts reset after the set days.</div></li>
+<li><div><b>Office actions</b>The rule overview lists tracked units. Take Action lets the office revert no-show entries or lift a ban. Every list exports to CSV.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band ice" id="notify">
+<div class="in">
+<h2>Notifications and scheduled jobs</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Event</th><th>Who is told</th><th>How it is triggered</th></tr></thead>
+<tbody id="notifyBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="rules">
+<div class="in">
+<h2>Messages you should be able to trigger</h2>
+<p>Each of these is a rule the system enforces. A good negative test triggers the message and checks that nothing was saved or charged.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>When</th><th>Message</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Use one SIT condo with Stripe test mode and the wallet turned on, and three facilities: a free BBQ pit with auto-approval, a function room with a fee, deposit, approval and a 2-day 50% penalty, and two tennis courts in a facility group. You need two units, one resident in each, and a PM account. Use Stripe test cards for card and PayNow. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" describe iPlus behaviour, or a risk, that the current build does not cover. Log a bug if they fail.</p>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="in">
+<h2>Known gaps and risks</h2>
+<p>From a code review of <code>develop</code> against iPlusLiving's amenity module. The module is large and well covered: about 80 backend files with 943 backend test cases. These are the places most likely to produce bugs, or questions for the business.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Severity</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+fill('termsBody',[
+["Facility","Something residents book: BBQ pit, function room, court. Called Amenity in iPlus."],
+["Group facility","One facility made of parts, such as a hall that can be booked whole or in halves. Booking a part blocks the whole for that time, and the other way round."],
+["Facility group","A set of separate facilities a unit may only use one of: Set By Day closes the others for the whole day, Set By Time only for overlapping times. Checked per unit."],
+["Group booking","Several facilities booked together in one checkout, with one GB code. Can carry a discount and a single group deposit."],
+["Slot","A bookable time range on a day of the week, marked peak or non-peak."],
+["Hold","A slot kept for you while you pay, 10 minutes by default."],
+["Quota","How much one unit may book: hours or sessions, per period and per day."],
+["Manual booking","The office books for a unit and resident."],
+["Assisted booking","Residents cannot book it themselves; the office does it."],
+["No-show rule","When a booking with no check-in counts as a no-show, and when that leads to a ban."],
+["Micro Engine (ME)","The door and energy controller system. A tap on a facility's controller during a booking proves attendance."]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`);
+
+fill('notifyBody',[
+["Booking submitted (needs approval)","Resident, and property managers","On booking"],
+["Booking confirmed","Resident","At once with auto-approval, or when the office approves"],
+["Booking rejected","Resident, with the reason","Office rejects"],
+["Booking cancelled","Resident if the office cancelled; the office if the resident cancelled","On cancel"],
+["Fee or deposit collected","Resident","Office collects it in the portal (Collect Booking Fee or Collect Deposit)"],
+["Payment reminder","Resident","Office presses Send Payment Reminder, with an optional note. Not automatic: see Gaps."],
+["Deposit refund started, refunded; fee refunded","Resident","Office actions"],
+["Deposit forfeited (charged)","Resident","Office charges the deposit, with a note"],
+["Booking reminder","Resident","Automatic, every minute: once the facility's reminder lead time before the start is reached. Sent once."],
+["No-show, ban, hard-ban cancellation","Resident","No-show job, every minute"],
+["Ban ends","No message; the unit can simply book again","No-show job, when the ban period ends"],
+["Monthly Facilities Booking Report (PDF)","Report recipients set for the condo","Daily 06:00 job sends last month's report once, on the 1st; it can also be downloaded or sent now"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+
+fill('rulesBody',[
+["Slots","Someone took the slot while you were paying","That slot has just been taken. Please choose another."],
+["Slots","Two slots on a facility that allows one","This facility can only be booked one slot at a time."],
+["Slots","Slot not offered by the facility","That slot is not offered by this facility."],
+["Group","More facilities in one group booking than allowed","At most N facilities can be booked together."],
+["Payment","Method not accepted in Payment Settings","This condo does not accept card payment for booking fees. (and the same for PayNow, manual and deposits)"],
+["Payment","Office tries to pay by card or PayNow for a resident","A card payment has to be made by the resident themselves."],
+["Payment","Card deposit with no saved card","Add a card before choosing card for the deposit."],
+["Cancel","Resident cancels after the policy time","Cancellation period has expired, kindly check with your condo management. (or the condo's own message)"],
+["Cancel","Office cancels long after the end","This booking ended too long ago to be cancelled."],
+["Approval","Approve or reject a booking that is not pending","Only a pending booking can be approved."],
+["Deposit","Refund or charge more than was collected","A refund cannot exceed the deposit collected."],
+["No-show","Mark no-show before the start","The booking has not started yet."],
+["Manual booking","Resident not in the chosen unit","That resident does not live in the selected unit."],
+["Bans","Revert entries while banned","Lift the ban first — use a lift-ban action."]
+],r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`);
+
+const tests=[
+["Setup","FA-01","Draft is hidden","Create a facility and leave it Draft; open the app.","Not listed. Publish it: it appears. Move it back to Draft: it disappears."],
+["Setup","FA-02","Slots and peak","Add Mon–Sun slots, two marked peak.","The app shows only those slots, with peak and non-peak labels and prices."],
+["Setup","FA-03","Advance window","Bookable from 1 day to 30 days ahead.","Today and day 31 are not bookable; days 1–30 are."],
+["Setup","FA-04","Holiday and out of service","Add a holiday and an out-of-service period.","Those dates or times show as unavailable."],
+["Setup","FA-05","Block access","Allow only Block A.","A Block B resident is told they cannot book; Block A can."],
+["Book","FA-06","Free, auto-approved","Book the BBQ pit.","Booking Confirmed at once with a BK- number; it appears in the PM Booking History."],
+["Book","FA-07","Slot hold","Two residents pick the same slot; the first pays within 10 minutes.","The second gets: That slot has just been taken. Please choose another."],
+["Book","FA-08","Hold expires","Pick a slot and wait past the hold time.","The slot is free again for others."],
+["Book","FA-09","Quota","Criteria: 2 sessions per week. Book 3 in one week.","The third is refused with the quota message; the quota shown in the app counts down."],
+["Book","FA-10","Same-day block","Turn on Block same-day booking; try today.","Today is not bookable."],
+["Book","FA-11","Facility group by day","Courts 1 and 2 in a Set By Day group. Book court 1, then court 2 the same day.","Court 2 is refused for the same unit; another unit can still book it."],
+["Book","FA-12","Group facility","Book half of a group hall, then the whole hall at the same time.","The whole hall is unavailable at that time."],
+["Book","FA-13","Group booking","Book two facilities in one checkout.","Both share one GB- code; the discount applies if set; cancelling one cancels both."],
+["Book","FA-14","Manual booking","PM: book for a unit and resident; then pick a resident from another unit.","The first is saved; the second is refused: That resident does not live in the selected unit."],
+["Pay","FA-15","Card, local","Pay the function room fee with a Singapore test card.","Processing fee is 0.50 + 2.4% grossed up; the booking moves past Awaiting Booking Fee; an SFAP transaction is shown."],
+["Pay","FA-16","Card, overseas","Pay with an overseas test card.","Processing fee uses 3.4%."],
+["Pay","FA-17","Condo absorbs card fee","Payment Settings: Stripe handling fee absorbed. Pay by card.","No processing fee is charged."],
+["Pay","FA-18","PayNow","Pay by PayNow; complete the test QR.","QR shown; booking updates when payment completes; no processing fee."],
+["Pay","FA-19","Wallet","Pay from the wallet with enough balance, then with too little.","First: balance reduced and paid. Second: refused, nothing booked."],
+["Pay","FA-20","Cheque or cash","Choose manual payment.","Awaiting Booking Fee; PM Collect Booking Fee moves it on and the resident is told."],
+["Pay","FA-21","Method not accepted","Remove card from booking fee methods; try card.","Card is not offered, or the API refuses it."],
+["Approve","FA-22","Approve","PM: Approval tab → approve a pending booking.","Moves on (to Awaiting Deposit or Confirmed); resident notified."],
+["Approve","FA-23","Reject with reason","Reject with a reason.","Booking Rejected; resident notified with the reason. If a fee was paid, check with the developer how it is refunded."],
+["Deposit","FA-24","Collect deposit","PM: Collect Deposit (cheque or cash).","Booking Confirmed; resident notified."],
+["Deposit","FA-25","Refund deposit","After the booking: Refund Deposit, then Complete deposit refund.","Shown under Pending Refund until complete; resident notified at each step."],
+["Deposit","FA-26","Charge deposit","Charge 50 of a 100 deposit with a note; then try 200.","First: forfeited with the note shown. Second: refused."],
+["Cancel","FA-27","Resident cancels early","Cancel 5 days ahead; 2-day 50% penalty.","Booking Cancelled; full fee refunded."],
+["Cancel","FA-28","Resident cancels inside penalty","Cancel 1 day ahead.","50% kept, 50% refunded."],
+["Cancel","FA-29","Too late for resident","Cancel after the cancellation policy time.","Refused with the condo's message."],
+["Cancel","FA-30","Office cancels past booking","PM cancels a booking that ended yesterday, then one past the allowed days.","First allowed; second: This booking ended too long ago to be cancelled."],
+["Cancel","FA-31","Permission","PM role without Cancel Request tries to cancel another person's booking.","Refused."],
+["Access","FA-32","App check-in","Turn on app check-in; check in during the booking, then check out.","Check-in recorded; checking out shows Completed early."],
+["Access","FA-33","Door tap","Tap the facility controller during the booking (P0 or P1 event).","A row in Booking Access History; the booking counts as attended."],
+["Access","FA-34","Guard view","Guard: Today's Bookings for the facility.","Lists today's bookings with their status."],
+["No-show","FA-35","No-show cancel","Rule: grace 15 min, release. Do not check in.","15 min after the start: Cancelled - No Show; slot released; resident notified."],
+["No-show","FA-36","Do not release","Same with Do Not Release.","No-show; slot stays blocked."],
+["No-show","FA-37","Soft ban","Limit 2, soft ban 7 days; make 2 no-shows.","Unit is banned from new bookings for 7 days and notified."],
+["No-show","FA-38","Hard ban","Hard ban with an upcoming booking.","Upcoming bookings on the rule's facilities are cancelled; unit notified."],
+["No-show","FA-39","Lift and revert","PM: Take Action → lift ban, then revert an entry.","Ban lifted; count reduced. Revert while banned is refused."],
+["Notify","FA-40","Booking reminder","Reminder 1 hour before; book a slot starting in 2 hours.","One push about an hour before the start, not repeated."],
+["Reports","FA-41","Export and import","Export Booking History; download the import template and import 3 rows.","CSV matches the filters; imported bookings appear with correct status and due dates."],
+["Reports","FA-42","Receipt and monthly report","Download a receipt; download and send the monthly report.","Receipt PDF matches the booking; recipients get the report."],
+["Gaps","FA-43","Gap: unpaid fee auto-cancel","Manual or PayNow fee unpaid past its due date.","iPlus cancels it and frees the slot. Today the booking stays Awaiting Booking Fee."],
+["Gaps","FA-44","Gap: unpaid deposit auto-cancel","Deposit unpaid past its due date.","iPlus cancels it. Today it stays Awaiting Deposit."],
+["Gaps","FA-45","Gap: pending approval past start","Leave a booking Pending Approval past its start time.","iPlus cancels it. Today it stays pending."],
+["Gaps","FA-46","Gap: automatic payment and deposit reminders","Set payment and deposit reminder lead times; leave a fee unpaid.","iPlus sends them automatically. Today only the office's manual reminder exists."],
+["Gaps","FA-47","Gap: PayLah","With PayLah accepted for a condo, pay a booking by PayLah.","Must take real money through DBS. Today it is marked paid without any payment: block before go-live."]
+];
+const KEY='facility-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" id="c-${esc(id)}" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["PayLah not connected","t-gap","High","Facility payments by PayLah go to a placeholder that always reports success, so the booking is marked paid with no money taken. The app offers DBS PayLah! wherever the condo accepts it."],
+["No auto-cancel of overdue bookings","t-gap","High","iPlus cancels, and frees the slot, when a cheque/cash or PayNow fee or a deposit is unpaid past its due date, or a booking is still pending at its start. Omnia works out and shows the due dates but never acts on them."],
+["No automatic payment or deposit reminders","t-part","Medium","Lead times for payment and deposit reminders are saved and shown, but no job sends them. iPlus schedules both. Only the manual Send Payment Reminder works."],
+["Refund formula provisional","t-part","Medium","The cancellation refund rule is marked in the code as provisional until the iPlus formula is confirmed. Compare a few real iPlus cancellations before sign-off."],
+["Settings with no effect yet","t-part","Low","Allow extra day in month, lighting control and door control access, and max number of group bookings are saved in the portal, but the backend never reads them. Ask whether each is in scope."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
