@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory module guide</title>
+<meta name="claude:search" content="A guide to the condo directory: the office's list of residents, council members and staff with filters, contact privacy, export, additional details and delete, and the residents' own directory in the app. Covers permissions, the messages to trigger and a test checklist, with a diagram comparing what the office and residents can see. Also called a resident directory handbook or test plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5866,#9fbfcc);--line:light-dark(#b9d9e4,#1d4a5c);--pink:#ff2e7e;--pinkbg:light-dark(#ffe3ee,#3a1426);--ok:light-dark(#0b6b4b,#5fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Space Grotesk",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:light-dark(#d6f5e8,#0f3b2d);color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:light-dark(#fff1cc,#3b300c);color:light-dark(#7a5300,#ffd56b)}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--pink)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Directory: what it is, who sees whom, how to test it</h1>
+<p class="lede">The Directory lists the people of one condo: residents, council members and staff. The office uses it in the Property Manager portal to find, view, export and tidy up records. Residents get a narrower Resident Directory in the Omnia app that shows only neighbours who chose to be listed. This guide covers the module on <code>develop</code>, last merged 11–12 December 2026. It replaces iPlusLiving's Directory (Module 36).</p>
+
+<figure>
+<svg viewBox="0 0 1000 300" role="img" aria-label="The office's directory shows everyone in the condo with every status, and shows other people's phone and email only with the View Other Profile permission. The resident app shows only active residents who chose to be listed, and their contact details only if they chose to show them.">
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+<!-- left: office -->
+<rect x="10" y="10" width="470" height="280" rx="14" fill="var(--bg)" stroke="currentColor"/>
+<text x="245" y="40" text-anchor="middle" font-weight="600" font-size="16">Office · PM portal</text>
+<g>
+<rect x="30" y="60" width="130" height="36" rx="18" fill="currentColor"/><text x="95" y="83" text-anchor="middle" font-weight="600" fill="var(--bg)">Residents</text>
+<rect x="175" y="60" width="140" height="36" rx="18" fill="currentColor"/><text x="245" y="83" text-anchor="middle" font-weight="600" fill="var(--bg)">Council</text>
+<rect x="330" y="60" width="130" height="36" rx="18" fill="currentColor"/><text x="395" y="83" text-anchor="middle" font-weight="600" fill="var(--bg)">Staff</text>
+</g>
+<text x="245" y="126" text-anchor="middle">Every status: Active, Activation pending, Inactive</text>
+<text x="245" y="150" text-anchor="middle">Filters: Role, Role Category, Tower, Floor, Stack, Status, search</text>
+<rect x="40" y="170" width="410" height="44" rx="8" fill="var(--ice)"/>
+<text x="245" y="190" text-anchor="middle" font-weight="600">Others' phone and email</text>
+<text x="245" y="206" text-anchor="middle" font-size="12">only with View Other Profile, which overrides a resident's choice</text>
+<text x="245" y="242" text-anchor="middle">View detail · Additional details · Export · Delete</text>
+<text x="245" y="266" text-anchor="middle" font-size="12">Edit opens the screen that owns the record</text>
+<!-- right: resident -->
+<rect x="520" y="10" width="470" height="280" rx="14" fill="var(--ice)" stroke="currentColor"/>
+<text x="755" y="40" text-anchor="middle" font-weight="600" font-size="16">Resident · Omnia app</text>
+<rect x="690" y="60" width="130" height="36" rx="18" fill="currentColor"/><text x="755" y="83" text-anchor="middle" font-weight="600" fill="var(--bg)">Residents</text>
+<text x="755" y="126" text-anchor="middle">Only active residents of the same condo</text>
+<text x="755" y="150" text-anchor="middle">who set Show profile to Everyone; not themselves</text>
+<rect x="550" y="170" width="410" height="44" rx="8" fill="var(--bg)"/>
+<text x="755" y="190" text-anchor="middle" font-weight="600">Phone and email</text>
+<text x="755" y="206" text-anchor="middle" font-size="12">only if that resident turned on Show contact info</text>
+<text x="755" y="242" text-anchor="middle">No staff, council, vehicles, cards or notes</text>
+<text x="755" y="266" text-anchor="middle" font-size="12">Filters: Tower and Unit, search</text>
+</g>
+</svg>
+<figcaption>The same people, two very different views. Most directory bugs are someone seeing a person or a phone number they should not.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#what">What it is</a><a href="#office">Office view</a><a href="#resident">Resident view</a><a href="#perm">Permissions</a><a href="#actions">Actions</a><a href="#rules">Messages</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="what">
+<div class="in">
+<h2>Who is in the directory</h2>
+<div class="grid">
+<div class="card"><h3>Residents</h3><ul>
+<li>Everyone with an active or inactive membership in a unit of the condo</li>
+<li>Shown with unit, resident role, status</li>
+<li>View detail adds vehicles, access cards and additional details</li></ul></div>
+<div class="card"><h3>Council members</h3><ul>
+<li>Residents holding a council seat, with designation and term</li>
+<li>Not editable here: edit the person from Unit → Occupant</li></ul></div>
+<div class="card"><h3>Staff</h3><ul>
+<li>The condo's staff, with designation, emergency contact and service categories</li>
+<li>Contractors and developer groups from iPlus are not offered: they have no accounts in Omnia yet</li></ul></div>
+</div>
+<p class="small" style="margin-top:16px">Statuses: Active, Activation pending (never activated the account), Inactive.</p>
+</div>
+</section>
+
+<section class="band ice" id="office">
+<div class="in">
+<h2>The office's directory (PM portal → Directory)</h2>
+<ol class="steps">
+<li><div><b>List and filter</b>Everyone, every status, sorted by unit. Filter by Role (Residents, Council Members, Staff), Role Category, Tower, Floor, Stack and Status, or search by name, unit, phone or email. Search only matches what you can see: a hidden phone number cannot be found by typing it.</div></li>
+<li><div><b>View detail</b>Basic details, and the blocks for that kind of person: resident role; or staff designation, emergency contact and service categories; or council designation and term. Residents also show vehicles (active or approved), access cards and additional details.</div></li>
+<li><div><b>Contact details</b>Other people's phone and email show only with View Other Profile. That permission overrides a resident's hide-contact setting, which only hides them from other people in the same unit. Without it the row shows contact hidden.</div></li>
+<li><div><b>Edit</b>The Edit button opens the screen that owns the record: Unit → Occupant for residents, Staff for staff. It only shows if you have that screen's permission. A person's role is changed only from Unit → Occupant.</div></li>
+<li><div><b>Additional details</b>Free-text lines kept per person, up to 50, with Manage Additional Field.</div></li>
+<li><div><b>Export</b>CSV of Unit Name, Name, Role, Phone, Email, matching the filters. Download it, or Export to Mail to send it to your own login email only.</div></li>
+<li><div><b>Delete Others</b>Removes the person from this condo in that role. The account itself is kept. Residents are taken out of the unit and their sessions end; staff are marked removed (pending work must be reassigned first); a council term ends early. You can never delete your own row.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="resident">
+<div class="in">
+<h2>The Resident Directory (Omnia app)</h2>
+<div class="grid">
+<div class="card"><h3>Who is listed</h3><ul>
+<li>Other active residents of the same condo</li>
+<li>Only those whose profile setting is Everyone; None hides them completely</li>
+<li>Never the viewer themselves; never staff or council as such</li></ul></div>
+<div class="card"><h3>What is shown</h3><ul>
+<li>Name, unit and tower</li>
+<li>Phone and email only if that resident turned on Show contact info</li>
+<li>No vehicles, cards or notes</li></ul></div>
+<div class="card"><h3>Access</h3><ul>
+<li>Needs Directory → View for residents (<code>directory:resident_directory:read</code>)</li>
+<li>Every kind of resident has it by default; take it away on Manage Role Permissions to hide the screen</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="perm">
+<div class="in">
+<h2>Permissions (Manage Role Permissions → Directory)</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tick</th><th>Code</th><th>Allows</th></tr></thead>
+<tbody id="permBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="actions">
+<div class="in">
+<h2>What Delete Others does to each kind of record</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Record</th><th>What happens</th><th>Account</th></tr></thead>
+<tbody id="delBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="rules">
+<div class="in">
+<h2>Messages you should be able to trigger</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>When</th><th>Message</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Use one SIT condo with two towers. You need: resident R1 (Show profile Everyone, Show contact info on), R2 in the same unit (contact info off), R3 (Show profile None), R4 who has never activated, a moved-out resident, a council member, a staff member, and two PM roles, one with View Other Profile and one without. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" need a business decision on the current build.</p>
+</div>
+</section>
+
+<section class="band ice" id="gaps">
+<div class="in">
+<h2>Known gaps and decisions</h2>
+<p>From a code review of <code>develop</code> against iPlusLiving's directory. Covered by 5 backend test files with 51 test cases.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Severity</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+fill('permBody',[
+["View","Directory menu (read)","See the directory list and details"],
+["View Other Profile","directory:other_profile:read","See other people's phone and email"],
+["Export","directory:export:execute","Download CSV and Export to Mail"],
+["Update","directory:profile:update","Edit one's own record"],
+["Update Others","directory:other_profile:update","Edit anyone's record (through its own screen)"],
+["Delete Others","directory:other_profile:delete","Delete Others on the list"],
+["Manage Additional Field","directory:additional_field:update","Edit additional details"],
+["Update Profile","directory:my_profile:update","Update Profile on the office's own My Profile"],
+["Resident: View","directory:resident_directory:read","Resident Directory in the app"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`);
+
+fill('delBody',[
+["Resident","Taken out of that unit, as Unit → Occupant delete does; their sessions end","Kept"],
+["Staff","Marked removed, as on the Staff screen; pending work must be reassigned first","Kept"],
+["Council member","Council term ends early; they stay a resident","Kept"],
+["Your own row","Never deletable","Kept"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+
+fill('rulesBody',[
+["Delete your own row","You cannot delete your own directory record."],
+["More than 50 additional details","At most 50 additional details."],
+["Export to Mail with no email on the account","Your account has no email address to send to."],
+["Open a record that does not exist or is in another condo","Directory entry not found."],
+["Resident opens someone not listed to them","Resident not found in the directory."]
+],r=>`<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td></tr>`);
+
+const tests=[
+["Office","DI-01","Everyone listed","PM opens Directory with no filters.","Residents, council and staff of this condo only, every status; R4 shows Activation pending; the moved-out resident shows Inactive or is absent as the business expects."],
+["Office","DI-02","Filters","Filter by Role, Role Category, Tower, Floor, Stack, Status in turn.","Each narrows the list correctly; Floor and Stack options follow the chosen tower."],
+["Office","DI-03","Search","Search by name, unit, phone and email.","Matches found; with contacts hidden, searching a phone finds nothing."],
+["Office","DI-04","Contacts hidden","PM role without View Other Profile opens R2.","Phone and email hidden."],
+["Office","DI-05","Contacts shown","PM role with View Other Profile opens R2 (who hid contact info).","Phone and email shown: the permission overrides the resident's choice."],
+["Office","DI-06","View detail by kind","Open a resident, a staff member and a council member.","Resident: role, vehicles, cards, additional details. Staff: designation, emergency contact, service categories. Council: designation and term."],
+["Office","DI-07","Edit routes","Press Edit on a resident and on staff; look for Edit on a council row.","Opens Unit → Occupant and Staff edit; no Edit on council."],
+["Office","DI-08","Edit needs permission","PM role without Update Others.","No Edit button on other people's rows."],
+["Office","DI-09","Additional details","Add 3 lines, save, reload; then try 51.","3 kept; 51 refused."],
+["Export","DI-10","CSV","Filter to one tower and export.","CSV with Unit Name, Name, Role, Phone, Email for that tower only."],
+["Export","DI-11","Export to Mail","Export to Mail.","CSV arrives at the PM's own login email; no option to type another address."],
+["Export","DI-12","No permission","PM role without Export.","Export buttons hidden; the API refuses."],
+["Delete","DI-13","Delete resident","Delete Others on R1.","R1 removed from the unit and logged out; account still exists; Unit → Occupant shows it."],
+["Delete","DI-14","Delete staff with work","Delete a staff member with pending work.","Refused until the work is reassigned."],
+["Delete","DI-15","Delete council member","Delete Others on a council row.","Term ends; person stays a resident."],
+["Delete","DI-16","Own row","Try to delete your own row.","Refused."],
+["Resident","DI-17","Who is listed","R1 opens the Resident Directory.","Sees other active residents who chose Everyone; not R3, not R4, not themselves, no staff."],
+["Resident","DI-18","Contacts","R1 opens R2 and another resident with contact info on.","R2's phone and email hidden; the other's shown."],
+["Resident","DI-19","Hide yourself","R1 sets Show profile to None; another resident reloads.","R1 no longer listed."],
+["Resident","DI-20","Not listed by id","Open R3's profile directly by its id.","Refused: Resident not found in the directory."],
+["Resident","DI-21","Permission off","Remove Directory → View from the resident role.","The Directory screen is hidden in the app and the API refuses."],
+["Gaps","DI-22","Gap: export and privacy","PM role with Export but without View Other Profile exports.","Today the CSV includes every phone and email, including residents who hid theirs, as the spec says. Confirm this is acceptable under PDPA."]
+];
+const KEY='directory-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" id="c-${esc(id)}" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["Export ignores contact privacy","t-part","Decision","The export is meant for communication campaigns and deliberately includes every phone and email, even for someone who cannot see them on screen and for residents who hid them. It goes only to people with Export, and Export to Mail only to their own email. Confirm with the business and the DPO."],
+["Contractors and developer groups","t-part","Decision","iPlus listed contractors and developer staff; Omnia has no accounts for them yet, so they are not in the Role filter or the list."],
+["Moved-out residents","t-ok","Check","Inactive memberships are listed for the office. Confirm whether moved-out residents should still appear, and how they are labelled."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
