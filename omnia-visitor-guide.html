@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitor module guide</title>
+<meta name="claude:search" content="A guide to the Omnia (Genio360) Visitor module: resident invitations with QR and PIN, e-invite sharing, guard gate checks, walk-ins, check-in and check-out, overstay, visitor settings, notifications, a test checklist and the known gaps against iPlus. Also called a visitor management walkthrough or QA test plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Visitors: what it is, how it flows, how to test it</h1>
+<p class="lede">Residents invite guests from the Omnia app and share a QR code and PIN. The guard checks the pass at the gate or registers walk-ins. Every entry and exit is logged for the resident and the condo office. This guide covers the module as built on the <code>develop</code> branch, last merged 21–22 December 2026.</p>
+
+<figure>
+<svg viewBox="0 0 980 340" role="img" aria-label="Three ways in: a resident pass, a guard walk-in, and a doorbell call from the lobby panel. A pass is Active until its window ends, then Expired, or Completed when every guest has left, or Cancelled. At the gate a visit is Checked In, then Checked Out; overstay is flagged when the visit window passes.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+</defs>
+<g font-family="Public Sans, sans-serif" font-size="13" fill="currentColor">
+<!-- sources -->
+<rect x="10" y="20" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="95" y="43" text-anchor="middle" font-weight="600">Resident invites</text>
+<text x="95" y="61" text-anchor="middle">app · QR + PIN</text>
+<rect x="10" y="110" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="95" y="133" text-anchor="middle" font-weight="600">Guard registers</text>
+<text x="95" y="151" text-anchor="middle">walk-in at the gate</text>
+<rect x="10" y="200" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="95" y="223" text-anchor="middle" font-weight="600">Self-registered</text>
+<text x="95" y="241" text-anchor="middle">doorbell call · panel</text>
+<!-- pass box -->
+<rect x="230" y="10" width="250" height="110" rx="14" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="355" y="32" text-anchor="middle" font-size="12">pass status · read from the window</text>
+<rect x="250" y="44" width="100" height="32" rx="16" fill="currentColor"/>
+<text x="300" y="65" text-anchor="middle" font-weight="600" fill="var(--bg)">Active</text>
+<text x="420" y="58" text-anchor="middle" font-size="12">Expired</text>
+<text x="420" y="78" text-anchor="middle" font-size="12">Completed</text>
+<text x="420" y="98" text-anchor="middle" font-size="12">Cancelled</text>
+<line x1="350" y1="60" x2="388" y2="55" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="350" y1="62" x2="380" y2="75" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="350" y1="66" x2="380" y2="94" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="180" y1="47" x2="246" y2="60" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<!-- gate check -->
+<rect x="530" y="40" width="160" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="610" y="64" text-anchor="middle" font-weight="600">Gate check</text>
+<text x="610" y="82" text-anchor="middle" font-size="12">QR scan / PIN / tap</text>
+<line x1="480" y1="66" x2="526" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="610" y="122" text-anchor="middle" font-size="12" fill="#c0392b">refused: early, expired,</text>
+<text x="610" y="138" text-anchor="middle" font-size="12" fill="#c0392b">cancelled, wrong condo</text>
+<!-- visit statuses -->
+<rect x="740" y="44" width="110" height="44" rx="22" fill="currentColor"/>
+<text x="795" y="71" text-anchor="middle" font-weight="600" fill="var(--bg)">Checked In</text>
+<line x1="690" y1="70" x2="736" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="740" y="160" width="110" height="44" rx="22" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="795" y="187" text-anchor="middle" font-weight="600">Checked Out</text>
+<line x1="795" y1="88" x2="795" y2="156" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="870" y="128" font-size="12">guard check-out</text>
+<text x="870" y="144" font-size="12">or exit tap</text>
+<!-- walk-in path -->
+<path d="M180 137 H 500 V 84 H 526" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="340" y="156" text-anchor="middle" font-size="12">walk-in: name, unit, expected duration</text>
+<!-- overstay -->
+<path d="M850 66 H 940 V 280 H 700" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arp)"/>
+<rect x="430" y="262" width="266" height="36" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="563" y="285" text-anchor="middle" fill="#c0392b" font-weight="600">Overstay: still inside past the window</text>
+<!-- doorbell -->
+<path d="M180 227 H 300 V 312 H 420" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="300" y="330" text-anchor="middle" font-size="12">shown in the resident's Logs tab as a call: answered or missed</text>
+</g>
+</svg>
+<figcaption>Visitor flow. A pass's status is worked out from its dates every time it is read; only Cancelled is stored. The pink path is the overstay alert, checked every minute.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#what">What it is</a><a href="#where">Where to find it</a><a href="#flow">Flow</a><a href="#rules">Rules</a><a href="#dates">Date limits</a><a href="#notify">Notifications</a><a href="#settings">Settings</a><a href="#share">Share &amp; email</a><a href="#vehicles">Vehicles &amp; LPR</a><a href="#sync">Hardware sync</a><a href="#iplus">vs iPlus</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="what">
+<div class="in">
+<h2>One pass, four sides</h2>
+<p>Visitors replaces the iPlusLiving Visitor Management module. A resident raises a <b>visitor pass</b> for one or more guests; each guest gets their own QR code and PIN. The guard checks the pass at the gate, and every entry and exit goes into the visitor log.</p>
+<div class="grid">
+<div class="card"><h3>Resident · Omnia app</h3><ul>
+<li>Create a single or group invitation by purpose and category</li>
+<li>Share the e-invite through the phone's share sheet: WhatsApp, WeChat, LINE, Messages, email</li>
+<li>Edit or cancel before the visit</li>
+<li>Arrival push when a guest checks in</li>
+<li>Logs tab: pre-registered, guard-registered and doorbell calls</li>
+<li>Invite again from history</li></ul></div>
+<div class="card"><h3>Guard · Security app</h3><ul>
+<li>Scan a QR, or enter a PIN, with clear warnings for early, expired or invalid passes</li>
+<li>Register a walk-in with name, unit and expected duration</li>
+<li>Search by name, unit, date or plate</li>
+<li>Check a visitor out; print a pass</li></ul></div>
+<div class="card"><h3>Condo office · PM portal</h3><ul>
+<li>Digital Access → Visitors: Pass, Log and Overstay tabs</li>
+<li>Create a pass on a resident's behalf</li>
+<li>Pass history with every change</li>
+<li>Export the log; see who is inside now</li>
+<li>Units → unit → Visitors tab</li></ul></div>
+<div class="card"><h3>Setup · Installer + Data Setup</h3><ul>
+<li>Installer: Edit Condo → Visitor Settings</li>
+<li>PM: Data Setup → visiting purposes and locations</li>
+<li>Role permissions under Visitor</li>
+<li>MEET panel arrival notice mode</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="where">
+<div class="in">
+<h2>Where to find each screen</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Who</th><th>Path</th><th>What it shows</th></tr></thead>
+<tbody id="whereBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="flow">
+<div class="in">
+<h2>The flow, step by step</h2>
+<ol class="steps">
+<li><div><b>Setup</b>The installer sets the condo's visitor settings (QR or PIN, advance days, maximum validity, required fields). The PM adds visiting purposes and locations in Data Setup and grants the role permissions.</div></li>
+<li><div><b>Resident invites</b>App → Visitors → + → choose single or multiple visitors, the purpose (pick-up/drop-off, delivery, visiting, services) and category, then dates. Each guest gets a QR code and a PIN.</div></li>
+<li><div><b>Resident shares</b>The share sheet sends a message with greeting, host, date, estate address and map link, entry instructions, the QR image and the PIN (if the condo uses PINs).</div></li>
+<li><div><b>Gate check</b>The guard scans the QR or enters the PIN. The pass is refused if its window has not opened yet, has passed, was cancelled, or belongs to another condo. A visitor already inside cannot be checked in twice.</div></li>
+<li><div><b>Arrival</b>The visit becomes Checked In and the resident gets a "Visitor Checked In" push. Door taps by the visitor's credential are logged too; the condo chooses whether the resident hears about every entry, the first of each day, or the first only.</div></li>
+<li><div><b>Departure</b>The guard checks the visitor out, or an exit tap records it. The visit becomes Checked Out and the resident gets a "Visitor Checked Out" push.</div></li>
+<li><div><b>Overstay</b>If a visitor is still inside after their window, the overstay sweep (every minute) flags them in the PM Overstay tab and sends an alert.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band ice" id="rules">
+<div class="in">
+<h2>Business rules testers should know</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>Rule</th><th>Message shown</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+<h3>Pass status (worked out each time, not stored)</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Status</th><th>When</th></tr></thead>
+<tbody id="statusBody"></tbody>
+</table>
+</div>
+<h3>Permissions (Manage Role Permissions → Visitor)</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Code</th><th>Allows</th></tr></thead>
+<tbody id="permBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="dates">
+<div class="in">
+<h2>Date limits: why the picker stops where it does</h2>
+<p>The resident's date picker is limited by two installer settings. Testers often report "I can only pick today and tomorrow" — that is usually the advance setting, not a bug.</p>
+<div class="grid">
+<div class="card"><h3>Valid From: how far ahead</h3><ul>
+<li>Set by <b>Advance Visitor Invitation Duration</b>, a number plus a unit: minutes, hours, days, weeks or months.</li>
+<li>The latest start is <b>now + that duration</b>.</li>
+<li>Example: <b>30 Hours</b> at 10:00 today lets the resident start a pass up to 16:00 tomorrow. Tomorrow 23:55 is greyed out.</li>
+<li>The start can never be in the past.</li></ul></div>
+<div class="card"><h3>Valid Till: how long</h3><ul>
+<li>Must be after Valid From.</li>
+<li>Capped by <b>Visitor Pass Maximum Validity</b> (1–365 days), counted from Valid From.</li>
+<li>Hidden when the condo shows only "Valid From"; the pass then runs to the end of its first day.</li></ul></div>
+<div class="card"><h3>Group passes</h3><ul>
+<li>"Apply same date to all" uses one window for every guest.</li>
+<li>Turned off, each guest has their own Valid From and Valid Till, with the same limits.</li></ul></div>
+</div>
+<div class="scroll" style="margin-top:20px">
+<table class="stack">
+<thead><tr><th>Advance setting</th><th>Created at</th><th>Latest Valid From</th></tr></thead>
+<tbody>
+<tr><td>30 Hours</td><td>Mon 10:00</td><td>Tue 16:00</td></tr>
+<tr><td>7 Days</td><td>Mon 10:00</td><td>next Mon 10:00</td></tr>
+<tr><td>1 Months</td><td>15 Jan 10:00</td><td>15 Feb 10:00</td></tr>
+<tr><td>90 Minutes</td><td>Mon 10:00</td><td>Mon 11:30</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="notify">
+<div class="in">
+<h2>Who is told, and how</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Event</th><th>Push title</th><th>Who gets it</th></tr></thead>
+<tbody id="notifyBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="settings">
+<div class="in">
+<h2>Settings</h2>
+<p>Installer portal → Condo Management → Edit Condo → Visitor Settings. Purposes and locations are in the PM portal under Data Setup.</p>
+<div class="grid">
+<div class="card"><h3>Credentials <span class="tag t-ok">Working</span></h3><ul>
+<li>Use QR Code For Visitor Access</li><li>Use PIN Code For Visitor Access (for keypad gates)</li>
+<li>Both are always issued; these choose which is shown</li><li>Auto-issue the pass</li></ul></div>
+<div class="card"><h3>Timing <span class="tag t-ok">Working</span></h3><ul>
+<li>Advance Visitor Invitation Duration, 1–999, in days or other unit</li>
+<li>Visitor Pass Maximum Validity, 1–365 days</li>
+<li>Allow a 24-hour pass</li><li>Display only "Valid From" (no end date): the pass runs to the end of its first day</li></ul></div>
+<div class="card"><h3>Pass fields <span class="tag t-ok">Working</span></h3><ul>
+<li>Phone required</li><li>Hide the vehicle plate field</li><li>Check the plate against the LTA check letter</li>
+<li>Custom labels: visitor classification, NRIC label and digit limit</li><li>Custom tooltips for email and Allow Unit Access</li></ul></div>
+<div class="card gap"><h3>Share message <span class="tag t-gap">Fixed text</span></h3><ul>
+<li>The e-invite wording is built into the app</li><li>No setting to change it per condo</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="share">
+<div class="in">
+<h2>Share message and emails</h2>
+<p>A guest hears about their pass in two ways: the resident shares it from the phone, or Omnia emails the guest if an email address was given.</p>
+<div class="grid">
+<div class="card"><h3>Share from the app <span class="tag t-part">Fixed text</span></h3><ul>
+<li>App → Visitors → open pass → Share. The phone's share sheet opens (WhatsApp, WeChat, LINE, Messages, email).</li>
+<li>The text has: greeting with the guest's name, the host, the visit date and time, the estate name and address with a map link, entry instructions, the PIN if the condo uses PINs, and the QR image.</li>
+<li>The wording comes from the app's language files (English and Chinese). A condo cannot change it.</li></ul></div>
+<div class="card"><h3>Invitation email <span class="tag t-part">Fixed text</span></h3><ul>
+<li>Sent by the server to each guest who has an email address.</li>
+<li>Carries the QR code and PIN.</li>
+<li>One layout for every condo; there is no template screen behind it.</li></ul></div>
+<div class="card gap"><h3>Email template screen <span class="tag t-gap">Mock only</span></h3><ul>
+<li>Installer → Settings → Mail Templates exists but is not connected to sending.</li>
+<li>Editing it does not change any email or share text.</li></ul></div>
+</div>
+<h3>What iPlus did, for comparison</h3>
+<p>iPlus keeps message templates at three levels — master, company and condo — and uses the most specific one. Four belong to visitors:</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>iPlus template</th><th>Used for</th><th>Sent, last 6 months</th><th>Omnia today</th></tr></thead>
+<tbody>
+<tr><td><b>Visitor Pass With Vehicle</b></td><td>Email to a guest whose pass has a plate</td><td>26,465</td><td>One fixed email for all passes</td></tr>
+<tr><td><b>Visitor Pass</b></td><td>Email to a guest without a vehicle</td><td>26,011</td><td>One fixed email for all passes</td></tr>
+<tr><td><b>Visitor Pass Face</b></td><td>Email when face access is used</td><td>414</td><td>Not separate</td></tr>
+<tr><td><b>QR Code Message</b></td><td>The text the resident shares (WhatsApp etc.); not emailed, so its count is 0</td><td>n/a</td><td>Fixed in the app</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Placeholders iPlus supports in these: first and last name, condo name, unit number, tower, invited by, start and end date, location, QR code and PIN. A Jira ticket asks for per-condo templates for these four.</p>
+</div>
+</section>
+
+<section class="band ice" id="vehicles">
+<div class="in">
+<h2>Vehicles at the gate (Hikvision LPR)</h2>
+<p>When a condo has Hikvision licence-plate cameras, a visitor's plate on the pass is loaded onto the cameras for the pass window, so the barrier opens by itself. The guard sees a popup on the Security app for each plate read.</p>
+<h3>Before a popup can appear</h3>
+<ul>
+<li>The guard is signed in to the <b>Security app</b> and has the Vehicles tab permission.</li>
+<li>The guard has picked a camera in the Vehicles tab, and the read came from <b>that camera</b>.</li>
+<li>The camera is an <b>entry</b> camera. Exit camera reads never raise a popup.</li>
+<li>The popup arrives as a push. With the app open it shows at once; in the background it shows when the guard taps the notification.</li>
+</ul>
+<h3>What the guard sees for each kind of plate</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Plate read</th><th>Popup</th><th>Buttons and what they do</th><th>Closes by itself</th></tr></thead>
+<tbody>
+<tr><td><b>Resident, at their own block</b></td><td>"Season registered vehicle entered", Block and Unit. If the condo allows remote gate opening: "Resident Registered Licensed Plate Found" with Block and Unit.</td><td>OK / Confirm. Information only; the camera already let the car in.</td><td>15 s</td></tr>
+<tr><td><b>Registered visitor</b></td><td>"Visitor Registered Licensed Plate Found", Block and Unit</td><td>Confirm (or OK). Information only.</td><td>15 s</td></tr>
+<tr><td><b>Registered plate, wrong block's gate</b></td><td>"… went to the wrong guardhouse. Do you wish to open the barrier to allow the driver to make a U-turn?"</td><td>Yes opens the gate. No goes on to the "add vehicle" prompt. Staff on the alert list are also told.</td><td>15 s</td></tr>
+<tr><td><b>Unregistered plate</b></td><td>"New number plate found. Would you like to add vehicle?" with the plate drawn like a number plate</td><td>Cancel does nothing. Add Vehicle opens New Vehicles with the plate filled in.</td><td>No — waits for an answer</td></tr>
+<tr><td><b>Blacklisted plate</b></td><td>Alert: "Blacklisted vehicle detected", the plate, and the reason</td><td>OK only</td><td>No</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Registering an unregistered vehicle</h3>
+<ol class="steps">
+<li><div><b>Choose the type</b>New Vehicles: Pick-up/Drop-off, Delivery, Visiting, Services (and Renovation). The plate is carried over from the camera.</div></li>
+<li><div><b>Vehicle Details form</b>Plate (editable), category, block and unit, remarks, plus fields per type: pick-up type; delivery category, sub-category and mobile; guest name and mobile for Visiting; service category and name; renovation application number; a photo for some types. There is <b>no start or end time</b> — the same as iPlus.</div></li>
+<li><div><b>Open the gate?</b>After saving: "Do you want to open the gate?" Yes opens the barrier for this read.</div></li>
+<li><div><b>Result</b>A result screen confirms the registration. If the gate failed to open, it says so in red.</div></li>
+</ol>
+<h3>How long a walk-in vehicle may stay</h3>
+<p>The guard does not enter times; the window comes from the condo's LPR settings. This is how iPlus works it out, and Omnia carries the same settings over:</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Type</th><th>Allowed until</th></tr></thead>
+<tbody>
+<tr><td>Pick-up / Drop-off</td><td>Now + maximum drop-off duration (minutes)</td></tr>
+<tr><td>Delivery</td><td>Now + maximum delivery duration (minutes)</td></tr>
+<tr><td>Visiting</td><td>The day's visitor end time. If already past, now + 15 minutes. Registered before visiting hours: the start moves to the visitor start time.</td></tr>
+<tr><td>Services</td><td>The day's service end time, with the same rules as Visiting</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Other guard vehicle tools</h3>
+<ul>
+<li><b>Pre-registered vehicles</b>: today's expected visitor plates.</li>
+<li><b>Inside now</b>: count of every vehicle inside (season, visitor and unregistered).</li>
+<li><b>Mark all out</b>: closes visitor and unregistered entries; residents stay in.</li>
+<li><b>Plate search</b> ignores spaces, so "SBA 1234 A" finds "SBA1234A".</li>
+<li><b>Overstay</b>: a vehicle still inside past its window is flagged, and reminders go out if the condo set them.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="sync">
+<div class="in">
+<h2>Hardware sync: how a pass reaches the gate</h2>
+<p>Raising, editing, approving, cancelling or deleting a pass changes what the gate hardware accepts. Testers should check the hardware, not only the app.</p>
+<div class="grid">
+<div class="card"><h3>Door and turnstile readers</h3><ul>
+<li>Each pass gets a numeric credential for the Micro Engine readers, used by the QR and PIN.</li>
+<li>Changes are queued and sent within about 15 seconds.</li>
+<li>A check every 10 minutes re-sends anything missed (passes saved in the last two days).</li>
+<li>A replaced panel can be re-loaded with every live pass.</li></ul></div>
+<div class="card"><h3>Plate cameras and car park</h3><ul>
+<li>A pass with a plate loads it onto the Hikvision cameras for the pass window, capped to visiting hours.</li>
+<li>Cancel or delete takes it off at once.</li>
+<li>Where EPS parking is used, the plate is sent there too.</li></ul></div>
+<div class="card"><h3>What to check in SIT</h3><ul>
+<li>After creating a pass, the QR opens the door within a minute.</li>
+<li>After cancelling, the same QR is refused at the reader.</li>
+<li>A pass with a plate: the barrier opens by itself inside the window, and not after it.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="iplus">
+<div class="in">
+<h2>Omnia compared with iPlus</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Feature</th><th>iPlus</th><th>Omnia</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Single and group invitations</td><td>Yes</td><td>Yes, each guest with own QR and PIN</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>QR and PIN</td><td>Yes</td><td>Yes; condo chooses which is shown</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Advance and validity limits</td><td>Yes</td><td>Yes, with minutes to months units</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Edit and cancel</td><td>Yes</td><td>Yes; no edits within 15 min of start</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Guard QR / PIN check, walk-in, check-out</td><td>Yes</td><td>Yes</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>LPR popups for the guard</td><td>Yes, over a socket</td><td>Yes, over push; same texts and buttons</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Walk-in vehicle time window</td><td>Worked out from settings; no time fields</td><td>Same settings; no time fields</td><td><span class="tag t-part">Verify in SIT</span></td></tr>
+<tr><td>Open gate for an unregistered plate without registering</td><td>To confirm</td><td>Only after registering</td><td><span class="tag t-part">Confirm with iPlus</span></td></tr>
+<tr><td>Per-condo share text and emails</td><td>Templates at condo, company and master level</td><td>Fixed text</td><td><span class="tag t-gap">Gap</span></td></tr>
+<tr><td>Separate "with vehicle" and "face" emails</td><td>Yes</td><td>One email</td><td><span class="tag t-gap">Gap</span></td></tr>
+<tr><td>Doorbell calls in history</td><td>No</td><td>Yes, Answered or Missed</td><td><span class="tag t-ok">New</span></td></tr>
+<tr><td>Visitor details encrypted</td><td>No</td><td>Yes</td><td><span class="tag t-ok">New</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Run these in SIT with one condo that has QR and PIN on, one resident with a unit, one guard and one property manager. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail on the current build; they describe the iPlus behaviour the module should match.</p>
+</div>
+</section>
+
+<section class="band ice" id="gaps">
+<div class="in">
+<h2>Known gaps and open points</h2>
+<p>From QA rounds up to December 2026 and code checks on 22 and 24 December 2026.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+const where=[
+["Resident","App → Visitors (home or menu)","Pass list, + to invite, details, share, edit, cancel"],
+["Resident","App → My Unit → Visitors / Logs","Unit history: pre-registered, guard-registered, doorbell calls"],
+["Guard","Security app → Visitors","Scan QR, new visitor (walk-in), visitor list, log detail, check-out, print"],
+["PM","Portal → Digital Access → Visitors","Pass, Log and Overstay tabs; create pass; export"],
+["PM","Portal → Units → open unit → Visitors tab","Passes and log for that unit"],
+["PM","Portal → Dashboard → Visitors & Vehicles","Today's pre-registered and walk-in counts, overstay"],
+["PM","Portal → Data Setup → Visiting purposes / locations","Add, edit, remove purposes and check-in locations"],
+["Installer","Portal → Condo Management → Edit Condo → Visitor Settings","QR/PIN, timing, required fields, labels"]
+];
+document.getElementById('whereBody').innerHTML=where.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('');
+
+const rules=[
+["Invite","A resident can only invite visitors to their own unit.","You can only invite visitors to your own unit."],
+["Invite","The start time cannot be in the past.","Past date/time is not allowed. Please select a future date/time."],
+["Invite","Valid From and Valid Till go together: both or neither.","send both Valid From and Valid Till, or neither."],
+["Invite","Phone is required when the condo turns it on.","A phone number is required for a visitor at this condo."],
+["Invite","The same phone or email cannot be on one pass twice.","this phone number is already on the pass."],
+["Invite","A single-visitor pass has one guest; a group pass must keep at least one.","A visitor pass must keep at least one guest."],
+["Invite","A sub-category must belong to the chosen category, and the category to the purpose.","That sub-category does not belong to …"],
+["Edit","Only an active pass can be edited, and not within 15 minutes of its start.","Only an active pass can be edited."],
+["Edit","A guest removed in an edit is kept for audit as cancelled, and is no longer on the pass.",""],
+["Gate","A pass is refused before its window opens; the message gives the opening time on the estate's clock.",""],
+["Gate","An expired, cancelled or revoked pass is refused.","This pass is … and cannot be used."],
+["Gate","A pass from another condo, or an unknown PIN, is refused.","That pass is not valid here. / That PIN is not valid here."],
+["Gate","PIN entry is refused if the condo does not use PINs.","PIN entry is not used at this condo."],
+["Gate","A visitor already inside cannot be checked in again; one who left cannot leave twice.","That visitor is already recorded as inside."],
+["Walk-in","A walk-in needs a name, the unit visited, and an expected end time in the future.","A walk-in visitor needs a name."],
+["Re-entry","Completed is a label, not a lock: while the window is open, a guest who stepped out can come back in.",""],
+["Cameras","Raising, editing, cancelling or deleting a pass updates the plate on the gate cameras at once.",""],
+["Privacy","Visitor name, phone, email and IU number are stored encrypted (AES-256-GCM).",""]
+];
+document.getElementById('rulesBody').innerHTML=rules.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]?`<code>${esc(r[2])}</code>`:''}</td></tr>`).join('');
+
+const statuses=[
+["Active","The window has not ended and not every guest has left."],
+["Completed","Every guest on the pass has checked out. The pass still works until its window ends."],
+["Expired","Valid Till is in the past."],
+["Cancelled","The resident or office cancelled it. The only status that is stored."]
+];
+document.getElementById('statusBody').innerHTML=statuses.map(s=>`<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td></tr>`).join('');
+
+const perms=[
+["visitor:unit_visit:read / create / update / delete","Resident: see, raise, edit and cancel passes for their own unit"],
+["visitor:unit_log:read","Resident: the unit's visitor Logs tab"],
+["visitor:visit:read / create / update / delete","Office: read, raise, edit and delete passes and visits"],
+["visitor:checkin:execute","Guard: check in, check out, walk-in, mark out"],
+["visitor:pass:execute","Guard: look up a pass by QR or PIN"],
+["visitor:approval:execute","Approve or reject a pending visit"],
+["visitor:settings:read / update","Read and change the condo's visitor settings"]
+];
+document.getElementById('permBody').innerHTML=perms.map(p=>`<tr><td><code>${esc(p[0])}</code></td><td>${esc(p[1])}</td></tr>`).join('');
+
+const notify=[
+["Pass raised by the office for a unit","New Visitor Pass","Residents of the unit"],
+["Pass cancelled","Visitor Pass Cancelled","Residents of the unit"],
+["Visitor checks in","Visitor Checked In","Host resident: every entry, first of the day, or first ever, as the condo set"],
+["Visitor checks out","Visitor Checked Out","Host resident"],
+["Visitor still inside past the window","Visitor overstay","Property managers"],
+["Invitation email","Email with QR and PIN","Each guest with an email address"]
+];
+document.getElementById('notifyBody').innerHTML=notify.map(n=>`<tr><td><b>${esc(n[0])}</b></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td></tr>`).join('');
+
+const tests=[
+["Setup","VI-01","Visitor settings save","Installer: change QR/PIN, advance days, maximum validity, phone required; save and reload.","Values are kept and the app form follows them."],
+["Setup","VI-02","Purposes and locations","PM: Data Setup → add a visiting purpose and a location; remove one.","New ones appear in the app and guard app; a removed one is refused with a clear message."],
+["Invite","VI-03","Single invitation","App: Visitors → + → single visitor, purpose Visiting, today 2 hours from now; submit.","Pass shows Active with a QR and PIN; it appears in the PM Pass tab."],
+["Invite","VI-04","Group invitation","Invite 3 guests, with \"Apply same date to all\" off and different dates.","Each guest has their own QR, PIN and window."],
+["Invite","VI-05","Past time refused","Pick a start time in the past.","Refused: \"Past date/time is not allowed…\"."],
+["Invite","VI-06","Advance and validity limits","Pick a date beyond the advance days, then a window longer than the maximum validity.","Both are refused."],
+["Invite","VI-07","Duplicate phone","Add the same phone number for two guests on one pass.","Refused: \"this phone number is already on the pass\"."],
+["Invite","VI-08","Phone required","Turn on Phone required; invite without a phone.","Refused with the phone message."],
+["Share","VI-09","Share e-invite","Share a pass to WhatsApp, then to email.","Message has greeting, host, date, address with map link, instructions, QR image, and PIN if PINs are on."],
+["Share","VI-10","Group share","Share a group pass for guest 2.","The message names guest 2 and carries guest 2's own code, not guest 1's."],
+["Edit","VI-11","Edit before visit","Change the time of an Active pass more than 15 minutes before it starts.","Saved; the change shows in the pass history."],
+["Edit","VI-12","Edit too late","Try to edit within 15 minutes of the start, or after it expired.","Refused."],
+["Edit","VI-13","Cancel pass","Cancel an Active pass.","Status Cancelled; the QR and PIN are refused at the gate at once; the plate comes off the cameras."],
+["Gate","VI-14","Scan valid QR","Guard app: scan the QR inside the window.","Accepted; visit Checked In; resident gets \"Visitor Checked In\"."],
+["Gate","VI-15","Scan early","Scan a pass for tomorrow.","Refused with a warning that names when the pass opens."],
+["Gate","VI-16","Scan expired or cancelled","Scan an expired pass, then a cancelled one.","Both refused with an expired or invalid warning."],
+["Gate","VI-17","PIN entry","Enter the PIN; then turn PINs off and try again.","Accepted, then refused: \"PIN entry is not used at this condo\"."],
+["Gate","VI-18","Double check-in","Check the same visitor in twice.","Second is refused: already inside."],
+["Gate","VI-19","Walk-in","Guard: New visitor with name, unit, purpose, expected duration 1 hour.","Logged as Checked In with source Guard-registered; resident is notified."],
+["Gate","VI-20","Search","Guard: search by name, unit, date and plate.","Each search finds the visitor."],
+["Exit","VI-21","Check-out","Guard checks the visitor out.","Checked Out; resident gets \"Visitor Checked Out\"; pass becomes Completed when all guests have left."],
+["Exit","VI-22","Re-entry while valid","Visitor checked out comes back within the window.","Let in again; a second log row is written."],
+["Overstay","VI-23","Visitor overstay","Walk-in with 1 hour expected; do not check out for over an hour.","Shown in PM Visitors → Overstay; overstay alert sent."],
+["History","VI-24","Unit Logs tab","App: My Unit → Visitors → Logs.","Pre-registered and guard-registered arrivals with status, entry and exit times."],
+["History","VI-25","Doorbell in Logs","Ring the unit from the lobby panel; answer once and miss once.","Two Self-registered cards: one Answered, one Missed."],
+["History","VI-26","Invite from history","Logs → pick a past visitor → Invite again.","The form opens filled with that visitor's details."],
+["Office","VI-27","PM creates a pass","Portal: Digital Access → Visitors → Create pass for a unit.","Saved; residents of the unit get \"New Visitor Pass\"."],
+["Office","VI-28","Pass history","Open a pass that was edited twice.","Each change is listed with who and when."],
+["Office","VI-29","Export log","Filter the Log tab by date, then export.","The file matches the filter."],
+["Permissions","VI-30","No create permission","Remove create from the resident role.","The + / Add button is hidden; the API refuses."],
+["Privacy","VI-31","Encrypted storage","Ask DP to show the visits table in SIT.","Name, phone, email and IU number are unreadable in the database but readable in the apps."],
+["Settings","VI-32","Gap: custom share message","Look for a setting to change the e-invite text.","Should be customisable per condo. Today the text is fixed in the app."],
+["Dates","VI-33","Advance in hours","Installer: Advance = 30 Hours. App: open the Valid From picker.","Latest selectable start is now + 30 hours; later times are greyed out."],
+["Dates","VI-34","Maximum validity","Set Maximum Validity to 1 day; pick Valid Till 2 days after Valid From.","Not selectable, or refused on Create."],
+["Dates","VI-35","Valid From only","Turn on 'Display only Valid From'; create a pass.","No Valid Till field; the pass ends at the end of that day."],
+["Share","VI-36","Invitation email","Invite a guest with an email address.","The guest gets an email with the QR and PIN."],
+["Hardware","VI-37","QR opens the reader","Create a pass, wait one minute, scan the QR at the door reader.","Door opens inside the window."],
+["Hardware","VI-38","Cancelled pass at the reader","Cancel the pass from VI-37; scan again after one minute.","Refused at the reader."],
+["LPR","VI-39","Visitor plate on camera","Pass with a plate for now; drive past the entry camera.","Barrier opens by itself; guard sees 'Visitor Registered Licensed Plate Found', closing after 15 s."],
+["LPR","VI-40","Unregistered plate popup","Guard picks the entry camera; an unknown plate drives past.","'New number plate found' popup with the plate; waits for Cancel or Add Vehicle."],
+["LPR","VI-41","Register from popup","Tap Add Vehicle; choose Delivery; fill the form; save; answer Yes to open the gate.","Plate is pre-filled; gate opens; result screen shows the registration."],
+["LPR","VI-42","Walk-in vehicle end time","Register a Delivery and a Visiting vehicle from the guard app.","End time in the vehicle log follows the condo's max delivery duration and visitor end time."],
+["LPR","VI-43","Wrong guardhouse","Drive a registered plate to another block's entry camera.","U-turn prompt; Yes opens the gate; No leads to the add-vehicle prompt; alert staff are told."],
+["LPR","VI-44","Blacklisted plate","Blacklist a plate with a reason; drive it past the entry camera.","Alert with the plate and reason, OK only."],
+["LPR","VI-45","Exit camera","Drive any plate past an exit camera.","No popup."],
+["LPR","VI-46","Mark all out","Guard: Vehicles → Mark all out.","Visitor and unregistered vehicles are closed out; residents stay inside; Inside count drops."]
+];
+const KEY='vi-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+const gaps=[
+["Core pass, gate and log flow","t-ok","Done, about 90%","Invitations, QR/PIN, gate checks, walk-in, check-in/out, overstay, history and export are built."],
+["Self-registered (panel) history","t-ok","Built, to verify","Doorbell calls show in the resident's Logs tab as Answered or Missed. Not yet tested in SIT."],
+["Custom share message","t-gap","Not available","The e-invite text is fixed in the app; no per-condo setting."],
+["Invite from history","t-part","Retest","Reported not working; the feature is in the app and visitor fixes went in on 14 Dec. Retest on the latest build."],
+["Field accuracy","t-part","Retest","Reported inaccurate on 4 Nov. Several fixes since; list exact fields if still wrong."],
+["Encryption of visitor details","t-ok","Done","Stored encrypted in the database. The share message carries only the guest's name and no link, so there is nothing to encrypt in the e-invite."],
+["Who answered a doorbell call","t-part","Panel limit","The panel does not say whether a handset or the unit panel answered, and sends no 'declined' event, so declined calls show as Missed."],
+["Per-condo visitor emails","t-gap","Not available","iPlus has separate templates for Visitor Pass, With Vehicle, Face and the shared QR message, editable per condo. Omnia sends one fixed email. Jira ticket raised."],
+["Mail Templates screen","t-gap","Mock","Installer → Settings → Mail Templates is a mock and not connected to sending."],
+["Open gate for an unregistered plate","t-part","Confirm","The guard can only open the gate after registering the vehicle. Confirm whether iPlus allowed opening first."],
+["Walk-in vehicle end time","t-part","Verify","No time fields, as in iPlus. Check in SIT that the end time follows the condo's LPR settings."]
+];
+document.getElementById('gapBody').innerHTML=gaps.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
