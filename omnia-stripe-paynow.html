@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayNow (Stripe) guide</title>
+<meta name="claude:search" content="A guide to Omnia (Genio360) PayNow payments through Stripe: setup, the QR code and its 15-minute expiry, how wallet top-ups, MCST fees, facility bookings and online forms are applied after payment, fees, refunds, reconciliation, comparison with card, a test checklist and gaps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>PayNow (Stripe): how it works, how to test it</h1>
+<p class="lede">The resident chooses PayNow, the app shows a QR code, and they scan it with their banking app. Stripe confirms the payment, and only then does Omnia credit the tokens, mark the fee paid or make the booking. The money goes straight into the condo's own Stripe account. This guide covers the build on the <code>develop</code> branch as checked on 28 December 2026.</p>
+
+<figure>
+<svg viewBox="0 0 980 300" role="img" aria-label="The resident starts a PayNow payment. Omnia prices it and Stripe returns a QR code valid for 15 minutes. The resident scans it in their banking app. Stripe confirms the payment by webhook, or the app's polling or the 15-minute reconciliation finds it. Omnia then applies the payment to its flow. If the QR is not paid in time it expires. If the flow can no longer be applied, a facility payment is refunded automatically and others are flagged for the office.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+</defs>
+<g font-family="Public Sans, sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="20" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="95" y="43" text-anchor="middle" font-weight="600">Resident picks PayNow</text>
+<text x="95" y="61" text-anchor="middle">Omnia prices it</text>
+<rect x="230" y="20" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="315" y="43" text-anchor="middle" font-weight="600">QR code</text>
+<text x="315" y="61" text-anchor="middle">valid 15 min</text>
+<rect x="450" y="20" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="535" y="43" text-anchor="middle" font-weight="600">Scan in bank app</text>
+<text x="535" y="61" text-anchor="middle">money to condo</text>
+<rect x="670" y="20" width="140" height="54" rx="10" fill="currentColor"/>
+<text x="740" y="43" text-anchor="middle" font-weight="600" fill="var(--bg)">Confirmed</text>
+<text x="740" y="61" text-anchor="middle" fill="var(--bg)" font-size="12">webhook / poll</text>
+<rect x="850" y="20" width="120" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="910" y="43" text-anchor="middle" font-weight="600">Applied</text>
+<text x="910" y="61" text-anchor="middle" font-size="12">tokens · fee · booking</text>
+<line x1="180" y1="47" x2="226" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="400" y1="47" x2="446" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="620" y1="47" x2="666" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="810" y1="47" x2="846" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M315 74 V 150 H 420" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arp)"/>
+<rect x="424" y="130" width="230" height="40" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="539" y="155" text-anchor="middle" fill="#c0392b" font-weight="600">Not paid in time: Expired</text>
+<path d="M910 74 V 230 H 760" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arp)"/>
+<rect x="420" y="210" width="336" height="40" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="588" y="235" text-anchor="middle" fill="#c0392b" font-weight="600">Cannot apply: booking refunded; others flagged</text>
+<text x="20" y="290" font-size="12">Nothing is credited or booked until Stripe confirms the payment.</text>
+</g>
+</svg>
+<figcaption>PayNow flow. Unlike a card, PayNow cannot be charged on the spot: the resident has to scan and pay, so the flow is finished afterwards.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#where">Where it is used</a><a href="#setup">Setup</a><a href="#qr">The QR</a><a href="#apply">After payment</a><a href="#fees">Fees &amp; money</a><a href="#refunds">Refunds</a><a href="#behind">Behind the scenes</a><a href="#compare">vs card</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="where">
+<div class="in">
+<h2>Where PayNow is used</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Flow</th><th>Where the resident pays</th><th>What happens once paid</th></tr></thead>
+<tbody>
+<tr><td><b>Wallet token top-up</b></td><td>App → Wallet → Add Tokens → PayNow</td><td>Tokens credited</td></tr>
+<tr><td><b>MCST (maintenance) fee</b></td><td>App → Wallet → dues → Pay → PayNow</td><td>Fee recorded as paid</td></tr>
+<tr><td><b>Facility booking</b></td><td>App → Facility → book → review → PayNow</td><td>Booking created. The deposit is taken upfront and refunded after the event.</td></tr>
+<tr><td><b>Online form fee and deposit</b></td><td>App → Online Forms → submit → payment → PayNow</td><td>Submission marked paid</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="setup">
+<div class="in">
+<h2>Setup</h2>
+<ol class="steps">
+<li><div><b>Stripe connected</b>The condo must have finished Stripe setup (see the Credit Card guide). With no Stripe account, PayNow is not offered at all.</div></li>
+<li><div><b>PayNow on the condo's account</b>The condo's own Stripe account must have the PayNow capability turned on by Stripe. In test mode Stripe does not enforce this, so PayNow is always available there.</div></li>
+<li><div><b>Module and flow ticks</b>The PayNow module must be on for the condo, and Payment Settings → Payment Methods Assignment must tick "&lt;flow&gt; via PayNow". Wallet flows also need the Wallet module.</div></li>
+<li><div><b>Only offered when it works</b>Omnia checks all of this before showing PayNow, so a resident is never offered a payment method the condo cannot take.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="qr">
+<div class="in">
+<h2>The QR code</h2>
+<div class="grid">
+<div class="card"><h3>Showing it</h3><ul>
+<li>The app shows "Scan the QR code with your banking app to pay" and the QR.</li>
+<li>The amount is worked out by Omnia, never sent by the app.</li>
+<li>In test mode there is an "Open in browser (test mode)" link to simulate paying.</li></ul></div>
+<div class="card"><h3>How long it lasts</h3><ul>
+<li><b>15 minutes</b>, or less for a facility booking: as long as the slot is held.</li>
+<li>Past that, the QR is cancelled at Stripe so it can no longer be paid, and the payment is marked Expired: "This QR code has expired".</li>
+<li>If the resident paid just as it expired, the payment is applied, never thrown away.</li></ul></div>
+<div class="card"><h3>Taps and returns</h3><ul>
+<li>A double tap gives the same QR, not two payable codes.</li>
+<li>Leaving and reopening the screen shows the same QR while it is still valid.</li>
+<li>The app checks the payment while the QR is on screen, so a paid QR shows as paid at once ("Confirming your payment…").</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="apply">
+<div class="in">
+<h2>After the payment</h2>
+<div class="grid">
+<div class="card"><h3>Applied to its flow</h3><ul>
+<li>Once Stripe confirms, Omnia replays the flow as the resident, with the payment standing in for the charge.</li>
+<li>Facility: "Payment received, your booking is being created…", then the booking opens.</li>
+<li>Applying twice is impossible: a repeat is recognised and skipped.</li></ul></div>
+<div class="card gap"><h3>When it cannot be applied</h3><ul>
+<li><b>Facility booking</b> (slot gone, price changed, facility closed): refunded in full automatically. The app says "Your payment went through, but the booking could not be created. You'll be refunded automatically."</li>
+<li><b>Wallet, MCST, online form</b> (fee already paid another way, amount changed): marked failed with the reason. The money is in, so the office must refund it from Stripe Transactions.</li></ul></div>
+<div class="card"><h3>Confirmation paths</h3><ul>
+<li>Stripe webhook, usually within seconds.</li>
+<li>The app's own check while the QR is open.</li>
+<li>Reconciliation every 15 minutes as a backstop if both are missed.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fees">
+<div class="in">
+<h2>Fees and where the money goes</h2>
+<div class="grid">
+<div class="card"><h3>Resident</h3><ul>
+<li>Pays the amount only. No processing fee for PayNow, as in iPlus.</li></ul></div>
+<div class="card"><h3>Condo</h3><ul>
+<li>Always a <b>direct charge</b> on the condo's own Stripe account, whatever kind of account it is.</li>
+<li>Stripe's PayNow fee is taken from the condo's balance; the platform is never charged.</li>
+<li>Stripe's fee and the condo's net are recorded on each payment once settled, for payout reconciliation.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="refunds">
+<div class="in">
+<h2>Refunds</h2>
+<ul>
+<li>PM portal → Wallet Management → <b>Stripe Transactions</b> → Refund, full or partial, the same as card.</li>
+<li>Money already applied (credited tokens, paid MCST fee) cannot be refunded from this button; use the wallet refund request or MCST waiver.</li>
+<li>A payment marked failed because it could not be applied is exactly what the Refund button is for.</li>
+<li>Facility deposits paid by PayNow are refunded after the event under the condo's rules.</li>
+<li>Because PayNow is a direct charge, the refund comes out of the condo's Stripe balance; if it cannot cover it, the refund fails and can be retried.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="behind">
+<div class="in">
+<h2>Behind the scenes</h2>
+<div class="grid">
+<div class="card"><h3>Payment statuses</h3><ul>
+<li><b>Pending</b>: QR shown, waiting for the scan.</li>
+<li><b>Succeeded</b>: Stripe confirmed; then applied to the flow.</li>
+<li><b>Expired</b>: not paid within the time.</li>
+<li><b>Failed</b> application: paid but could not be applied; needs a refund.</li>
+<li><b>Refunded / partially refunded</b>.</li></ul></div>
+<div class="card"><h3>Reconciliation, every 15 minutes</h3><ul>
+<li>Cancels and expires QRs past their deadline.</li>
+<li>Applies confirmed payments whose webhook was missed.</li>
+<li>Re-reads open payments and refunds from Stripe.</li>
+<li>Records fee and net on settled payments.</li></ul></div>
+<div class="card"><h3>Not the bank PayNow</h3><ul>
+<li>Payment Settings still has a PayNow UEN field and Omnia has a DBS notification endpoint, from the bank-based PayNow.</li>
+<li>The Stripe PayNow in this guide is separate and needs neither.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="compare">
+<div class="in">
+<h2>PayNow compared with card</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>Card (Stripe)</th><th>PayNow (Stripe)</th></tr></thead>
+<tbody>
+<tr><td><b>Timing</b></td><td>Charged at once (facility: held, then captured)</td><td>Paid later by scan; applied after confirmation</td></tr>
+<tr><td><b>Resident fee</b></td><td>$0.50 + 2.4% / 3.4%, unless the condo absorbs it</td><td>None</td></tr>
+<tr><td><b>Charge type</b></td><td>Destination for Standard accounts, else direct</td><td>Always direct on the condo's account</td></tr>
+<tr><td><b>Who pays Stripe's fee</b></td><td>Platform's handling fee covers it</td><td>The condo</td></tr>
+<tr><td><b>Saved details</b></td><td>Saved cards</td><td>Nothing saved</td></tr>
+<tr><td><b>Can fail after paying</b></td><td>No: the flow and the charge happen together</td><td>Yes, if the flow can no longer be applied; booking auto-refunded, others flagged</td></tr>
+<tr><td><b>Disputes</b></td><td>Possible (chargebacks)</td><td>Not applicable</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Use the Omnia Stripe sandbox; the QR page's "Open in browser (test mode)" lets you authorise or fail the payment without a bank app. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="gaps">
+<div class="in">
+<h2>Known gaps and open points</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+const tests=[
+["Setup","PN-01","PayNow offered","Condo with Stripe connected and PayNow ticked for the wallet.","PayNow shows on Add Tokens."],
+["Setup","PN-02","Not offered without Stripe","Condo with no Stripe account.","PayNow is not offered anywhere."],
+["Setup","PN-03","Flow unticked","Untick 'MCST via PayNow'.","PayNow not offered for MCST; still offered for flows that are ticked."],
+["Wallet","PN-04","Top-up by PayNow","Add Tokens → PayNow → pay in test mode.","QR shown; after paying, tokens credited; no processing fee."],
+["MCST","PN-05","MCST by PayNow","Pay a due MCST fee by PayNow.","Fee marked paid after confirmation."],
+["Facility","PN-06","Booking by PayNow","Book a paid facility by PayNow and pay.","'Payment received, your booking is being created…', then the booking."],
+["Facility","PN-07","QR lasts as long as the slot hold","Start a facility PayNow and note the expiry.","QR expires with the slot hold if that is sooner than 15 minutes."],
+["Facility","PN-08","Booking can no longer be made","Start PayNow, let another user take the slot (or close the facility), then pay.","'Your payment went through, but the booking could not be created…'; full refund appears."],
+["Forms","PN-09","Online form by PayNow","Submit a paid form and pay by PayNow.","Submission marked paid."],
+["QR","PN-10","Expiry","Start PayNow and do not pay for 15 minutes.","'This QR code has expired'; payment Expired; QR can no longer be paid."],
+["QR","PN-11","Double tap","Tap PayNow twice quickly.","The same QR both times."],
+["QR","PN-12","Leave and return","Leave the QR screen and come back within the time.","Same QR shown."],
+["QR","PN-13","Failed in test mode","Use the test page to fail the payment.","Nothing applied; resident can try again."],
+["Apply","PN-14","Webhook missed","Pay with webhooks off and the app closed; wait 15 minutes.","Reconciliation applies it; tokens, fee or booking appear."],
+["Apply","PN-15","Cannot apply (wallet/MCST)","Pay an MCST fee another way while a PayNow for it is open, then pay the QR.","Payment marked failed with the reason in Stripe Transactions; office can refund it."],
+["Money","PN-16","Direct to condo","Check the condo's Stripe dashboard.","Payment is on the condo's own account; Stripe's PayNow fee deducted there."],
+["Refund","PN-17","Refund from portal","Stripe Transactions → refund a failed-to-apply PayNow payment.","Refunded from the condo's balance."],
+["Refund","PN-18","Applied money","Try to refund a credited PayNow top-up.","Refused; use the wallet refund request."],
+["Report","PN-19","Fee and net","Export Stripe Transactions after settlement.","Fee and net filled for PayNow rows."]
+];
+const KEY='pn-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${esc(t[2])}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ count.textContent=`${tests.filter(t=>ticks[t[1]]).length} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["PayNow for all four flows","t-ok","Built","Wallet, MCST, facility booking and online forms take Stripe PayNow."],
+["Live PayNow capability","t-part","Verify per condo","Test mode always allows PayNow. In live mode each condo's Stripe account needs Stripe to turn PayNow on; check before go-live."],
+["Failed application of wallet/MCST/form payments","t-part","Manual refund","Only facility bookings are refunded automatically. For the others the office must spot the failed row in Stripe Transactions and refund it. Consider an alert."],
+["Bank PayNow (UEN) settings","t-part","Leftover","The PayNow UEN field and the DBS notification endpoint relate to the bank-based PayNow, not this one. Confirm whether they are still needed."],
+["PayLah","t-gap","Stub","PayLah is a separate DBS rail and still a stub."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
