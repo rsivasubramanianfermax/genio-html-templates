@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Forms guide</title>
+<meta name="claude:search" content="A guide to Online Forms in Omnia: building forms with rules and audiences, publishing, the life of a submission from awaiting payment to approved or completed, office actions for fees and deposits, messages, a test checklist and known gaps, with an assessment of the office screens against iPlus. Also called an e-form or form builder test plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans","Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Online Forms: what it is, how a form flows, how to test it</h1>
+<p class="lede">Online Forms lets the condo office build its own forms, such as renovation permits, move-in and move-out forms and access card requests, and publish them to residents. The office reviews what comes back, takes any fee and deposit, approves or rejects, and keeps a PDF on the unit's file. This guide covers the office's screens on <code>develop</code>, last merged 9 December 2026. They replace iPlusLiving's Manage Online Form.</p>
+
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="The office builds a form and publishes it to an audience. A resident or the office fills it in. If it needs payment it waits as awaiting payment until paid, then it is pending for the office. The office approves, which files a PDF with the unit, or rejects, after which the resident can edit and resubmit. Cancel withdraws a live form. A deposit is later charged or completed with no charge, which closes the form as completed.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+<g font-family=""Public Sans",sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="30" width="170" height="64" rx="10" fill="currentColor"/>
+<text x="95" y="56" text-anchor="middle" font-weight="600" fill="var(--bg)">Office builds form</text>
+<text x="95" y="76" text-anchor="middle" font-size="12" fill="var(--bg)">fields, rules, audience</text>
+<line x1="180" y1="62" x2="216" y2="62" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="220" y="30" width="150" height="64" rx="10" fill="var(--ice)"/>
+<text x="295" y="56" text-anchor="middle" font-weight="600">Published</text>
+<text x="295" y="76" text-anchor="middle" font-size="12">audience told once</text>
+<line x1="370" y1="62" x2="406" y2="62" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="410" y="30" width="170" height="64" rx="10" fill="var(--ice)"/>
+<text x="495" y="56" text-anchor="middle" font-weight="600">Filled in</text>
+<text x="495" y="76" text-anchor="middle" font-size="12">by resident or on behalf</text>
+<line x1="495" y1="94" x2="495" y2="136" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="503" y="120" font-size="11">needs payment</text>
+<rect x="410" y="140" width="170" height="50" rx="25" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="495" y="170" text-anchor="middle" font-weight="600" fill="#c0392b">Awaiting payment</text>
+<line x1="580" y1="62" x2="636" y2="62" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="580" y1="165" x2="636" y2="80" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="612" y="140" font-size="11">paid</text>
+<rect x="640" y="30" width="150" height="64" rx="10" fill="currentColor"/>
+<text x="715" y="56" text-anchor="middle" font-weight="600" fill="var(--bg)">Pending</text>
+<text x="715" y="76" text-anchor="middle" font-size="12" fill="var(--bg)">office reviews</text>
+<line x1="790" y1="50" x2="826" y2="30" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="790" y1="80" x2="826" y2="110" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="830" y="6" width="160" height="50" rx="10" fill="var(--ice)"/>
+<text x="910" y="28" text-anchor="middle" font-weight="600">Approved</text>
+<text x="910" y="45" text-anchor="middle" font-size="12">PDF filed with unit</text>
+<rect x="830" y="90" width="160" height="50" rx="10" fill="var(--ice)"/>
+<text x="910" y="112" text-anchor="middle" font-weight="600">Rejected</text>
+<text x="910" y="129" text-anchor="middle" font-size="12">edit and resubmit</text>
+<path d="M830 125 C 760 160, 700 120, 700 98" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<line x1="910" y1="56" x2="910" y2="196" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="918" y="180" font-size="11">deposit settled</text>
+<rect x="830" y="200" width="160" height="50" rx="10" fill="currentColor"/>
+<text x="910" y="222" text-anchor="middle" font-weight="600" fill="var(--bg)">Completed</text>
+<text x="910" y="239" text-anchor="middle" font-size="12" fill="var(--bg)">Charge or No Charge</text>
+<rect x="640" y="200" width="150" height="50" rx="10" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+<text x="715" y="222" text-anchor="middle" font-weight="600">Cancelled</text>
+<text x="715" y="239" text-anchor="middle" font-size="12">online money returned</text>
+<line x1="715" y1="94" x2="715" y2="196" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<rect x="10" y="274" width="570" height="44" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="295" y="301" text-anchor="middle" fill="#c0392b" font-weight="600">Approve is offered only once the fee is collected; the deposit can follow</text>
+</g>
+</svg>
+<figcaption>The life of a submission. Fee and deposit are tracked separately from the form's status. Cancel withdraws any live form until its deposit has gone back.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#verdict">Assessment</a><a href="#what">Who uses it</a><a href="#terms">Terms</a><a href="#setup">Setup</a><a href="#build">Building a form</a><a href="#rules">Form rules</a><a href="#flow">A submission</a><a href="#actions">Office actions</a><a href="#money">Money</a><a href="#msgs">Messages</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="verdict">
+<div class="in">
+<h2>Task check: "Online Forms: implemented admin-facing screens"</h2>
+<p><b>Largely done, about 90%.</b> Every office screen iPlus had is built in the new design and wired to the live API: the Forms list, the form builder, Form Settings, Staff Notifications, Submitted Forms with the full set of actions, the details screen, filling in and paying on a resident's behalf, exports, Approvals and Reports. The remaining 10% is clean-up and a few open points, listed under Gaps.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Office screen</th><th>iPlus</th><th>Omnia</th><th>State</th></tr></thead>
+<tbody id="verdictBody"></tbody>
+</table>
+</div>
+<p class="small">Backed by 414 backend test cases across 21 files, and 255 tests for the new office screens.</p>
+</div>
+</section>
+
+<section class="band ice" id="what">
+<div class="in">
+<h2>Who uses Online Forms, and where</h2>
+<div class="grid">
+<div class="card"><h3>Installer · Installer portal</h3><ul>
+<li>Condo Management → Edit Condo → Online Forms</li>
+<li>Turns the module on for the condo</li>
+<li>Staff Notifications: which roles hear of a form sent, approved or rejected</li>
+<li>Same Forms, Submitted Forms and Form Settings tabs as the office</li></ul></div>
+<div class="card"><h3>Condo office · PM portal</h3><ul>
+<li>Resources → Online Forms</li>
+<li>Forms: build, publish, unpublish, copy, delete</li>
+<li>Submitted Forms: review, approve, reject, take and return money</li>
+<li>Form Settings: PDF header, footer and payment terms</li>
+<li>Approvals → Online Forms tab; Reports → Online Form Transactions</li></ul></div>
+<div class="card"><h3>Resident · Omnia app</h3><ul>
+<li>Available forms, with a Draft tag on one they started</li>
+<li>Fills in, pays, edits while pending, resubmits after a rejection</li>
+<li>My Submissions and receipts</li>
+<li>Approved form's PDF in their unit documents</li></ul></div>
+<div class="card"><h3>Security guard · guard app</h3><ul>
+<li>Forms marked Share With Security, once approved, appear as renovation permits under Services → Renovation</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="terms">
+<div class="in">
+<h2>Words you will meet</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody id="termsBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="setup">
+<div class="in">
+<h2>Setting up a condo</h2>
+<ol class="steps">
+<li><div><b>Module on</b>The installer turns on Online Forms for the condo. With it off, the menu item is hidden and the routes refuse.</div></li>
+<li><div><b>Roles</b>Each office role is ticked for what it may do: read, create, edit, copy, delete forms; read, fill in, edit, decide, cancel, delete submissions; export and bulk export. Residents' roles have View (the whole module in the app) and View Submitted Forms.</div></li>
+<li><div><b>Form Settings</b>Header, footer and payment terms in English and Chinese. They appear on every form's PDF and on the resident's Payment screen.</div></li>
+<li><div><b>Staff Notifications</b>The installer picks the roles told when a form is sent, approved and rejected. No roles picked: nobody is told, as in iPlus.</div></li>
+<li><div><b>Payment Settings</b>For paid forms, the condo's payment settings decide which online methods residents are offered for the fee and the deposit.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="build">
+<div class="in">
+<h2>Building a form</h2>
+<ol class="steps">
+<li><div><b>Basic information</b>Name of Form and Form Description.</div></li>
+<li><div><b>Fields</b>Drag fields from the palette: text, number, date, select, radio, checkbox, file upload, signature, autocomplete, group separator and more. Each field has its own settings, such as required, CSS class and date limits. Edit JSON shows the field's definition.</div></li>
+<li><div><b>Form Rules</b>Limit, auto approval, date range, payment and privacy, described below.</div></li>
+<li><div><b>Share With</b>Public, or limited to chosen residents, council members (by designation) and staff roles.</div></li>
+<li><div><b>Save As Draft or Submit</b>A draft needs only a name. Submit checks everything and asks whether to publish now; if not, the form waits as Unpublished.</div></li>
+<li><div><b>On the Forms list</b>Publish and unpublish with the tick and cross, Copy to start a new draft from a form, Delete to remove it. Submissions already sent stay on record.</div></li>
+</ol>
+<p class="small">What a form may contain is checked when it is saved: anything that runs code, loads another site, or lays a field over the page is refused.</p>
+</div>
+</section>
+
+<section class="band ice" id="rules">
+<div class="in">
+<h2>Form rules, field by field</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Rule</th><th>What it does</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="flow">
+<div class="in">
+<h2>A submission, step by step</h2>
+<ol class="steps">
+<li><div><b>Filled in</b>A resident fills in a published form that reaches them, or the office fills one in for itself or on a resident's behalf (Submit On Behalf Of: pick the unit and the resident). On behalf, the audience and the limit do not apply.</div></li>
+<li><div><b>Limit</b>The form refuses one more from the same person inside its limit window. Rejected and cancelled forms do not count; one waiting for payment does.</div></li>
+<li><div><b>Payment first</b>A paid form sent by a resident without Manual Payment waits as Awaiting Payment and reaches the office once paid. With Manual Payment allowed, it goes to the office with the fee or deposit still to collect.</div></li>
+<li><div><b>Pending</b>The office sees it in Submitted Forms and Approvals. Staff on the "sent" list are told. An auto-approval form is approved straight away, or as soon as its fee is paid.</div></li>
+<li><div><b>Approve or reject</b>Approve is offered only once the fee is collected. Approval files the form's PDF in the unit's documents, in a folder named after the form, and tells the resident. Reject asks for a note and tells the resident, who can edit and resubmit the same form; money already paid is reused.</div></li>
+<li><div><b>Deposit</b>Once the work is done, the office Charges part or all of the deposit, or uses Complete (No Charge). Either closes the form as Completed.</div></li>
+<li><div><b>Cancel or delete</b>Cancel withdraws any live form until its deposit has gone back; what was paid online goes back automatically. Delete is housekeeping and moves no money.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band ice" id="actions">
+<div class="in">
+<h2>What the office can do to a submission</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Action</th><th>When it shows</th><th>What happens</th></tr></thead>
+<tbody id="actBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="money">
+<div class="in">
+<h2>How the money moves</h2>
+<div class="grid">
+<div class="card"><h3>Resident pays online</h3><ul>
+<li>Card, PayNow, PayLah or Wallet, as Payment Settings allow</li>
+<li>PayNow shows a QR valid for 10 minutes and is applied when Stripe confirms</li>
+<li>A card deposit is not taken: the card is kept and charged only for what the office keeps</li></ul></div>
+<div class="card"><h3>Office takes it</h3><ul>
+<li>Collect Form Fee or Collect Deposit Fee: cash, cheque and other in-person methods</li>
+<li>Pay Form Fee at the counter: PayNow QR or the resident's wallet</li>
+<li>Payment Fee Reminder and Deposit Fee Reminder tell the resident to pay</li></ul></div>
+<div class="card"><h3>Money going back</h3><ul>
+<li>Online payments go back the way they came, on cancel or refund</li>
+<li>Money taken in person is only recorded as returned: the office hands it back</li>
+<li>Each refund happens once and never for more than was taken</li>
+<li>Reject keeps the money for the resubmission</li></ul></div>
+<div class="card"><h3>Where to see it</h3><ul>
+<li>Details screen: fee and deposit status</li>
+<li>Transaction Receipt: what was taken and returned</li>
+<li>Reports → Online Form Transactions, searchable by QR code</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="msgs">
+<div class="in">
+<h2>Who is told</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Event</th><th>Resident</th><th>Staff</th></tr></thead>
+<tbody id="msgBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Use one SIT condo with Online Forms on, two blocks, payment settings with card, PayNow and wallet, an office user with full Online Form rights, a second office role with read only, two residents in different units, and a security guard account. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail or need a decision on the current build.</p>
+</div>
+</section>
+
+<section class="band ice" id="gaps">
+<div class="in">
+<h2>Known gaps and risks</h2>
+<p>From a code review of <code>develop</code> against iPlusLiving's Manage Online Form.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Severity</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+const tagOf={done:['t-ok','Done'],part:['t-part','Partly'],gap:['t-gap','Gap']};
+
+fill('verdictBody',[
+["Forms list","Online Form list","Forms tab: publish, unpublish, copy, delete","done"],
+["Create and edit a form","Online Form Add (Form.io)","New builder with Form Rules and Share With","done"],
+["Header, footer, terms","Installer's Online Form Setting","Form Settings tab, now also for the office","done"],
+["Staff notification roles","Installer's Online Form Setting","Staff Notifications tab (installer)","done"],
+["Submitted forms list and filters","Answer list","Submitted Forms tab","done"],
+["Review and decide","Status view","Details screen: approve, reject, cancel, delete, edit answers","done"],
+["Fee and deposit handling","Status view","Collect, pay at counter, remind, refund, charge, complete","done"],
+["PDF, receipt, send to owner","PDF and Send PDF","Details screen","done"],
+["CSV and bulk PDF export","Answer export, bulk ZIP","Export and Bulk Export","done"],
+["Fill in on a resident's behalf","Yes","Submit On Behalf Of, Pay Form Fee","done"],
+["Approvals","Approvals page","Approvals → Online Forms tab and history","done"],
+["Transactions report","Online form transactions report","Reports → Online Form Transactions","done"],
+["Old screens removed","","Previous Form.io screens still in the code and reachable by URL","part"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="tag ${tagOf[r[3]][0]}">${tagOf[r[3]][1]}</span></td></tr>`);
+
+fill('termsBody',[
+["Form","What the office builds: fields, rules and audience. Draft, Published, Unpublished or Deleted."],
+["Submission","One person's answers to a form, with its own reference number and its own copy of the form as it was."],
+["Public / Limited","Public: every resident sees the form. Limited: only the residents, council designations and staff roles in Share With."],
+["Awaiting Payment","Sent by a resident, waiting for its online payment. The office does not see it yet."],
+["Auto Approval","The form is approved as soon as it is sent, or as soon as its fee is paid."],
+["Manual Payment","The resident may send the form unpaid; the office collects in person."],
+["Charge / Complete (No Charge)","Settling the deposit: keep some or all of it, or return it all. Either closes the form."],
+["On behalf","The office filling in or paying for a resident."],
+["Share With Security","Approved submissions appear to guards as renovation permits."]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`);
+
+fill('rulesBody',[
+["Limited Allowance","Maximum submissions per person, over a duration: day, week, month, year (counted back from today) or calendar week, month or year. Required to submit."],
+["Auto Approval","Approve on sending, or once the fee is paid."],
+["Enable Date Range In Form","The form must contain Start Date and End Date fields."],
+["Date Range Restriction (days)","The longest range a resident may choose."],
+["Payment Required","A fee, a deposit or both. Needs at least one amount."],
+["Allow Manual Payment","Lets the form be sent unpaid for the office to collect."],
+["Public / Share With","Who sees the form. Limited needs at least one entry."],
+["Share With Security","Guards see approved submissions as renovation permits."],
+["Send notification to shared users","Tells the audience the first time the form goes live, leaving out residents without View."]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`);
+
+fill('actBody',[
+["Approve","Pending, fee collected or not needed","Approved; PDF filed with the unit; resident and staff told"],
+["Reject","Pending","Rejected with a note; resident can edit and resubmit; money kept"],
+["Edit","Live form","Office corrects the answers, on the form as it was answered"],
+["Collect Form Fee / Collect Deposit Fee","Fee or deposit due","Recorded as taken in person"],
+["Pay Form Fee","Fee or deposit due","Counter payment by PayNow QR or wallet"],
+["Payment Fee Reminder / Deposit Fee Reminder","Fee or deposit due","Push to the resident"],
+["Refund Form Fee / Refund Deposit","Collected","Online: sent back; in person: recorded as returned. Once only."],
+["Charge","Deposit collected","Keeps an amount, returns the rest, form Completed"],
+["Complete (No Charge)","Deposit collected","Returns the whole deposit, form Completed"],
+["Cancel","Live, deposit not yet returned","Withdrawn; online money returned; resident told"],
+["Delete","Any","Removed from the list; no money moves"],
+["View PDF, Receipt, Send PDF To Owner","Any sent form","Download or email the PDF to the resident"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+
+fill('msgBody',[
+["Form goes live (first time, if ticked)","Audience with View",""],
+["Form sent","","Roles on the sent list"],
+["Approved","Yes","Roles on the approved list"],
+["Rejected","Yes, with \"you can edit it and submit it again\"","Roles on the rejected list"],
+["Cancelled","Yes",""],
+["Fee or deposit reminder","Yes",""]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+
+const tests=[
+["Setup","OF-01","Module off","Turn Online Forms off for the condo.","Menu hidden; the screens and API refuse."],
+["Setup","OF-02","Form Settings","Save header, footer and terms in EN and ZH.","Shown on a form's PDF and on the resident's Payment screen."],
+["Setup","OF-03","Staff Notifications","Installer picks roles for sent, approved, rejected.","Those roles are told at each event; no roles, nobody told."],
+["Setup","OF-04","Read-only role","Log in with the read-only office role.","Lists visible; create, edit, decide and money buttons hidden; API refuses."],
+["Build","OF-05","Draft","Create a form with only a name; Save As Draft.","Saved as Draft; not visible to residents."],
+["Build","OF-06","Submit checks","Submit a form with no fields, no limit, payment with no amount.","Each problem shown beside its field; not saved as published."],
+["Build","OF-07","Date range","Enable Date Range without Start Date and End Date fields.","Refused: the form needs both fields."],
+["Build","OF-08","Publish later","Submit and answer No to publishing.","Status Unpublished; tick on the list publishes it."],
+["Build","OF-09","Announce once","Notify shared users on; publish, unpublish, publish again.","Audience told only the first time."],
+["Build","OF-10","Limited audience","Share with one block's residents and a staff role.","Only they see the form in the app."],
+["Build","OF-11","Copy and delete","Copy a published form; delete the original.","Copy is a new draft; old submissions stay on record."],
+["Build","OF-12","Unsafe content","Paste a field definition with a script or an outside URL in Edit JSON.","Save refused."],
+["Submit","OF-13","Resident submits","Resident fills in a free form.","Pending; listed in Submitted Forms and Approvals; sent-list staff told."],
+["Submit","OF-14","Limit","Limit 1 per calendar month; submit twice.","Second refused; works again after rejection or cancel of the first."],
+["Submit","OF-15","On behalf","Office uses Submit On Behalf Of for a unit and resident.","Saved for that resident even if outside the audience or over the limit."],
+["Submit","OF-16","Auto approval","Auto approval on, no fee.","Approved on sending; PDF in the unit's documents."],
+["Money","OF-17","Pay first","Paid form, no Manual Payment; resident sends without paying.","Awaiting Payment; office does not see it until paid."],
+["Money","OF-18","PayNow","Resident pays by PayNow QR.","Fee collected once Stripe confirms; form reaches the office."],
+["Money","OF-19","Manual payment","Manual Payment on; resident sends unpaid.","Pending with fee due; Approve not offered."],
+["Money","OF-20","Collect then approve","Office uses Collect Form Fee, then Approve.","Fee collected; Approve now offered and works."],
+["Money","OF-21","Reminder","Payment Fee Reminder on a form with fee due.","Resident gets a reminder push."],
+["Money","OF-22","Pay at counter","Pay Form Fee with the resident's wallet.","Wallet debited; fee collected."],
+["Money","OF-23","Refund once","Refund Form Fee on an online-paid fee; try again.","Money returned once; second refused."],
+["Money","OF-24","Charge deposit","Deposit paid by card; Charge part of it.","Only the kept part charged to the card; form Completed."],
+["Money","OF-25","Complete no charge","Complete (No Charge) on a collected deposit.","Whole deposit returned; form Completed."],
+["Decide","OF-26","Reject and resubmit","Reject with a note; resident edits and resubmits.","Same reference, Pending again; payment reused, nothing charged twice."],
+["Decide","OF-27","Cancel","Cancel an approved form with an online fee.","Cancelled; fee returned online; resident told."],
+["Decide","OF-28","Edit answers","Office edits answers on a pending form.","Answers changed; status unchanged."],
+["Output","OF-29","Export","Filter Submitted Forms; Export and Bulk Export.","CSV matches the filtered list; ZIP holds one PDF per form."],
+["Output","OF-30","PDF and receipt","Open PDF, Transaction Receipt, Send PDF To Owner.","PDF has header and footer; receipt shows taken and returned; email arrives."],
+["Output","OF-31","Reports","Reports → Online Form Transactions; search by QR code.","Payments listed and filterable."],
+["Output","OF-32","Guard","Share With Security on; approve a submission.","Guard sees it under Services → Renovation."],
+["Gaps","OF-33","Gap: old screens by URL","Open /resources/online-forms/create directly.","Expected the new builder or the list. Today the previous Form.io editor opens."],
+["Gaps","OF-34","Gap: PayLah","Pay a fee with PayLah.","Expected real payment. Today the platform stub marks it paid with no money taken."],
+["Gaps","OF-35","Gap: abandoned checkout","Resident sends a paid form and never pays.","Decide what should happen. Today it stays Awaiting Payment, unseen by the office, and counts against the limit."]
+];
+const KEY='online-forms-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" id="c-${esc(id)}" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["Old screens still in the portal","t-part","Medium","The previous Form.io screens (about 9,800 lines) are still registered. Their create, edit, view and submission URLs open the old pages, and only the list route checks Online Forms access in the browser (the API still checks). The switch between old and new is a flag named USE_MOCK_ONLINE_FORMS with a comment saying the new UI runs on mock data. It does not: every new screen calls the live API. The page-level tests run against the old page. Remove the old screens and the flag."],
+["Unused mock Transactions tab","t-part","Low","onlineForm/components/TransactionsTab.tsx still reads mock data. Nothing shows it; Reports has its own live tab. Delete it."],
+["PayLah is a stub","t-gap","High","As in Facility, PayLah goes to the platform stub: the form is marked paid and no money is taken. Do not enable PayLah for a live condo."],
+["Abandoned checkout","t-part","Medium","A paid form a resident sends and never pays stays Awaiting Payment. The office cannot see it, there is no expiry job, and it counts against the resident's limit. The resident can still pay it from My Submissions. Decide whether it should expire or be visible to the office."],
+["Changes from iPlus","t-ok","Check","Reject keeps the money for the resubmission (iPlus refunded); a year-based limit now counts a full year (iPlus counted one day); a form waiting for payment counts against the limit. Confirm these with operations."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
