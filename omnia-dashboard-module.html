@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard guide</title>
+<meta name="claude:search" content="A guide to the Omnia portal dashboard: the Property Manager's six tabs for user accounts, facility bookings, visitors and vehicles, feedback, approvals and payments, and the HQ, distributor and installer dashboard with counts, licence usage, activity and alerts. Covers where each figure comes from, a test checklist and known gaps. Also called a home page or landing page test plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans","Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Dashboard: what it shows, where the numbers come from, how to test it</h1>
+<p class="lede">The portal's landing page. A Property Manager sees a tabbed view of their condo's day: accounts, bookings, visitors, feedback, approvals and money. HQ, distributors and installers see headline counts, MeetMe licence usage, recent activity and system alerts for everything under them. This guide covers both on <code>develop</code>, last merged 12 December 2026. The PM view replaces iPlusLiving's new dashboard.</p>
+
+<figure>
+<svg viewBox="0 0 1000 300" role="img" aria-label="The dashboard route picks a layout by role. A Property Manager gets six tabs: User Accounts, Facilities Bookings, Visitors and Vehicles, General Feedback, Approvals and Payment, each counting live data from its module for the condo in the session. HQ, distributors and installers get summary counts, a licence usage chart, recent activity and system alerts scoped to what sits under them.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+<g font-family=""Public Sans",sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="118" width="160" height="64" rx="10" fill="currentColor"/>
+<text x="90" y="145" text-anchor="middle" font-weight="600" fill="var(--bg)">/dashboard</text>
+<text x="90" y="165" text-anchor="middle" font-size="12" fill="var(--bg)">layout by role</text>
+<line x1="170" y1="140" x2="226" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="170" y1="160" x2="226" y2="230" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="230" y="30" font-weight="600">Property Manager: one condo, six tabs</text>
+<g id="pmtabs"></g>
+<text x="230" y="200" font-weight="600">HQ · distributor · installer: everything beneath them</text>
+<g id="admintabs"></g>
+<rect x="10" y="246" width="190" height="44" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="105" y="266" text-anchor="middle" fill="#c0392b" font-weight="600" font-size="12">Dash, not a number:</text>
+<text x="105" y="282" text-anchor="middle" fill="#c0392b" font-size="12">no data source yet</text>
+</g>
+</svg>
+<figcaption>Every PM figure is for the condo in the session and changes when the user switches condo. A tab whose module is off for the condo shows "module not enabled" instead of zeros.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#verdict">Assessment</a><a href="#who">Who sees what</a><a href="#pm">PM tabs</a><a href="#approvals">Approvals cards</a><a href="#admin">Admin dashboard</a><a href="#rules">Rules</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="verdict">
+<div class="in">
+<h2>Where it stands</h2>
+<p><b>About 90% done.</b> All six PM tabs from iPlus's new dashboard are built and read live data, and the HQ, distributor and installer dashboard is live too. Two admin figures have no data source yet and show a dash, and a few smaller issues are listed under Gaps.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Part</th><th>iPlus</th><th>Omnia</th><th>State</th></tr></thead>
+<tbody id="verdictBody"></tbody>
+</table>
+</div>
+<p class="small">Backed by 71 backend tests and 184 tests for the dashboard screens.</p>
+</div>
+</section>
+
+<section class="band ice" id="who">
+<div class="in">
+<h2>Who sees what</h2>
+<div class="grid">
+<div class="card"><h3>Property Manager</h3><ul>
+<li>Home → Dashboard, six tabs</li>
+<li>Figures for the condo in the session only</li>
+<li>A tab can be opened by link: <code>/dashboard?tab=Payment</code></li>
+<li>Facilities Bookings tab hidden without booking read</li></ul></div>
+<div class="card"><h3>HQ</h3><ul>
+<li>Regions, distributors, installers, properties, users</li>
+<li>Available and assigned licences, system health</li>
+<li>Licence usage chart, recent activity, alerts</li>
+<li>Summary export as CSV</li></ul></div>
+<div class="card"><h3>Distributor</h3><ul>
+<li>Its installers, their properties and users</li>
+<li>Assigned licences</li>
+<li>Chart, activity and alerts for its own installers</li></ul></div>
+<div class="card"><h3>Installer</h3><ul>
+<li>Its properties and their users</li>
+<li>Assigned licences</li>
+<li>Chart, activity, and its own subscription alert</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="pm">
+<div class="in">
+<h2>The Property Manager tabs</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tab</th><th>Cards</th><th>Counts</th><th>Module</th></tr></thead>
+<tbody id="pmBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="approvals">
+<div class="in">
+<h2>Approvals tab cards</h2>
+<p>Each card is a count and the three newest items, with View Details into the Approvals page. A card whose module is off for the condo is left out; the total adds up only the cards shown.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Card</th><th>What it counts</th><th>Shown when</th></tr></thead>
+<tbody id="apBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="admin">
+<div class="in">
+<h2>HQ, distributor and installer dashboard</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Section</th><th>What it shows</th><th>Data</th></tr></thead>
+<tbody id="adBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="rules">
+<div class="in">
+<h2>Rules worth knowing</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>Rule</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Use two SIT condos under one installer: one with every module on, one with Visitor Management, General Feedback, Wallet and Online Forms off. You need a full PM, a PM role without visitor and feedback read, an installer, a distributor and an HQ user. Seed a little of everything: a pending activation, an account ending this month, a booking today, a walk-in, a pending vehicle, a feedback ticket, a refund owed. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail or need a decision on the current build.</p>
+</div>
+</section>
+
+<section class="band ice" id="gaps">
+<div class="in">
+<h2>Known gaps and risks</h2>
+<p>From a code review of <code>develop</code> against iPlusLiving's dashboard.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Severity</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+const box=(x,y,w,label,cls)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${cls==='ink'?'currentColor':'var(--ice)'}"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" font-size="12" font-weight="600" fill="${cls==='ink'?'var(--bg)':'currentColor'}">${esc(label)}</text>`;
+document.getElementById('pmtabs').innerHTML=[["User Accounts",230],["Facilities Bookings",360],["Visitors & Vehicles",505],["General Feedback",650],["Approvals",790],["Payment",890]].map(([l,x],i,a)=>box(x,44,(a[i+1]?a[i+1][1]:990)-x-8,l,'ice')).join('')+box(230,94,760,"Each tab reads its own module's live data for the condo in the session",'ink');
+document.getElementById('admintabs').innerHTML=[["Summary counts",230],["Licence usage chart",420],["Recent activity",610],["System alerts",800]].map(([l,x],i,a)=>box(x,214,(a[i+1]?a[i+1][1]:990)-x-8,l,'ice')).join('');
+
+const tagOf={done:['t-ok','Done'],part:['t-part','Partly'],gap:['t-gap','Gap']};
+fill('verdictBody',[
+["User Accounts tab","Pending activation, expiring in 7 days","Pending activations, expiring in 30 days, expired, resident summary","done"],
+["Facilities Bookings tab","Bookings graph","Today's bookings and slot availability per facility","done"],
+["Visitors & Vehicles tab","Pre-registered, walk-in, overstay","Same three cards with a date range","done"],
+["General Feedback tab","Totals and new tickets","Totals by status for a date range and the ten newest new tickets","done"],
+["Approvals tab","Pending approvals","Seven cards, module-aware","done"],
+["Payment tab","Stripe set-up, pending refunds","Stripe banner, facility and online form pending refunds","done"],
+["Admin summary counts","","Live, except available licences and system health","part"],
+["Licence chart, activity, alerts","","Live; activity shows only things created","part"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="tag ${tagOf[r[3]][0]}">${tagOf[r[3]][1]}</span></td></tr>`);
+
+fill('pmBody',[
+["User Accounts","Resident accounts summary; pending activations; accounts expiring soon; expired accounts","Active resident accounts by tenancy: owner, tenant, occupant, owner not staying, partial tenant. Pending activation: added by the office, not yet activated. Expiring: login end date within 30 days.","Always"],
+["Facilities Bookings","Today's bookings; availability by facility and slot","Bookings today, matching the rows listed; each slot shown Available or Not Available","Facilities, and booking read"],
+["Visitors & Vehicles","Pre-registered; walk-in; overstay vehicles","Pre-registered: passes expected in the date range, those with a vehicle split into within estate, arrived and exited, not arrived. Walk-in: arrivals without a pass, those with a vehicle by purpose. Overstay: flagged vehicles inside now, whatever the range.","Visitor Management, and visit read"],
+["General Feedback","Totals by status; new tickets","New, pending, in progress and completed (rescheduled and rejected also counted) for a date range, all time by default; the ten newest new tickets","General Feedback, and feedback read"],
+["Approvals","Seven cards, see below","What is waiting on the office","Per card"],
+["Payment","Stripe set-up banner; facility pending refunds; online form pending refunds","Banner shows whether the condo's Stripe account is connected and what it still needs. Facility: bookings with a refund owed. Online Forms: forms whose deposit the office holds.","Online Forms card only with Online Forms"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`);
+
+fill('apBody',[
+["Facilities Bookings","Bookings awaiting approval","Facilities on"],
+["Online Forms","Forms awaiting approval","Online Forms on"],
+["Refund Requests","Wallet refund requests awaiting action","Wallet on"],
+["Resident Inquiry","Help & Support tickets still open, not picked up","Help & Support on"],
+["Vehicles","Resident vehicles awaiting approval","Vehicle on"],
+["Facial Recognition","Faces and face changes waiting for a decision, deleted residents left out","Facial Recognition on"],
+["Resident Account Requests","New sign-ups and Add Condo requests","Always"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+
+fill('adBody',[
+["Summary counts","HQ: regions, distributors, installers, properties, users, available licences, assigned licences, system health. Distributor and installer: fewer, only what is beneath them.","Live, except available licences and system health: always a dash"],
+["Export","The summary figures as a CSV","Live"],
+["MeetMe License Usage","Active unit licences at the end of each of the last 10 months","Live"],
+["Recent Activity","Newest distributors, installers and properties created, paged","Live; edits and settings changes do not appear"],
+["System Alerts","Installer subscriptions ending within 30 days or ended, soonest first, paged","Live"]
+],r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+
+fill('rulesBody',[
+["Scope","Every PM figure is for the condo on the token; switching condo changes them all."],
+["Module off","The Approvals and Payment cards of a module that is off are left out, not shown as zero. A tab whose module is off shows \"module not enabled\"."],
+["Counts","Each card is a count plus its three newest rows; the count matches the rows' source."],
+["Residents","Staff are not counted as residents. A person with two units counts twice in the summary, once per membership."],
+["Users (admin)","People with an active membership of a property in scope, counted once."],
+["Days","Visitor ranges use the condo's own days; the range defaults to today."],
+["Tiers","A count a tier has no business with is a dash, never someone else's number."]
+],r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`);
+
+const tests=[
+["PM","DB-01","Opens on User Accounts","Log in as a full PM.","Six tabs; User Accounts selected; figures load."],
+["PM","DB-02","Switch condo","Switch to the second condo.","Every figure changes to that condo's."],
+["PM","DB-03","Resident summary","Compare with Users filtered by tenancy.","Counts per tenancy match; staff not counted."],
+["PM","DB-04","Pending activation","Add a resident without a password.","Pending activations +1, with that resident among the newest three."],
+["PM","DB-05","Expiring and expired","Set one resident's end date in 10 days and one yesterday.","First under expiring soon, second under expired."],
+["PM","DB-06","Today's bookings","Make two bookings for today.","Count 2, matching the rows; their slots show Not Available."],
+["PM","DB-07","Visitors range","Pre-register for tomorrow; walk in today with a car.","Today: walk-in with vehicle by purpose. Range to tomorrow: the pre-registered pass appears."],
+["PM","DB-08","Overstay","Leave a visitor vehicle past its pass end until flagged.","Listed under overstay, whatever date range is chosen."],
+["PM","DB-09","Feedback","Raise a ticket from the app.","New +1; ticket in the new list."],
+["PM","DB-10","Approvals","Raise a booking, vehicle, form, refund and sign-up needing approval.","Each card +1; View Details opens the right Approvals tab."],
+["PM","DB-11","Pending total","Compare the total with the cards.","Total equals the sum of the cards shown."],
+["PM","DB-12","Payment refunds","Reject a paid booking that owes a refund; hold a form deposit.","Facility and Online Forms refund cards each +1; the booking listed once."],
+["PM","DB-13","Stripe banner","Condo with Stripe not finished, then finished.","First shows what is still needed and a set-up link; then shows connected."],
+["Modules","DB-14","Module off","Open each tab on the condo with modules off.","Visitors and Feedback tabs say module not enabled; their Approvals and Payment cards are gone."],
+["Modules","DB-15","Facility permission","PM role without booking read.","Facilities Bookings tab not offered."],
+["Modules","DB-16","Tab link","Open /dashboard?tab=Payment.","Payment tab selected."],
+["Admin","DB-17","HQ counts","Log in as HQ.","All counts filled except available licences and system health, which show a dash."],
+["Admin","DB-18","Distributor scope","Log in as a distributor.","Only its installers, their properties and users; no regions or distributors."],
+["Admin","DB-19","Installer scope","Log in as an installer.","Only its properties and users."],
+["Admin","DB-20","Licence chart","Activate a MeetMe licence.","This month's bar goes up by one."],
+["Admin","DB-21","Activity and alerts","Create a property; set an installer subscription to end in 20 days.","Property at the top of Recent Activity; installer in System Alerts; paging works."],
+["Admin","DB-22","Export","Click export on the summary.","CSV holds the figures on screen."],
+["Gaps","DB-23","Gap: permission shown as module off","Module on, PM role without visitor read; open Visitors & Vehicles.","Should say no access. Today it says the module is not enabled."],
+["Gaps","DB-24","Gap: dashes on HQ","Look at Available Licenses and System Health.","Decide whether to hide them. Today both show a dash for good."],
+["Gaps","DB-25","Gap: expiry window","Set a resident's end date in 20 days.","Listed as expiring soon. iPlus used 7 days: confirm 30 is wanted."]
+];
+const KEY='dashboard-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" id="c-${esc(id)}" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["No access shown as module off","t-part","Medium","Visitors & Vehicles and General Feedback need a permission as well as the module. The tab treats any refusal as \"module not enabled\", so a PM whose role lacks visit or feedback read is told the module is off. Only Facilities Bookings is hidden by permission. Hide these two the same way, or show a no-access message."],
+["HQ figures with no data","t-part","Low","Available Licenses and System Health always show a dash: there is no licence pool or health monitoring to read yet. Hide them or build the source."],
+["Recent Activity is creations only","t-part","Low","There is no audit log, so edits and settings changes never appear; only new distributors, installers and properties."],
+["Expiry window changed","t-ok","Check","Accounts expiring soon uses 30 days (the design); iPlus used 7. Confirm with operations."],
+["Leftovers","t-part","Low","pm/pmDashboard.mock.ts holds placeholder figures nothing uses any more, and the approvals API description still says Facial Recognition is not built although the card is live. Remove the file and correct the description."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
