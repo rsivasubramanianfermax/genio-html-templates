@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle module guide</title>
+<meta name="claude:search" content="A guide to the Omnia (Genio360) Vehicle module: resident season vehicle registration, office approval, unit quota, licence plate rules, expiry and tenancy end, blacklist, the Vehicle ANPR gate log, overstay and repeated access alerts, guard vehicle tools, bulk import, settings, notifications, a test checklist and known gaps against iPlus. Also called season parking or vehicle management QA guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Vehicles: what it is, how it flows, how to test it</h1>
+<p class="lede">Residents register their own vehicles for season parking from the Omnia app. The management office approves them, and approved plates are sent to the gate cameras. Every arrival is logged, and the office is alerted to overstays, repeated visits and barred plates. This guide covers the module on the <code>develop</code> branch as checked on 28 December 2026.</p>
+
+<figure>
+<svg viewBox="0 0 980 330" role="img" aria-label="A resident registers a vehicle, which starts Pending. The office approves it, making it Active and sending the plate to the gate cameras, or rejects it. An Active vehicle becomes Expired when its end date or the tenant's tenancy passes, or Deregistered when the resident removes it or their role changes. At the gate, each camera read is logged; the office is alerted to overstays and repeated access.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+</defs>
+<g font-family="Public Sans, sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="20" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="95" y="43" text-anchor="middle" font-weight="600">Resident registers</text>
+<text x="95" y="61" text-anchor="middle">app · My Unit · Vehicles</text>
+<rect x="10" y="100" width="170" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="95" y="123" text-anchor="middle" font-weight="600">Office adds / imports</text>
+<text x="95" y="141" text-anchor="middle">saved as approved</text>
+<rect x="230" y="30" width="110" height="36" rx="18" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="285" y="53" text-anchor="middle" font-weight="600">Pending</text>
+<line x1="180" y1="47" x2="226" y2="48" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="400" y="30" width="110" height="36" rx="18" fill="currentColor"/>
+<text x="455" y="53" text-anchor="middle" font-weight="600" fill="var(--bg)">Active</text>
+<line x1="340" y1="48" x2="396" y2="48" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="368" y="24" text-anchor="middle" font-size="12">approve</text>
+<path d="M180 127 H 455 V 70" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="230" y="170" width="110" height="36" rx="18" fill="none" stroke="currentColor"/>
+<text x="285" y="193" text-anchor="middle">Rejected</text>
+<line x1="285" y1="66" x2="285" y2="166" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="292" y="150" font-size="12">reject</text>
+<rect x="570" y="10" width="120" height="36" rx="18" fill="none" stroke="currentColor"/>
+<text x="630" y="33" text-anchor="middle">Expired</text>
+<rect x="570" y="60" width="120" height="36" rx="18" fill="none" stroke="currentColor"/>
+<text x="630" y="83" text-anchor="middle">Deregistered</text>
+<line x1="510" y1="44" x2="566" y2="30" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="510" y1="52" x2="566" y2="76" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="700" y="26" font-size="12">end date or tenancy passed (02:30 daily)</text>
+<text x="700" y="82" font-size="12">resident removes, or role change</text>
+<rect x="400" y="130" width="160" height="50" rx="10" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="480" y="152" text-anchor="middle" font-weight="600">Gate cameras</text>
+<text x="480" y="170" text-anchor="middle" font-size="12">plate allowed in</text>
+<line x1="455" y1="66" x2="462" y2="126" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="610" y="140" width="160" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="690" y="162" text-anchor="middle" font-weight="600">Access log</text>
+<text x="690" y="180" text-anchor="middle" font-size="12">entry · exit · photo</text>
+<line x1="560" y1="155" x2="606" y2="162" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M690 190 V 260 H 610" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arp)"/>
+<rect x="330" y="240" width="276" height="40" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="468" y="265" text-anchor="middle" fill="#c0392b" font-weight="600">Overstay · repeated access (every minute)</text>
+<rect x="800" y="140" width="160" height="50" rx="10" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<text x="880" y="162" text-anchor="middle" font-weight="600" fill="#c0392b">Blacklist</text>
+<text x="880" y="180" text-anchor="middle" font-size="12">alert to the guard</text>
+<line x1="770" y1="165" x2="796" y2="165" stroke="#c0392b" stroke-width="1.2" marker-end="url(#arp)"/>
+<text x="20" y="310" font-size="12">Removing a vehicle keeps the record (the gate log points at it); the resident just stops seeing it.</text>
+</g>
+</svg>
+<figcaption>Vehicle flow. A resident's registration waits for the office; the office's own entries and imports are approved straight away. Expiry runs once a day at 02:30; overstay and repeated-access checks run every minute.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#what">What it is</a><a href="#where">Where to find it</a><a href="#flow">Flow</a><a href="#rules">Rules</a><a href="#expiry">Expiry</a><a href="#gate">Gate &amp; alerts</a><a href="#notify">Notifications</a><a href="#settings">Settings</a><a href="#iplus">vs iPlus</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="what">
+<div class="in">
+<h2>One register, four sides</h2>
+<p>Vehicles replaces the iPlusLiving season parking (parking spot) module. It holds the estate's register of residents' vehicles, the approval queue, the blacklist and the gate log. Visitors' cars are covered by the Visitor module; the gate log here records both.</p>
+<div class="grid">
+<div class="card"><h3>Resident · Omnia app</h3><ul>
+<li>My Unit → Vehicles: the household's vehicles, with status</li>
+<li>Add a vehicle: type, model and colour, plate, IU number, dates, documents, terms</li>
+<li>Edit while Pending; remove at any time</li>
+<li>Sees the office's approval note or rejection reason</li>
+<li>Filter by type, status or IU number</li></ul></div>
+<div class="card"><h3>Condo office · PM portal</h3><ul>
+<li>Approvals → Vehicle: approve or reject, with a note</li>
+<li>Vehicles → Vehicle ANPR: access log, season vehicles, visitor vehicles, blacklist, repeated access, overstay</li>
+<li>Units → unit → add a vehicle for a resident (saved as approved)</li>
+<li>Export the log, register and blacklist; sync to cameras</li></ul></div>
+<div class="card"><h3>Guard · Security app</h3><ul>
+<li>Vehicles tab: pick the gate camera, see popups for each plate read</li>
+<li>Register an unregistered vehicle; open the gate</li>
+<li>Pre-registered list, inside count, mark all out</li>
+<li>Check a plate against the blacklist; scan a vehicle pass</li></ul></div>
+<div class="card"><h3>Setup · Installer</h3><ul>
+<li>Edit Condo → Season Vehicles: quota message, terms, alerts, role change</li>
+<li>Edit Condo → Vehicle Access: EPS, Hikvision, SunPark</li>
+<li>Edit Condo → Import Vehicle: bulk upload</li>
+<li>Manage Units: each unit's vehicle allowance</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="where">
+<div class="in">
+<h2>Where to find each screen</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Who</th><th>Path</th><th>What it shows</th></tr></thead>
+<tbody id="whereBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="flow">
+<div class="in">
+<h2>The flow, step by step</h2>
+<ol class="steps">
+<li><div><b>Setup</b>The installer sets each unit's vehicle allowance, the Season Vehicles settings and the gate hardware. A condo can refuse motorcycles or accept bicycles.</div></li>
+<li><div><b>Resident registers</b>App → My Unit → Vehicles → Add. The form shows the estate's registration message, the unit's quota ("This unit has 2 approved vehicles out of 3") and the terms to accept. The resident fills in type, model and colour, plate, IU number, start and end date, extra information and up to 10 documents (for example the log card).</div></li>
+<li><div><b>Pending</b>The registration is saved as Pending and the property managers get "New Vehicle Registration". The resident can still edit it, and anyone in the household can see it.</div></li>
+<li><div><b>Office decides</b>Approvals → Vehicle. The reviewer opens the application, checks the documents and approves or rejects with a note. The quota is checked again at this point. The resident gets "Vehicle Approved" or "Vehicle Registration Rejected" with the note.</div></li>
+<li><div><b>Active at the gate</b>An approved plate is sent to the gate cameras, so the barrier lets it in. Each entry and exit is written to the access log.</div></li>
+<li><div><b>Alerts</b>Every minute the system looks for vehicles inside longer than the overstay limit, and plates that came in more often than the repeated-access limit. Each is flagged once and the office is told.</div></li>
+<li><div><b>End</b>A registration expires the day after its end date, or the day after the tenant's tenancy ends. The resident can also remove it, and a role change can remove it if the estate turned that on. The plate comes off the cameras.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band ice" id="rules">
+<div class="in">
+<h2>Business rules testers should know</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>Rule</th><th>Message shown</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+<h3>Vehicle types</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Type</th><th>Plate and IU</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>Car</b></td><td>Yes</td><td>Always accepted</td></tr>
+<tr><td><b>Motorcycle</b></td><td>Yes</td><td>Refused if the condo set "disallow motorcycle"</td></tr>
+<tr><td><b>Van / Lorry</b></td><td>Yes</td><td>Always accepted</td></tr>
+<tr><td><b>Bicycle</b></td><td>No plate</td><td>Only if the condo allows bicycles. The office can give it a tag number.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Status</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Status</th><th>Meaning</th><th>Counts toward quota</th></tr></thead>
+<tbody id="statusBody"></tbody>
+</table>
+</div>
+<h3>Permissions (Manage Role Permissions → Vehicle)</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Code</th><th>Allows</th></tr></thead>
+<tbody id="permBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="expiry">
+<div class="in">
+<h2>When a vehicle stops working</h2>
+<p>A nightly job at 02:30 checks two separate dates. Running after midnight means a date that ended yesterday has really ended; running before the morning rush means nobody finds out at the barrier.</p>
+<div class="grid">
+<div class="card"><h3>The registration's end date</h3><ul>
+<li>The season parking period the office granted.</li>
+<li>Good for the whole end day; expires the day after.</li>
+<li>Status becomes Expired; the resident gets "Vehicle Access Ended".</li></ul></div>
+<div class="card"><h3>The tenant's tenancy end</h3><ul>
+<li>The tenancy end date the office entered for that resident on that unit.</li>
+<li>Only that resident's vehicles expire; the owner's and other occupants' stay.</li>
+<li>A decal valid to December still ends when the lease ends in March.</li></ul></div>
+<div class="card"><h3>Role change <span class="tag t-part">Optional</span></h3><ul>
+<li>Season Vehicles → "Delete Vehicle On User Role Change".</li>
+<li>When a resident's role in the unit changes (for example tenant to occupant), their live vehicles are withdrawn.</li>
+<li>They get "Vehicle Removed" with the estate's message.</li></ul></div>
+<div class="card"><h3>Late finds are quiet</h3><ul>
+<li>An end date the job first sees long after it passed (a migrated vehicle, for example) is still expired.</li>
+<li>No message is sent for those, so residents are not told about something months old.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="gate">
+<div class="in">
+<h2>At the gate: log, alerts and blacklist</h2>
+<h3>Vehicles → Vehicle ANPR tabs (PM portal)</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tab</th><th>What it shows</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td><b>Access Log</b></td><td>Every arrival: plate, photo, type (resident, visitor, not registered, blacklisted), entry and exit time</td><td>View, mark out, register a visitor, export</td></tr>
+<tr><td><b>Season Vehicles</b></td><td>The register, filtered by status: Pending, Active, Rejected, Expired, Removed</td><td>View, deregister, export</td></tr>
+<tr><td><b>Visitor Vehicles</b></td><td>Arrivals on a visitor pass</td><td>Export</td></tr>
+<tr><td><b>Blacklist</b></td><td>Barred plates and IU numbers, with reason</td><td>Add, lift, export</td></tr>
+<tr><td><b>Repeated Access</b></td><td>Plates that came in more often than the limit within the window</td><td>Review</td></tr>
+<tr><td><b>Overstay Vehicles</b></td><td>Vehicles inside longer than the overstay limit</td><td>Review, mark out</td></tr>
+<tr><td><b>Visitor Pass Configurations</b></td><td>Parking instructions and visitor terms for visitor vehicles</td><td>Edit, submit</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Page buttons: Sync All (re-sends plates to the cameras), Mark All Out, and Export for the current tab.</p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Overstay</h3><ul>
+<li>Limit set per condo: 1–720 hours.</li>
+<li>Checked every minute across both the vehicle log and the visitor log.</li>
+<li>Flagged once; the office gets "Vehicle Overstay" or "Visitor Overstay". For a visitor, the host resident (or the unit) is told too.</li></ul></div>
+<div class="card"><h3>Repeated access</h3><ul>
+<li>Limit: 1–100 entries within a number of days, set per condo.</li>
+<li>Counted at the moment of the entry that crossed the line, so the number stays as it was.</li>
+<li>The office gets "Repeated Vehicle Access".</li></ul></div>
+<div class="card"><h3>Blacklist</h3><ul>
+<li>One list per condo, matched on plate or IU number, whichever camera reads it.</li>
+<li>Works for vehicles never registered (a contractor's van, for example).</li>
+<li>Lifting a bar keeps the record of who barred and who lifted it.</li>
+<li>The guard sees an alert with the reason when a barred plate arrives.</li></ul></div>
+<div class="card"><h3>Marked out by hand</h3><ul>
+<li>When a guard or PM marks a vehicle out instead of a camera reading it leaving, the log keeps that difference.</li>
+<li>Mark All Out closes visitor and unregistered stays; residents stay inside.</li></ul></div>
+</div>
+<p style="margin-top:16px">The guard's popups for each kind of plate, and the walk-in vehicle form, are described in the <a href="visitor.html#vehicles">Visitor guide → Vehicles at the gate</a>.</p>
+</div>
+</section>
+
+<section class="band" id="notify">
+<div class="in">
+<h2>Who is told, and how</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Event</th><th>Push title</th><th>Who gets it</th></tr></thead>
+<tbody id="notifyBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="settings">
+<div class="in">
+<h2>Settings</h2>
+<p>Installer portal → Condo Management → Edit Condo. The unit allowance is under Manage Units → Edit Unit.</p>
+<div class="grid">
+<div class="card"><h3>Season Vehicles</h3><ul>
+<li>Season parking quota message: what a resident sees when the unit is full</li>
+<li>Season parking terms: title and text the resident must accept</li>
+<li>Allow the same vehicle as a visitor vehicle</li>
+<li>Delete vehicle on user role change, and the message sent</li>
+<li>Overstay hours (1–720), repeated access threshold (1–100) and window in days</li></ul></div>
+<div class="card"><h3>Other condo settings</h3><ul>
+<li>Allow duplicate vehicle (one car on two units)</li>
+<li>Disallow motorcycle; allow bicycle</li>
+<li>Check the plate format and LTA check letter (Singapore plates only)</li>
+<li>Registration message shown on the form</li>
+<li>Default approval and rejection notes</li></ul></div>
+<div class="card"><h3>Unit allowance</h3><ul>
+<li>Vehicles allowed per unit</li>
+<li>0 or empty means no limit</li>
+<li>Only Active vehicles count; Pending, Rejected, Expired and Removed do not</li></ul></div>
+<div class="card"><h3>Vehicle Access</h3><ul>
+<li>Hikvision LPR cameras, EPS car park, SunPark</li>
+<li>Camera list, entry or exit, visiting and service hours</li>
+<li>Maximum drop-off and delivery minutes for walk-in vehicles</li>
+<li>Staff to alert for wrong-guardhouse entries</li></ul></div>
+</div>
+<h3>Bulk import (Edit Condo → Import Vehicle)</h3>
+<ul>
+<li>Same plate and duplicate rules as the app, so an imported car is the same as an approved one.</li>
+<li>Saved as Active straight away, with no quota check: it is the estate's existing register.</li>
+<li>Row by row: bad rows are listed with the reason and the good rows are saved. Re-uploading the whole file is safe because duplicates are refused.</li>
+<li>A dry run checks the file without saving.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="iplus">
+<div class="in">
+<h2>Omnia compared with iPlus</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Feature</th><th>iPlus</th><th>Omnia</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Resident registers, office approves</td><td>Yes</td><td>Yes</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Unit quota</td><td>Skipped for anyone who could approve</td><td>Applies to the office too, and is re-checked on approval</td><td><span class="tag t-ok">Stricter</span></td></tr>
+<tr><td>Edit after approval</td><td>Possible, through shadow copies</td><td>Pending only; after that the office changes it</td><td><span class="tag t-part">Changed</span></td></tr>
+<tr><td>Plate check letter</td><td>Yes</td><td>Yes, when the condo turns it on</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Blacklist</td><td>Four lists (platform, EPS, Hikvision, MHI)</td><td>One list for all gates</td><td><span class="tag t-ok">Simpler</span></td></tr>
+<tr><td>Expiry on tenancy end</td><td>Yes</td><td>Yes, only the tenant's own vehicles</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Overstay and repeated access alerts</td><td>Yes</td><td>Yes, every minute</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Gate integrations</td><td>EPS, Hikvision, SunPark (MHI not in use)</td><td>EPS, Hikvision, SunPark</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Vehicle documents</td><td>Yes</td><td>Up to 10 per registration</td><td><span class="tag t-ok">Same</span></td></tr>
+<tr><td>Vehicle details encrypted</td><td>No</td><td>Owner name and plate encrypted</td><td><span class="tag t-ok">New</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Run these in SIT with one condo that has Hikvision cameras, one unit with an allowance of 2, two residents in that unit (owner and tenant), one guard and one property manager. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail on the current build.</p>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="in">
+<h2>Known gaps and open points</h2>
+<p>From QA rounds and code checks up to 28 December 2026.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+fill('whereBody',[
+["Resident","App → My Unit → Vehicles","The household's vehicles, Add, details, edit (Pending), remove, filter"],
+["Resident","App → Vehicles → Add → Terms","The estate's season parking terms"],
+["PM","Portal → Approvals → Vehicle","Queue, oldest first; approve or reject with a note; export"],
+["PM","Portal → Vehicles → Vehicle ANPR","Access Log, Season Vehicles, Visitor Vehicles, Blacklist, Repeated Access, Overstay, Visitor Pass Configurations"],
+["PM","Portal → Units → open unit → Vehicles","The unit's vehicles; add one for a resident"],
+["PM","Portal → Dashboard → Visitors & Vehicles","Visitor counts only today; resident vehicles are under Approvals → Vehicle"],
+["Guard","Security app → Vehicles","Camera pick, popups, new vehicle, pre-registered list, inside count, mark all out, pass scan"],
+["Installer","Edit Condo → Season Vehicles","Quota message, terms, role change, overstay and repeated access limits"],
+["Installer","Edit Condo → Vehicle Access","EPS, Hikvision and SunPark set-up"],
+["Installer","Edit Condo → Import Vehicle","Bulk upload of the existing register"],
+["Installer","Manage Units → Edit Unit","Vehicles allowed for the unit"]
+],w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`);
+
+fill('rulesBody',[
+["Register","Only a resident with a unit can register; the office must pick a unit.","A resident with a unit is required to register a vehicle. / Choose the unit this vehicle is for."],
+["Register","The condo must accept the type.","This condo does not accept a motorcycle registration."],
+["Plate","3 to 12 characters: letters, digits, spaces and hyphens.","A licence plate is 3 to 12 characters — letters, digits, spaces and hyphens only."],
+["Plate","Stored in capitals with spaces removed, so 'sba 1234 g' and 'SBA1234G' are the same plate everywhere.",""],
+["Plate","With the check-letter setting on: up to 3 letters, up to 4 digits, then a check letter that must match.","That does not look like a Singapore licence plate… / The check letter on that plate does not match the rest of it."],
+["Quota","A unit at its allowance cannot register more. The condo's own message is used if set.","This unit has reached its limit of 2 registered vehicles. The management office can approve more on request."],
+["Quota","Checked again on approval, so three pending applications cannot all be approved past the limit.",""],
+["Duplicate","A live plate or IU number cannot be registered twice in the condo, unless duplicates are allowed. Expired or removed ones are free.","SBA1234G is already registered in this condo."],
+["Duplicate","A plate on a live visitor pass cannot also be a season vehicle, unless the condo allows it.","SBA1234G is currently invited to this condo as a visitor vehicle…"],
+["Dates","The end date cannot be before the start date; the same day is allowed. Start defaults to today.","The end date cannot be before the start date."],
+["Documents","At most 10 documents per registration.","A registration may carry at most 10 documents."],
+["Edit","Only a Pending registration can be edited, by anyone in the household or the office.","This registration has already been reviewed and can no longer be edited…"],
+["Remove","Removing hides it from the resident; the record stays for the logs and the plate is taken off the cameras.","This registration has already been removed."],
+["Approval","An application decided by one reviewer cannot be decided again by another.","This application has already been approved."],
+["Office add","A vehicle the office adds is saved as approved, credited to the unit's main resident, and still subject to the quota.",""],
+["Privacy","Owner name and plate are stored encrypted; search works on the decrypted values.",""]
+],r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]?`<code>${esc(r[2])}</code>`:''}</td></tr>`);
+
+fill('statusBody',[
+["Pending","Waiting for the office. Editable.","No"],
+["Active (approved)","Approved; the plate is on the cameras. Filters treat Approved and Active as one.","Yes"],
+["Rejected","Refused, with the office's reason.","No"],
+["Expired","End date or tenancy passed.","No"],
+["Deregistered (Removed)","Removed by the resident, the office or a role change. Hidden from residents.","No"]
+],s=>`<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`);
+
+fill('permBody',[
+["vehicle:registration:read / create / update / delete","See, register, edit and remove vehicles"],
+["vehicle:approval:read / execute","See the approval queue; approve or reject"],
+["vehicle:log:read / create / update","See the gate log; record arrivals; mark out"],
+["vehicle:blacklist:read / create / delete","See, add and lift blacklist entries"],
+["vehicle:settings:read / update","Read and change the condo's vehicle settings"]
+],p=>`<tr><td><code>${esc(p[0])}</code></td><td>${esc(p[1])}</td></tr>`);
+
+fill('notifyBody',[
+["Resident submits a registration","New Vehicle Registration","Property managers of the condo"],
+["Office approves or rejects","Vehicle Approved / Vehicle Registration Rejected","The resident, with the office's note"],
+["End date or tenancy passed","Vehicle Access Ended","The resident"],
+["Role change removed vehicles","Vehicle Removed / Vehicles Removed","The resident, with the estate's message"],
+["Vehicle inside past the limit","Vehicle Overstay","Property managers"],
+["Visitor inside past the limit","Visitor Overstay","Property managers, and the host resident or unit"],
+["Plate came in too often","Repeated Vehicle Access","Property managers"],
+["Registered plate at the wrong guardhouse","Wrong-entry alert","Staff on the condo's alert list"]
+],n=>`<tr><td><b>${esc(n[0])}</b></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td></tr>`);
+
+const tests=[
+["Setup","VE-01","Unit allowance","Installer: set the unit's allowance to 2; save.","App shows 'This unit has 0 approved vehicles out of 2'."],
+["Setup","VE-02","Season Vehicles settings","Installer: set quota message, terms, overstay 1 hour, repeated access 3 in 1 day; save and reload.","Values are kept."],
+["Register","VE-03","Register a car","App: My Unit → Vehicles → Add; Car, model/colour, plate SBA1234G, IU, today to end of year, a log card photo; accept terms; submit.","Pending; PMs get 'New Vehicle Registration'; it shows in Approvals → Vehicle."],
+["Register","VE-04","Terms shown","Open the Add form.","The registration message and terms from Season Vehicles are shown; submit needs the terms accepted."],
+["Register","VE-05","Plate format","With check-letter on, enter SBA1234A (wrong letter), then 1234 (no letters).","Both refused with the matching message."],
+["Register","VE-06","Plate spacing","Register 'sba 1234 g'.","Saved as SBA1234G."],
+["Register","VE-07","Motorcycle refused","Set disallow motorcycle; try to register a motorcycle.","Motorcycle not offered; the API refuses it too."],
+["Register","VE-08","Bicycle","Allow bicycles; register one without a plate.","Accepted with no plate or IU."],
+["Register","VE-09","Duplicate plate","Register a plate already Active on another unit.","Refused: already registered (unless duplicates allowed)."],
+["Register","VE-10","Plate on a visitor pass","Invite a visitor with plate SGX5555K; then register SGX5555K as a season vehicle.","Refused: currently invited as a visitor vehicle."],
+["Register","VE-11","Too many documents","Attach 11 documents.","Refused at 10."],
+["Quota","VE-12","Quota full","Approve 2 vehicles; try a third.","Add is blocked with the quota message (or the condo's own message)."],
+["Quota","VE-13","Quota on approval","With 1 approved, submit 2 more; approve both.","The second approval is refused."],
+["Edit","VE-14","Edit pending","Spouse (another resident of the unit) edits the pending registration.","Saved; the change is recorded against the spouse."],
+["Edit","VE-15","Edit approved","Try to edit an Active vehicle.","Refused: already reviewed."],
+["Approve","VE-16","Approve with note","Approvals → Vehicle → open → Approve with a note.","Active; resident gets 'Vehicle Approved' and sees the note."],
+["Approve","VE-17","Reject with reason","Reject a pending application with a reason.","Rejected; resident gets the reason."],
+["Approve","VE-18","Two reviewers","Two PMs open the same application; both press Approve.","The second is told it was already approved."],
+["Approve","VE-19","Office adds a vehicle","Units → unit → add a vehicle.","Saved Active; quota still applies."],
+["Gate","VE-20","Approved plate at the camera","Drive the approved plate past the entry camera.","Barrier opens; Access Log shows a Resident entry with photo."],
+["Gate","VE-21","Removed plate at the camera","Resident removes the vehicle; drive past again after a minute.","Not let in by the camera; logged as Not Registered."],
+["Alerts","VE-22","Overstay","Overstay 1 hour; keep a vehicle inside 61 minutes.","Shown in Overstay Vehicles; PMs get 'Vehicle Overstay' once."],
+["Alerts","VE-23","Repeated access","Limit 3 in 1 day; drive one plate in 4 times.","Shown in Repeated Access; PMs get 'Repeated Vehicle Access'."],
+["Blacklist","VE-24","Bar a plate","Blacklist → Add with plate and reason; drive it past the camera.","Guard sees the blacklist alert with the reason; log type Blacklisted."],
+["Blacklist","VE-25","Lift a bar","Lift the bar; check the list.","Entry shows as lifted, not deleted."],
+["Expiry","VE-26","End date passed","Set a vehicle's end date to yesterday; wait for 02:30.","Expired; resident gets 'Vehicle Access Ended'; plate off the cameras."],
+["Expiry","VE-27","Tenancy ends","Set the tenant's tenancy end to yesterday; wait for 02:30.","Only the tenant's vehicles expire; the owner's stay Active."],
+["Expiry","VE-28","Role change","Turn on delete on role change; change the tenant to occupant.","Their vehicles are removed; they get 'Vehicle Removed'."],
+["Import","VE-29","Bulk import","Import a file with 5 good rows and 1 unknown unit; dry run, then real run.","Dry run lists the bad row; real run saves 5 as Active."],
+["Export","VE-30","Export filtered","Filter Season Vehicles by Pending and one unit; export.","The file matches the filter, not the whole register."],
+["Guard","VE-31","Mark all out","Guard or PM: Mark All Out.","Visitor and unregistered stays close; residents stay inside."],
+["Dashboard","VE-32","Gap: Visitors & Vehicles tab","PM Dashboard → Visitors & Vehicles.","Should show vehicle figures too. Today it shows visitor counts only."]
+];
+const KEY='ve-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["Registration, approval, quota, expiry","t-ok","Built","Register, approve, reject, edit while pending, remove, quota, duplicate and plate rules, expiry and role change are in place."],
+["Vehicle ANPR screens","t-ok","Live data","All tabs read live data; none are on mock data."],
+["Dashboard Visitors & Vehicles","t-gap","Visitor only","The dashboard tab counts visitors only; resident vehicle approvals are under Approvals → Vehicle."],
+["Hardware sync of approved plates","t-part","Verify in SIT","Approved, changed, expired and removed vehicles are pushed to the Hikvision cameras. Check each change reaches the camera, and EPS where used."],
+["EPS season parking and card management","t-part","Out of scope","Removed from scope in Sprint 11."],
+["Edit after approval","t-part","Changed from iPlus","Residents can no longer edit an approved vehicle; the office must change it. Confirm the office team accepts this."],
+["Alphawave LPR","t-gap","Not built","Planned to reuse the Hikvision screens with a per-condo integration mode."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
