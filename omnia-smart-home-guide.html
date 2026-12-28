@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Home guide</title>
+<meta name="claude:search" content="A guide to the Omnia (Genio360) smart home features: My Smart Home Journey (gateway installation booking, approval, reschedule, completion, Fermax CRM job), the Smart Home menu that opens VIDA by FERMAX, IP Camera (O-KAM Pro, camera sharing), and VIDA Quantum Integration (portal hand-off), with a test checklist and gaps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Smart Home: Journey, Smart Home, IP Camera and VIDA Quantum</h1>
+<p class="lede">Four related features that take a household from "I want a smart home" to using one. My Smart Home Journey books the gateway installation. Smart Home and IP Camera open the device makers' own apps. VIDA Quantum is Fermax's web portal for the home's gateway. This guide covers the build on the <code>develop</code> branch as checked on 28 December 2026.</p>
+
+<figure>
+<svg viewBox="0 0 980 300" role="img" aria-label="A resident opens My Smart Home Journey, books an installation slot and the installer approves it, which raises a job in the Fermax CRM. The technician fits the gateway and the request is completed, which unlocks the home's smart home controls. The Smart Home menu entry opens the VIDA by FERMAX app, IP Camera opens the O-KAM Pro app, and VIDA Quantum opens Fermax's web portal.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Public Sans, sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="20" width="160" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="90" y="43" text-anchor="middle" font-weight="600">Journey tiles</text>
+<text x="90" y="61" text-anchor="middle">guidance, book</text>
+<rect x="200" y="20" width="160" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="280" y="43" text-anchor="middle" font-weight="600">Request</text>
+<text x="280" y="61" text-anchor="middle">up to N times, 1 date</text>
+<rect x="390" y="20" width="160" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="470" y="43" text-anchor="middle" font-weight="600">Installer approves</text>
+<text x="470" y="61" text-anchor="middle">CRM job raised</text>
+<rect x="580" y="20" width="160" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="660" y="43" text-anchor="middle" font-weight="600">Technician visit</text>
+<text x="660" y="61" text-anchor="middle">reminder before</text>
+<rect x="770" y="20" width="200" height="54" rx="10" fill="currentColor"/>
+<text x="870" y="43" text-anchor="middle" font-weight="600" fill="var(--bg)">Completed</text>
+<text x="870" y="61" text-anchor="middle" fill="var(--bg)">controls unlocked</text>
+<line x1="170" y1="47" x2="196" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="360" y1="47" x2="386" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="550" y1="47" x2="576" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="740" y1="47" x2="766" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="60" y="160" width="240" height="54" rx="10" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="180" y="183" text-anchor="middle" font-weight="600">Smart Home menu</text>
+<text x="180" y="201" text-anchor="middle" font-size="12">opens VIDA by FERMAX app</text>
+<rect x="370" y="160" width="240" height="54" rx="10" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="490" y="183" text-anchor="middle" font-weight="600">IP Camera</text>
+<text x="490" y="201" text-anchor="middle" font-size="12">opens O-KAM Pro app</text>
+<rect x="680" y="160" width="240" height="54" rx="10" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="800" y="183" text-anchor="middle" font-weight="600">VIDA Quantum</text>
+<text x="800" y="201" text-anchor="middle" font-size="12">Fermax web portal (in-app)</text>
+<line x1="870" y1="74" x2="800" y2="156" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="20" y="270" font-size="12">Dashed boxes: the device itself is run in another company's app or portal. Omnia opens it and does not control devices.</text>
+</g>
+</svg>
+<figcaption>How the four fit together. Only the Journey is a full Omnia workflow; the other three are doors into the device makers' own apps.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#status">Status</a><a href="#journey">Journey</a><a href="#tiles">Tiles</a><a href="#booking">Booking</a><a href="#decision">Office decision</a><a href="#notify">Notifications</a><a href="#settings">Settings</a><a href="#smarthome">Smart Home</a><a href="#ipcam">IP Camera</a><a href="#vida">VIDA Quantum</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="status">
+<div class="in">
+<h2>Where each one stands</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Feature</th><th>What it does in Omnia</th><th>Backend</th><th>App</th><th>Portal</th></tr></thead>
+<tbody>
+<tr><td><b>My Smart Home Journey</b></td><td>Guidance tiles, installation booking, approval, reschedule, completion</td><td><span class="tag t-ok">Built</span></td><td><span class="tag t-ok">Live data</span></td><td><span class="tag t-ok">Installer screens</span></td></tr>
+<tr><td><b>Smart Home</b></td><td>Menu entry that opens the VIDA by FERMAX app; custom Smart Home links</td><td><span class="tag t-ok">Menu built</span></td><td><span class="tag t-ok">Opens app</span></td><td><span class="tag t-part">Menu tab hidden</span></td></tr>
+<tr><td><b>IP Camera</b></td><td>Menu entry that opens O-KAM Pro; camera sharing between residents of a unit</td><td><span class="tag t-ok">Sharing built</span></td><td><span class="tag t-part">Opens app only</span></td><td><span class="tag t-gap">No setup screen</span></td></tr>
+<tr><td><b>VIDA Quantum</b></td><td>Opens Fermax's VIDA Quantum portal for the home's gateway</td><td><span class="tag t-ok">Sign-in hand-off built</span></td><td><span class="tag t-part">Gateway link is dummy</span></td><td><span class="tag t-ok">Banners</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Device control (switching lights, viewing cameras) happens in the makers' apps, not in Omnia. That is why the earlier "Smart Home dummy data" remark applies only to the VIDA gateway screens.</p>
+</div>
+</section>
+
+<section class="band ice" id="journey">
+<div class="in">
+<h2>My Smart Home Journey</h2>
+<p>The resident's onboarding screen for getting a Fermax smart home gateway installed. What they see depends on how far the home has got.</p>
+<div class="grid">
+<div class="card"><h3>Home stages</h3><ul>
+<li><b>Not started</b>: no request yet. Can book.</li>
+<li><b>Booked</b>: a request is pending or approved. Cannot make a second one.</li>
+<li><b>Completed</b>: gateway fitted. Smart home controls unlocked.</li></ul></div>
+<div class="card"><h3>Resident screens (app)</h3><ul>
+<li>My Smart Home Journey: banner and tiles</li>
+<li>Gateway installation, Book appointment, Review appointment</li>
+<li>Appointment status: pending, confirmed time, office's note</li>
+<li>Learning pages and links (web view or another app)</li></ul></div>
+<div class="card"><h3>Installer portal → Smart Home</h3><ul>
+<li><b>Devices</b>: the tiles and content</li>
+<li><b>My Smart Home Journey</b> and <b>Condo Device Setup</b>: which tiles each condo shows, and their order</li>
+<li><b>Installation Requests</b>: list and calendar; approve, reject, book on behalf</li>
+<li><b>Smart Home Holiday</b>: days with no installations</li>
+<li>Vida and Menu banner uploads</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="tiles">
+<div class="in">
+<h2>Which tiles a household sees</h2>
+<p>Each tile has a kind. The condo decides the order; the same tile can be first in one estate and third in another. A tile reaches a condo by being linked to it or marked "all condos".</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tile kind</th><th>Not started</th><th>Booked</th><th>Completed</th><th>No "manage appointment" right</th></tr></thead>
+<tbody>
+<tr><td><b>Content</b> (ordinary page or link)</td><td>Shown</td><td>Shown</td><td>Shown</td><td>Shown</td></tr>
+<tr><td><b>Already installed</b> guidance</td><td>Shown</td><td>Shown</td><td>Shown</td><td>Shown</td></tr>
+<tr><td><b>Booking</b></td><td>Opens a new booking</td><td>Opens the pending request's status</td><td>Hidden</td><td>Hidden</td></tr>
+<tr><td><b>Device setup</b></td><td>Shown</td><td>Shown</td><td>Shown</td><td>Shown</td></tr>
+<tr><td><b>Report an issue</b></td><td>Hidden (no gateway yet)</td><td>Shown</td><td>Hidden, as in iPlus</td><td>Hidden</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">iPlus hid the booking tile once a request existed, leaving some households with an empty screen; Omnia keeps it and shows the status instead. Hiding "Report an issue" on a completed home copies iPlus, where it looks like an oversight. Worth raising.</p>
+</div>
+</section>
+
+<section class="band ice" id="booking">
+<div class="in">
+<h2>Booking an installation</h2>
+<ol class="steps">
+<li><div><b>Pick a date</b>Only dates inside the booking window are offered: from "advance booking from" days ahead to "advance booking to" days ahead. Holidays are closed. Same-day booking can be turned off with its own message.</div></li>
+<li><div><b>Offer times</b>The resident offers up to the condo's limit of alternative times (1–10, default set per condo), all on that one date. They are alternatives, not separate appointments. A full date can offer "see more times".</div></li>
+<li><div><b>Accept terms and submit</b>The booking instructions and terms are shown. Capacity is checked under a lock, so two residents cannot take the last place at once.</div></li>
+<li><div><b>Wait for the office</b>The request is Pending. The installer is told "Smart home installation requested"; the resident gets "Installation request submitted".</div></li>
+<li><div><b>Reschedule or cancel</b>A reschedule cancels the old request and creates a new one with a new code, linked to the old. It is refused inside the reschedule cutoff (0–90 days), measured from the <b>earliest</b> still-live time of the request. Cancelling before approval withdraws every alternative; after approval it cancels only the confirmed appointment.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="decision">
+<div class="in">
+<h2>The office's decision</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Action</th><th>What happens</th><th>Home stage</th></tr></thead>
+<tbody>
+<tr><td><b>Approve</b> one time</td><td>That time is confirmed; the other alternatives are rejected automatically. A job is raised in the Fermax CRM (installation, request type 4) for condos on the CRM.</td><td>Booked</td></tr>
+<tr><td><b>Reject</b> one time</td><td>Only that time. The home is reset only when no alternative is still pending.</td><td>Not started once nothing is pending</td></tr>
+<tr><td><b>Cancel</b></td><td>Before approval: whole request. After: the confirmed appointment only.</td><td>Not started</td></tr>
+<tr><td><b>Complete</b></td><td>Gateway fitted. The only action that unlocks the controls. Can also be set by the CRM callback.</td><td>Completed</td></tr>
+<tr><td><b>Mark as gateway setup</b></td><td>For a gateway fitted at handover with no appointment.</td><td>Completed</td></tr>
+<tr><td><b>Book on behalf</b></td><td>The office books for a unit.</td><td>Booked</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Fermax CRM</h3><ul>
+<li>On approval, a CRM job is raised, as in iPlus.</li>
+<li>On a reschedule, the old CRM ticket is set In Progress then Closed.</li>
+<li>Nothing is sent to the CRM on cancel or completion (same as iPlus).</li></ul></div>
+<div class="card"><h3>CRM status callback</h3><ul>
+<li>Signature checked before the message is read.</li>
+<li>Repeated callbacks are applied once.</li>
+<li>Status mapping is provisional until Fermax sends its list; an unknown status is ignored, so a home is never unlocked by a word the system has not seen.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="notify">
+<div class="in">
+<h2>Who is told</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>When</th><th>Push title</th><th>Who</th></tr></thead>
+<tbody>
+<tr><td>Resident submits a request</td><td>Smart home installation requested</td><td>The office (managers)</td></tr>
+<tr><td>Resident submits a request</td><td>Installation request submitted</td><td>The resident</td></tr>
+<tr><td>Office approves a time</td><td>Installation appointment confirmed</td><td>The resident</td></tr>
+<tr><td>Office rejects</td><td>Installation request declined</td><td>The resident</td></tr>
+<tr><td>Request cancelled</td><td>Installation request cancelled</td><td>The resident</td></tr>
+<tr><td>Completed or marked as gateway setup</td><td>Your smart home is ready</td><td>The booker and everyone in the home</td></tr>
+<tr><td>Days before the visit (daily job)</td><td>Installation visit coming up</td><td>The resident, in the condo's own words</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="settings">
+<div class="in">
+<h2>Journey settings (per condo)</h2>
+<div class="grid">
+<div class="card"><h3>Booking window</h3><ul>
+<li>Times per request: 1–10</li>
+<li>Advance booking from: 0–365 days</li>
+<li>Advance booking to: 0–3650 days, or no limit</li>
+<li>Same-day booking off, with message</li>
+<li>"See more times" prompt on a full date</li></ul></div>
+<div class="card"><h3>Changes and reminders</h3><ul>
+<li>Reschedule cutoff: 0–90 days (0 = any time), with message</li>
+<li>Reminder on or off, 1–30 days before, with message</li></ul></div>
+<div class="card"><h3>Text and contacts</h3><ul>
+<li>Gateway screen note</li><li>Booking instructions</li><li>Terms and conditions (rich text)</li><li>Project manager email</li></ul></div>
+<div class="card"><h3>Slots and holidays</h3><ul>
+<li>Weekly installation slots: weekday, time range, date range, capacity; for one condo or all of the installer's condos</li>
+<li>Holidays close whole days</li>
+<li>Deleting a slot stops new bookings; existing ones stay</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="smarthome">
+<div class="in">
+<h2>Smart Home (menu entry)</h2>
+<div class="grid">
+<div class="card"><h3>What the resident sees</h3><ul>
+<li>The dashboard's <b>Smart Home</b> entry opens the <b>VIDA by FERMAX</b> app, or its store page if it is not installed.</li>
+<li><b>Vida Cool</b> opens the Vida Cool app the same way.</li>
+<li>Custom Smart Home links open in the in-app web view, unless the link is the store page of a known app (VIDA, O-KAM Pro), which opens that app.</li>
+<li>Only shown when the condo has the Smart Home module.</li></ul></div>
+<div class="card"><h3>What the office sets</h3><ul>
+<li>Smart Home menu entries: name, icon, link or page, which condos, order; an entry can be marked as a VIDA entry.</li>
+<li>Vida and Menu banners: several images per kind.</li></ul></div>
+<div class="card"><h3>Controls are locked until installation</h3><ul>
+<li>Any smart home control feature is refused until the home is Completed.</li>
+<li>Omnia has no device controls of its own today; devices are run in the VIDA app. So "Smart Home device control" is not applicable to Omnia testing.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ipcam">
+<div class="in">
+<h2>IP Camera</h2>
+<div class="grid">
+<div class="card"><h3>In the app today</h3><ul>
+<li>The <b>IP Camera</b> entry opens VStarcam's <b>O-KAM Pro</b> app (Android), or its store page if not installed.</li>
+<li>On iOS it opens the App Store page, which shows "Open" when installed; O-KAM Pro has published no link scheme yet.</li>
+<li>Shown only when the condo has the IP_CAMERA module.</li>
+<li>Pairing, live view and control all happen in the camera app.</li></ul></div>
+<div class="card"><h3>Built in the backend, not yet used</h3><ul>
+<li><b>Sharing</b>: the camera owner shares with another resident of the same unit by QR; the share can be withdrawn and restored. Same rules for VStarcam and Bosma.</li>
+<li>Same-unit check uses the owner's current home, so an old QR fails after they move out.</li>
+<li>QR encryption key given to the app only after sign-in.</li>
+<li>Setup guide and troubleshooting text per condo, in English and Chinese, set by the installer.</li></ul></div>
+<div class="card gap"><h3>Missing <span class="tag t-gap">Gap</span></h3><ul>
+<li>The app has no sharing or setup-guide screens calling these.</li>
+<li>The installer portal has no screen to write the setup and troubleshooting text.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="vida">
+<div class="in">
+<h2>VIDA Quantum Integration</h2>
+<div class="grid">
+<div class="card"><h3>App screens</h3><ul>
+<li>VIDA Quantum intro → gateway setup (enter the home's subdomain) → connected → environment.</li>
+<li>Error screen when the gateway cannot be reached.</li>
+<li>The portal opens in the in-app web view at <code>vida-quantum.com</code>; the page asks for the subdomain and gateway login itself.</li></ul></div>
+<div class="card gap"><h3>Dummy today <span class="tag t-part">Stand-in</span></h3><ul>
+<li>Linking the gateway, its online status and signal are answered by an in-app stand-in, not by VIDA.</li>
+<li>A linked gateway is remembered only until the app is closed.</li>
+<li>Everything else on the Journey screens uses live data.</li></ul></div>
+<div class="card"><h3>Sign-in hand-off (backend)</h3><ul>
+<li>For a VIDA menu entry, Omnia can issue a signed token valid for <b>2 minutes</b> and <b>one use</b>, added to the entry's address with condo, unit and language.</li>
+<li>The VIDA portal sends it back to Omnia to learn who the resident is; the key never leaves Omnia.</li>
+<li>The VIDA portal accepting the token is the VIDA team's build. The app does not use the hand-off yet.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Run in SIT with one condo that has the Smart Home, IP_CAMERA and VIDA modules, an installer, and two residents in one unit. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail on the current build.</p>
+</div>
+</section>
+
+<section class="band ice" id="gaps">
+<div class="in">
+<h2>Known gaps and open points</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+const tests=[
+["Journey","SH-01","Tiles for a new home","Resident in a Not started home opens My Smart Home Journey.","Content, guidance, booking and setup tiles in the condo's order; no 'Report an issue'."],
+["Journey","SH-02","No appointment right","Resident without the manage-appointment right opens the journey.","Booking and Report an issue tiles hidden."],
+["Journey","SH-03","Condo order","Change tile order for the condo in the installer portal.","App shows the new order."],
+["Booking","SH-04","Book with alternatives","Book with 3 times on one date; accept terms.","Pending; installer told 'Smart home installation requested'; resident told 'Installation request submitted'."],
+["Booking","SH-05","Booking window","Try a date before 'from' days and after 'to' days.","Not offered."],
+["Booking","SH-06","Holiday and same day","Add a holiday; turn same-day off.","Holiday and today not bookable; same-day message shown."],
+["Booking","SH-07","Second request","With a pending request, open the booking tile.","Shows the pending request's status; a new request is refused."],
+["Booking","SH-08","Last place","Two residents book the last place at once.","Only one succeeds."],
+["Decision","SH-09","Approve one time","Installer approves the 2nd time.","Confirmed; other times rejected; resident told 'Installation appointment confirmed'; CRM job raised."],
+["Decision","SH-10","Reject one of three","Reject the 1st time only.","Others still pending; home not reset."],
+["Decision","SH-11","Complete","Mark the visit complete.","Home Completed; whole household told 'Your smart home is ready'; booking tile hidden."],
+["Decision","SH-12","Gateway at handover","Mark as gateway setup with no appointment.","Home Completed; household told."],
+["Change","SH-13","Reschedule inside cutoff","Cutoff 3 days; reschedule 2 days before the earliest time.","Refused with the cutoff message."],
+["Change","SH-14","Reschedule allowed","Reschedule well before the cutoff.","Old request cancelled; new one with a new code; CRM ticket closed."],
+["Change","SH-15","Cancel after approval","Cancel a confirmed appointment.","Only that appointment is cancelled; home back to Not started."],
+["Reminder","SH-16","Visit reminder","Reminder on, 1 day before; confirmed visit tomorrow.","'Installation visit coming up' with the condo's text, once."],
+["CRM","SH-17","Unknown CRM status","Send a CRM callback with an unknown status.","Ignored; home not unlocked."],
+["Smart Home","SH-18","Smart Home entry","Tap Smart Home with VIDA by FERMAX installed, then uninstalled.","Opens the app; then its store page."],
+["Smart Home","SH-19","Custom link","Add a custom Smart Home link to a normal web page.","Opens in the in-app web view."],
+["IP Camera","SH-20","IP Camera entry","Tap IP Camera on Android and iOS.","Android opens O-KAM Pro or its store page; iOS opens the App Store page."],
+["IP Camera","SH-21","Gap: share a camera","Look for a way to share a camera with another resident of the unit.","Should be in the app. Today only the backend supports it."],
+["VIDA","SH-22","VIDA Quantum flow","Open VIDA Quantum; enter a subdomain; continue.","Connected screen; portal opens in the in-app web view. (Gateway link is a stand-in.)"],
+["VIDA","SH-23","Gateway unreachable","Use a subdomain the stand-in treats as unreachable.","Error screen with a retry."],
+["VIDA","SH-24","Gap: signed-in hand-off","Open a VIDA menu entry.","Should arrive at the VIDA portal already signed in. Today the app opens the portal without the token."]
+];
+const KEY='sh-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ count.textContent=`${tests.filter(t=>ticks[t[1]]).length} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["Journey booking and approval","t-ok","Built","Tiles, booking, approve, reject, cancel, reschedule, complete, reminders and CRM job are built with live data."],
+["Hidden installer tabs","t-part","Hidden","Service Appointment Slot, Smart Home menu, Smart Home Gateway and Unit List tabs are hidden in the installer portal for now. Confirm how slots are maintained without the slot tab."],
+["CRM status list","t-part","Waiting on Fermax","The CRM callback's status mapping is provisional until Fermax sends its status list."],
+["Report an issue after completion","t-part","Copies iPlus","Hidden on a completed home, as iPlus does; it looks like an oversight. Decide whether to show it."],
+["VIDA gateway link","t-gap","Stand-in","Linking the gateway, online status and signal are dummy in the app."],
+["VIDA signed-in hand-off","t-gap","Not wired","Backend issues a 2-minute one-use token; the app does not use it and the VIDA portal must accept it (VIDA team)."],
+["IP Camera sharing and setup guide","t-gap","Backend only","Sharing between residents and the per-condo setup text exist in the backend; no app screens and no installer screen."],
+["IP Camera on iOS","t-part","Store page","Opens the App Store page until VStarcam gives a link scheme."],
+["Device control","t-part","Not applicable","Devices are controlled in the makers' apps; Omnia has no device controls."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
