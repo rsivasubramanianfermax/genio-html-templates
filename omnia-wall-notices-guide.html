@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall and Notices module guide</title>
+<meta name="claude:search" content="A guide to the Omnia (Genio360) Wall / Notices module: posts, happenings, classifieds, events with RSVP, polls with polling rights, lost and found, Neighbourhood Chat (community forum) with Ask the Expert, announcements and meeting documents; audience targeting, scheduling, pinning, expiry, push and email, moderation and block lists, read analytics, installer wall posts, settings, a test checklist and known gaps against iPlus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Wall and Notices: what it is, how it flows, how to test it</h1>
+<p class="lede">The Wall is the estate's notice board. The management office publishes notices, happenings, events and polls; residents talk in Neighbourhood Chat, sell things in Classifieds and report Lost &amp; Found. Posts can be aimed at a block, a unit, a tenancy or named people, scheduled, pinned, pushed and emailed. This guide covers the module on the <code>develop</code> branch as checked on 28 December 2026.</p>
+
+<figure>
+<svg viewBox="0 0 980 320" role="img" aria-label="Management writes a post that is published at once or at its scheduled time. A resident's classified, lost and found, public event or forum thread goes to the approval queue unless the condo auto-approves it. When a post goes live it is announced by push and email to its audience. Readers view, like, comment, reply to events and vote in polls; the office sees readership analytics. A post leaves the feed when it expires or is removed.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+</defs>
+<g font-family="Public Sans, sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="20" width="180" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="100" y="43" text-anchor="middle" font-weight="600">Office writes</text>
+<text x="100" y="61" text-anchor="middle">PM portal · Notices</text>
+<rect x="10" y="110" width="180" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="100" y="133" text-anchor="middle" font-weight="600">Resident writes</text>
+<text x="100" y="151" text-anchor="middle">chat · classified · L&amp;F · event</text>
+<rect x="10" y="200" width="180" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="100" y="223" text-anchor="middle" font-weight="600">Installer campaign</text>
+<text x="100" y="241" text-anchor="middle">one post per condo</text>
+<rect x="250" y="110" width="150" height="54" rx="10" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="325" y="133" text-anchor="middle" font-weight="600">Pending</text>
+<text x="325" y="151" text-anchor="middle" font-size="12">unless auto-approved</text>
+<line x1="190" y1="137" x2="246" y2="137" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="460" y="40" width="150" height="44" rx="22" fill="currentColor"/>
+<text x="535" y="67" text-anchor="middle" font-weight="600" fill="var(--bg)">Published</text>
+<line x1="190" y1="47" x2="456" y2="60" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="400" y1="130" x2="470" y2="86" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="440" y="122" font-size="12">approve</text>
+<path d="M190 227 H 430 V 70 H 456" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="535" y="30" text-anchor="middle" font-size="12">now, or at its scheduled time</text>
+<rect x="670" y="20" width="150" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="745" y="42" text-anchor="middle" font-weight="600">Announced</text>
+<text x="745" y="60" text-anchor="middle" font-size="12">push · email · once</text>
+<line x1="610" y1="56" x2="666" y2="48" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="670" y="110" width="150" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="745" y="132" text-anchor="middle" font-weight="600">Readers</text>
+<text x="745" y="150" text-anchor="middle" font-size="12">view · like · comment</text>
+<line x1="610" y1="70" x2="666" y2="125" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="850" y="110" width="120" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="910" y="132" text-anchor="middle" font-weight="600">Analytics</text>
+<text x="910" y="150" text-anchor="middle" font-size="12">views · reach %</text>
+<line x1="820" y1="135" x2="846" y2="135" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M535 84 V 230 H 610" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arp)"/>
+<rect x="614" y="210" width="250" height="40" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="739" y="235" text-anchor="middle" fill="#c0392b" font-weight="600">Gone: expired or removed</text>
+<text x="20" y="300" font-size="12">Visibility follows the clock (publish and expiry times); the announcement is sent by a sweep that runs every minute.</text>
+</g>
+</svg>
+<figcaption>Wall flow. Management posts go straight out. A resident's classified, lost-and-found, public event or forum thread waits for approval unless the condo auto-approves that type (forum threads are auto-approved by default).</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#what">What it is</a><a href="#types">Post types</a><a href="#where">Where to find it</a><a href="#flow">Flow</a><a href="#audience">Audience</a><a href="#rules">Rules</a><a href="#chat">Chat &amp; expert</a><a href="#polls">Polls &amp; events</a><a href="#analytics">Analytics</a><a href="#notify">Notifications</a><a href="#settings">Settings</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="what">
+<div class="in">
+<h2>One board, four sides</h2>
+<p>Wall replaces the iPlusLiving Wall / Notice Board. Everything is a <b>wall post</b> of one of ten types; the type decides who may write it, whether it needs approval, and whether it takes likes, comments, replies or votes.</p>
+<div class="grid">
+<div class="card"><h3>Resident · Omnia app</h3><ul>
+<li>Notice screen tabs: Posts, Happenings, Classifieds, Events, Polls, Lost &amp; Found, Neighbourhood Chat, Meeting Docs</li>
+<li>Like, comment, reply to events, vote in polls</li>
+<li>Neighbourhood Chat: start a thread, ask the expert, "All / My Chats"</li>
+<li>Home page shows the latest posts</li></ul></div>
+<div class="card"><h3>Condo office · PM portal</h3><ul>
+<li>Notices: one tab per type, with Create, View, Edit, Delete</li>
+<li>Audience picker, schedule, pin, expiry, push, email</li>
+<li>Analytics per post: views, reach, who viewed</li>
+<li>Resend push; remove comments; see who voted and who replied</li></ul></div>
+<div class="card"><h3>Installer</h3><ul>
+<li>Wall Post: one announcement to several condos</li>
+<li>Neighbourhood Chat: start a chat in several condos</li>
+<li>Chat Block List: bar an email address from the chat</li>
+<li>Edit Condo → Neighbourhood Chat settings (expert, pop-ups)</li></ul></div>
+<div class="card"><h3>Behind the scenes</h3><ul>
+<li>Announcement sweep every minute for scheduled posts</li>
+<li>Read receipts per person for analytics</li>
+<li>Email opt-out list per condo</li>
+<li>Office block list hides a resident's community posts</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="types">
+<div class="in">
+<h2>The ten post types</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>#</th><th>Type</th><th>Who writes it</th><th>Resident post needs approval</th><th>Likes / comments</th><th>Special</th></tr></thead>
+<tbody id="typeBody"></tbody>
+</table>
+</div>
+<p class="small">"Needs approval" applies only to residents. Anything the office or installer writes is published straight away.</p>
+</div>
+</section>
+
+<section class="band" id="where">
+<div class="in">
+<h2>Where to find each screen</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Who</th><th>Path</th><th>What it shows</th></tr></thead>
+<tbody id="whereBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="flow">
+<div class="in">
+<h2>The flow, step by step</h2>
+<ol class="steps">
+<li><div><b>Setup</b>The office sets the wall defaults (public or targeted, likes, comments, push, RSVP) and which resident types are auto-approved. The installer sets the Neighbourhood Chat expert and pop-up texts.</div></li>
+<li><div><b>Write</b>PM portal → Notices → tab → Create. Title, description, cover image or files (or a video link), audience, publish time, expiry, pin, likes and comments on or off, send push.</div></li>
+<li><div><b>Draft or publish</b>Saving as a draft tells nobody. Publishing makes it visible at its publish time; a future time schedules it.</div></li>
+<li><div><b>Approval (residents only)</b>A resident's classified, lost-and-found, public event or forum thread waits as Pending unless auto-approved. For a resident's event, the property managers are told "&lt;name&gt; needs approval for an event".</div></li>
+<li><div><b>Announce</b>When a post goes live, a sweep (every minute) sends the push and email to its audience, once. Addresses on the opt-out list get no email.</div></li>
+<li><div><b>Engage</b>Readers open, like and comment; events take replies (going / not going); polls take votes. Opening a post records a view.</div></li>
+<li><div><b>Follow up</b>The office checks Analytics, resends the push if needed (push only, not email), and removes comments that break the rules.</div></li>
+<li><div><b>End</b>At its expiry time the post leaves every feed by itself. A deleted post is removed for everyone.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="audience">
+<div class="in">
+<h2>Who sees a post</h2>
+<div class="grid">
+<div class="card"><h3>Whole estate</h3><ul>
+<li>The default when nothing is picked, whatever the Public toggle says.</li>
+<li>All resident posts always go to the whole estate (except a private event).</li></ul></div>
+<div class="card"><h3>Targeted (office only)</h3><ul>
+<li>By <b>block</b>, by <b>unit</b>, by <b>tenancy</b> (owner, tenant and so on), or by ticking <b>named people</b>.</li>
+<li>Block, unit and tenancy rules keep matching as people move in; named people are fixed.</li>
+<li>A reader sees a post if it is public or any of their facts match.</li></ul></div>
+<div class="card"><h3>Reach is frozen at publish</h3><ul>
+<li>The number of people a post is for is counted when it is published, one per person (two homes = one reader).</li>
+<li>Changing the audience of a live post counts it again.</li>
+<li>Readers who moved in later can push reach over 100%, so it is capped at 100%.</li></ul></div>
+<div class="card"><h3>Block lists</h3><ul>
+<li><b>Office block</b>: hides a resident's Neighbourhood Chat and Lost &amp; Found posts in that condo. Notices still reach them.</li>
+<li><b>Installer Chat Block List</b>: bars an email address from writing in Neighbourhood Chat in chosen condos, even before they sign up.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="rules">
+<div class="in">
+<h2>Business rules testers should know</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>Rule</th><th>Message shown</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+<h3>Permissions (Manage Role Permissions)</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+<tbody id="permBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="chat">
+<div class="in">
+<h2>Neighbourhood Chat and Ask the Expert</h2>
+<p>Neighbourhood Chat is the Community Forum (type 9). It is the one thing a resident can start from the app.</p>
+<div class="grid">
+<div class="card"><h3>Starting a thread</h3><ul>
+<li>App → Notice → Neighbourhood Chat → + : title, description, attachments.</li>
+<li>Before the form, the condo's main pop-up note is shown, if the installer wrote one.</li>
+<li>"All / My Chats" switches between every thread and the resident's own.</li>
+<li>Auto-approved by default; the condo can turn that off.</li></ul></div>
+<div class="card"><h3>Ask the Expert</h3><ul>
+<li>A resident with the "ask expert" permission can mark a thread as a question for the expert; the expert pop-up is shown first.</li>
+<li>The expert gets an email: <code>Question for the expert: &lt;title&gt;</code>.</li>
+<li>The expert answers by commenting while signed in with the expert email address; that comment is marked as the expert's answer automatically.</li>
+<li>Residents can no longer mark their own reply as the expert's (they could in iPlus).</li></ul></div>
+<div class="card"><h3>Settings (Installer → Edit Condo → Neighbourhood Chat)</h3><ul>
+<li>Recipient email for forum mail</li>
+<li>Expert email</li>
+<li>Main pop-up and expert pop-up texts</li>
+<li>A condo with nothing set simply has no expert and no pop-ups.</li></ul></div>
+<div class="card"><h3>Moderation</h3><ul>
+<li>The office can remove any comment; the commenter is told "Your comment was removed".</li>
+<li>Only the writer can edit their own comment; edits are marked.</li>
+<li>Removed comments are kept as a record of the moderation.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="polls">
+<div class="in">
+<h2>Polls and events</h2>
+<div class="grid">
+<div class="card"><h3>Polls</h3><ul>
+<li>Start time (or immediate), close time, one or multiple answers, result date or immediate results.</li>
+<li>Can be edited only before it starts; after that it can only be closed or reopened (with a new close time).</li>
+<li>One vote per person.</li>
+<li><b>Polling rights</b>: a unit can have a vote quota shared by everyone living there; the first vote from a unit is always allowed.</li>
+<li>Results appear when the poll allows; only the office sees who voted for what.</li></ul></div>
+<div class="card"><h3>Events</h3><ul>
+<li>The only type that takes replies (RSVP).</li>
+<li>No likes on events.</li>
+<li>Residents can create events if their role has the event permission. A <b>private</b> event goes to named neighbours straight away; a <b>public</b> one needs approval unless auto-approved.</li>
+<li>Replies close once the event has ended.</li>
+<li>The office sees who replied, with their unit.</li></ul></div>
+<div class="card"><h3>Scheduling, pin and expiry</h3><ul>
+<li>A future publish time schedules the post; the push goes out at that time.</li>
+<li>Expiry must be after publish; an expired post leaves every feed.</li>
+<li>A pin keeps the post on top until the pin ends, and never past expiry.</li>
+<li>A scheduled or expired post cannot have its push resent.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="analytics">
+<div class="in">
+<h2>Analytics (PM portal → post → Analytics)</h2>
+<div class="grid">
+<div class="card"><h3>What is counted</h3><ul>
+<li><b>Viewers</b>: people who opened it (residents only; the office's own views are not counted).</li>
+<li><b>Views</b>: total opens, including repeat opens.</li>
+<li><b>Reach %</b>: viewers ÷ audience counted at publish, capped at 100%.</li>
+<li><b>Likes</b>: a count, including likes from management.</li></ul></div>
+<div class="card"><h3>Lists</h3><ul>
+<li>Users Who Viewed: name and unit, most recent first.</li>
+<li>Events: who replied and what they answered.</li>
+<li>Polls: participants and their choices.</li></ul></div>
+<div class="card gap"><h3>Missing <span class="tag t-gap">Gap</span></h3><ul>
+<li>There is a Likes count but no "Users Who Liked" list on the analytics page.</li>
+<li>Residents can see the likers from the card in the app.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="notify">
+<div class="in">
+<h2>Who is told, and how</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Event</th><th>Message</th><th>Who gets it</th></tr></thead>
+<tbody id="notifyBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="settings">
+<div class="in">
+<h2>Settings</h2>
+<div class="grid">
+<div class="card"><h3>Wall defaults (PM)</h3><ul>
+<li>Public by default</li><li>Allow likes, allow comments</li><li>Send push</li><li>Allow RSVP on events</li>
+<li>These pre-fill the form; the writer can change them per post.</li></ul></div>
+<div class="card"><h3>Auto-approve resident posts (PM)</h3><ul>
+<li>Classified: off by default</li><li>Lost &amp; Found: off by default</li>
+<li>Neighbourhood Chat: <b>on</b> by default</li><li>Public event: off by default</li>
+<li>Unlike the defaults, these are enforced.</li></ul></div>
+<div class="card"><h3>Neighbourhood Chat (Installer)</h3><ul>
+<li>Edit Condo → Neighbourhood Chat</li><li>Recipient email, expert email</li><li>Main and expert pop-ups</li></ul></div>
+<div class="card"><h3>Labels and lists</h3><ul>
+<li>The Lost &amp; Found tab name can be relabelled per condo.</li>
+<li>Email opt-out list per condo: stops email only, the posts stay in the app.</li>
+<li>Installer Chat Block List: by email, across chosen condos.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Run these in SIT with one condo that has two blocks, residents in both (owner and tenant), one property manager and an installer. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail on the current build.</p>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="in">
+<h2>Known gaps and open points</h2>
+<p>From QA rounds and code checks up to 28 December 2026.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+fill('typeBody',[
+["1","Post","Office; residents allowed by the system","No","Yes / Yes","Cover image or files; star one image"],
+["2","Happening","Office only","—","Yes / Yes","Estate news and activities"],
+["3","Classified","Office and residents","Yes, unless auto-approved","Yes / Yes","Buy and sell"],
+["4","Event","Office; residents with the event permission","Public: yes; private: no","No likes / Yes","Replies (RSVP), invitees"],
+["5","Notice","Office only","—","Per post","Management's formal notices"],
+["6","Poll","Office only","—","—","Votes, polling rights, results date"],
+["7","Announcement","Office and installer","—","Per post","Installer Wall Post campaigns"],
+["8","Lost & Found","Office and residents","Yes, unless auto-approved","Yes / Yes","Tab name can be relabelled"],
+["9","Neighbourhood Chat","Office, installer and residents","Only if auto-approve is off","Yes / Yes","Ask the Expert, block lists"],
+["10","Meeting Doc","Office only","—","—","Meeting documents tab in the app"]
+],t=>`<tr><td>${esc(t[0])}</td><td><b>${esc(t[1])}</b></td><td>${esc(t[2])}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td><td>${esc(t[5])}</td></tr>`);
+
+fill('whereBody',[
+["Resident","App → Notice (menu or home page 'View all')","Tabs per type; open, like, comment, reply, vote"],
+["Resident","App → Notice → Neighbourhood Chat → +","Start or edit a thread; ask the expert"],
+["Resident","App → Home","Latest posts (same data as the Notice screen)"],
+["PM","Portal → Notices","Posts, Happenings, Classifieds, Event, Polls, Neighbourhood Chat, Lost & Found tabs"],
+["PM","Portal → Notices → post → Analytics","Views, reach, likes count, users who viewed"],
+["PM","Portal → Notices → Polls → Results","Results and participants"],
+["PM","Portal → Notices → Event → people","Invitees and replies"],
+["Installer","Portal → Wall Post","Announcements to several condos"],
+["Installer","Portal → Neighbourhood Chat","Chats in several condos; Chat Block List"],
+["Installer","Edit Condo → Neighbourhood Chat","Recipient and expert email, pop-ups"]
+],w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`);
+
+fill('rulesBody',[
+["Session","The wall always works inside the condo the user has switched to.","Switch to a condo before using the wall."],
+["Create","Residents can only write Post, Classified, Event, Lost & Found and Neighbourhood Chat.","Residents cannot post this kind of notice."],
+["Create","Residents need the event permission to create events.","You are not allowed to create events."],
+["Create","A file post needs at least one file and no video link; a video post needs its link.","Upload at least one file for this post."],
+["Create","Expiry must be after publish; an event cannot end before it starts.","The post expires before it is published. / The event ends before it starts."],
+["Create","At most one image can be starred as the cover, and only an image.","Star one image at most."],
+["Edit","Only the author or the office can edit or delete; the type cannot change.","A post cannot change type. Delete it and write a new one."],
+["Engage","Likes and comments follow the post's own switches.","Likes are turned off for this post. / Comments are turned off for this post."],
+["Engage","Only events take replies; replies stop when the event is over.","This event is over."],
+["Engage","An expired post cannot be engaged with.","This post has expired."],
+["Comments","Only the writer edits a comment; the writer or the office removes it.","Only the person who wrote a comment can change it."],
+["Chat","A blocked resident cannot write in Neighbourhood Chat.","You are blocked from posting in Neighbourhood Chat."],
+["Chat","Asking the expert needs the permission, and the condo must have an expert set.","You do not have permission to ask the expert."],
+["Poll","One vote per person; a unit cannot exceed its polling rights.","You have already voted. / Your unit has used all of its votes on this poll."],
+["Poll","No votes before start or after close; no edits once started.","This poll has not started yet. / This poll has started, so it can no longer be edited."],
+["Poll","Only the office sees who voted.","Only the management office can see who voted."],
+["Push","Resend works only on a live post that was sent with push.","Cannot send push notifications for an expired post."],
+["Approval","A post already approved or rejected cannot be decided again.","This post has already been published."]
+],r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]?`<code>${esc(r[2])}</code>`:''}</td></tr>`);
+
+fill('permBody',[
+["Notices (wall:post:*)","Open the wall; create, edit and delete posts; types without their own row (notice, announcement, meeting doc)"],
+["Posts / Happenings / Classifieds / Events / Polls / Neighbourhood Chat / Lost & Found rows","Which tabs an office account can work in: create, update and delete own, update and delete others', email"],
+["wall:event:create","A resident may create events"],
+["wall:forum:ask_expert","A resident may ask the expert"]
+],p=>`<tr><td><code>${esc(p[0])}</code></td><td>${esc(p[1])}</td></tr>`);
+
+fill('notifyBody',[
+["Post goes live (now or at its scheduled time)","Push with the post title; email with title and text","Everyone in the audience; email skips opted-out addresses"],
+["Office resends the push","Same push again","The same audience; no email"],
+["Someone comments","Comment push","The author and everyone already in the thread"],
+["Office removes a comment","Your comment was removed","The commenter"],
+["Resident creates a public event needing approval","<name> needs approval for an event","Property managers"],
+["Resident asks the expert","Email: Question for the expert: <title>","The expert email address"],
+["Resident post approved","Announced as a normal post","Its audience"]
+],n=>`<tr><td><b>${esc(n[0])}</b></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td></tr>`);
+
+const tests=[
+["Create","WA-01","Notice to the whole estate","PM: Notices → Posts → Create; no audience; push on; publish.","Every resident sees it and gets a push and email."],
+["Create","WA-02","Targeted by block","Create a notice for Block A only.","Block A residents see it; Block B residents do not."],
+["Create","WA-03","Targeted by tenancy","Create a notice for tenants only.","Tenants see it; owners do not."],
+["Create","WA-04","Named people","Tick two residents by name.","Only those two see it."],
+["Create","WA-05","Scheduled","Publish time 10 minutes ahead.","Not visible until then; the push arrives at that time, once."],
+["Create","WA-06","Expiry","Expiry 5 minutes ahead.","The post leaves every feed after expiry."],
+["Create","WA-07","Pin","Pin a post for one day.","It stays at the top; drops back after the pin ends."],
+["Create","WA-08","Draft","Save as draft.","Nobody is told; nothing on residents' feeds."],
+["Create","WA-09","Bad dates","Set expiry before publish.","Refused."],
+["Engage","WA-10","Like and comment","Resident likes and comments.","Counts update; the author is told of the comment."],
+["Engage","WA-11","Likes off","Turn likes off on a post; try to like.","No like button; the API refuses."],
+["Engage","WA-12","Edit and remove comment","Resident edits own comment; PM removes another.","Edit is marked; the removed commenter gets 'Your comment was removed'."],
+["Event","WA-13","Event replies","PM creates an event with RSVP; residents reply.","Replies listed with name and unit; no like button."],
+["Event","WA-14","Resident private event","Resident with event permission invites two neighbours.","Goes straight to those two."],
+["Event","WA-15","Resident public event","Resident creates a public event.","Pending; PMs get '<name> needs approval for an event'."],
+["Poll","WA-16","Single-answer poll","Create a poll starting now; vote twice.","Second vote refused."],
+["Poll","WA-17","Polling rights","Unit quota 1; two residents of the unit vote.","Second refused: the unit has used its votes."],
+["Poll","WA-18","Edit after start","Try to edit a started poll.","Refused; close and reopen still work."],
+["Poll","WA-19","Results","View Poll Result after the result date.","Shares per answer; participants list for the office only."],
+["Chat","WA-20","Start a thread","Resident: Neighbourhood Chat → +.","Main pop-up shown first; thread appears (auto-approved by default)."],
+["Chat","WA-21","Ask the expert","Resident marks a thread for the expert.","Expert pop-up shown; the expert gets 'Question for the expert: …'."],
+["Chat","WA-22","Expert answers","Sign in with the expert email; comment on the thread.","Comment is marked as the expert's answer."],
+["Chat","WA-23","Chat Block List","Installer blocks a resident's email for the condo; resident tries to post.","Refused: blocked from Neighbourhood Chat."],
+["Approval","WA-24","Classified needs approval","Auto-approve off; resident creates a classified.","Pending; not on anyone's feed."],
+["Analytics","WA-25","Views and reach","Three residents open a notice, one twice.","Viewers 3, views 4, reach = 3 ÷ audience."],
+["Analytics","WA-26","Gap: users who liked","Two residents like the post; open Analytics.","Should list who liked. Today only the count is shown."],
+["Push","WA-27","Resend push","Resend the push on a live post.","Audience gets the push again; no second email."],
+["Email","WA-28","Email opt-out","Add an address to the opt-out list; publish a notice.","No email to that address; the post still shows in the app."],
+["Installer","WA-29","Installer Wall Post","Installer sends a Wall Post to two condos.","Shows in both condos' feeds; one line in the installer's list."],
+["Home","WA-30","Home page posts","Compare the home page notices with Notice → View all.","Same posts, newest first; no placeholder or old test posts."]
+];
+const KEY='wa-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["Core wall: create, target, schedule, pin, expiry, push, email","t-ok","Built","All ten types, audience targeting, scheduling, analytics, polls, events and the chat are in place and read live data."],
+["Users Who Liked in Analytics","t-gap","Missing","Analytics shows a Likes count and Users Who Viewed, but no list of who liked. Bug raised."],
+["Approving resident posts in the portal","t-gap","No screen","The approval service for wall posts exists, but Approvals has no Wall tab. A resident's classified, lost-and-found or public event stays Pending with nowhere to approve it unless the condo turns on auto-approve. Chat threads are auto-approved by default."],
+["Ask the Expert tag in the PM portal","t-gap","Missing","The app marks expert questions; the PM Neighbourhood Chat list has no such tag. Ticket raised."],
+["Resident posting from the app","t-part","Chat only","The app lets residents start Neighbourhood Chat threads only. The system also accepts resident Posts, Classifieds, Lost & Found and Events, but the app has no form for them. Confirm against iPlus."],
+["Home page posts look like dummy data","t-part","Verify","The home page uses the same data as the Notice screen. The odd-looking posts are probably old real or test posts in the condo; check them in the portal."],
+["Email opt-out list screen","t-part","No screen found","The opt-out list works in the system, but no portal screen to manage it was found."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
