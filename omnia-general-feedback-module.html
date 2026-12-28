@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Feedback module guide</title>
+<meta name="claude:search" content="A guide to the Genio360 General Feedback module: what it does, how a feedback ticket moves from New to Closed, who is notified, which settings control it, and a test checklist with steps and expected results. Includes a status flow diagram and the known gaps against the legacy iPlus behaviour. Also called a feature walkthrough, QA test plan or module handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans","Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>General Feedback: what it is, how it flows, how to test it</h1>
+<p class="lede">Residents raise feedback from the Omnia app, the condo office works it as a ticket in the Property Manager portal, and the two sides talk on the ticket until it is closed or rejected. This guide covers the module as built on the <code>develop</code> branch, last merged 11–12 December 2026.</p>
+
+<figure>
+<svg viewBox="0 0 980 330" role="img" aria-label="A feedback starts as New, moves freely between Pending, In Progress and Rescheduled, and ends at Closed or Rejected. Auto-close sends silent tickets to Closed. Escalation reminders are configured but not sent.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+</defs>
+<g font-family=""Public Sans",sans-serif" font-size="13" fill="currentColor">
+<!-- sources -->
+<rect x="10" y="40" width="150" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="85" y="63" text-anchor="middle" font-weight="600">Resident</text>
+<text x="85" y="81" text-anchor="middle">Omnia app</text>
+<rect x="10" y="150" width="150" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="85" y="173" text-anchor="middle" font-weight="600">Condo office</text>
+<text x="85" y="191" text-anchor="middle">PM portal</text>
+<line x1="160" y1="67" x2="228" y2="112" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="160" y1="177" x2="228" y2="132" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="196" y="84" text-anchor="middle" font-size="12">raises</text>
+<text x="196" y="172" text-anchor="middle" font-size="12">raises</text>
+<!-- New -->
+<rect x="232" y="96" width="110" height="54" rx="27" fill="currentColor"/>
+<text x="287" y="128" text-anchor="middle" font-weight="600" fill="var(--bg)">New</text>
+<text x="287" y="172" text-anchor="middle" font-size="12">ticket S00000001</text>
+<!-- working group -->
+<rect x="390" y="20" width="290" height="210" rx="14" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="535" y="44" text-anchor="middle" font-size="12">office works the ticket · any order · note required</text>
+<rect x="420" y="60" width="230" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="535" y="85" text-anchor="middle" font-weight="600">Pending</text>
+<rect x="420" y="112" width="230" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="535" y="137" text-anchor="middle" font-weight="600">In Progress</text>
+<rect x="420" y="164" width="230" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+<text x="535" y="189" text-anchor="middle" font-weight="600">Rescheduled + date/time</text>
+<line x1="342" y1="123" x2="386" y2="123" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<!-- finals -->
+<rect x="760" y="56" width="140" height="54" rx="27" fill="currentColor"/>
+<text x="830" y="88" text-anchor="middle" font-weight="600" fill="var(--bg)">Closed</text>
+<rect x="760" y="140" width="140" height="54" rx="27" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="830" y="172" text-anchor="middle" font-weight="600">Rejected</text>
+<line x1="680" y1="100" x2="756" y2="86" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="680" y1="150" x2="756" y2="164" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="830" y="218" text-anchor="middle" font-size="12">final: no status change,</text>
+<text x="830" y="234" text-anchor="middle" font-size="12">no new messages</text>
+<!-- auto close -->
+<path d="M535 230 V 268 H 950 V 83 H 904" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="700" y="260" text-anchor="middle" font-size="12">auto-close: office replied last, resident silent N days (hourly job)</text>
+<!-- escalation -->
+<path d="M287 150 V 300 H 470" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arp)"/>
+<rect x="474" y="284" width="300" height="34" rx="8" fill="var(--pinkbg)" stroke="#c0392b"/>
+<text x="624" y="306" text-anchor="middle" fill="#c0392b" font-weight="600">Escalation reminders: set, not sent</text>
+</g>
+</svg>
+<figcaption>Status flow. Solid arrows are built and working; the pink path is configured in settings but no job sends it yet.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#what">What it is</a><a href="#flow">Flow</a><a href="#rules">Rules</a><a href="#notify">Notifications</a><a href="#settings">Settings</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="what">
+<div class="in">
+<h2>One ticket, three apps, two sides talking</h2>
+<p>General Feedback replaces the iPlusLiving "Request → General Feedback" module. It is a lightweight ticket: a title, an optional description, a category, photos, an optional staff member, a status and a message thread.</p>
+<div class="grid">
+<div class="card"><h3>Resident · Omnia app</h3><ul>
+<li>Help &amp; Support → General Feedback</li>
+<li>Pick a category, add title, optional description, up to 10 photos</li>
+<li>Pick a staff member, if the role allows it</li>
+<li>Drafts are saved; submits queue while offline</li>
+<li>Chat with the office; delete own feedback</li></ul></div>
+<div class="card"><h3>Condo office · PM portal</h3><ul>
+<li>List with filters, dashboard tab (10 newest)</li>
+<li>Raise feedback on the office's behalf</li>
+<li>Assign staff, change status with a note</li>
+<li>Reply, attach files, delete own messages</li>
+<li>Export CSV (includes 12 legacy iPlus columns)</li></ul></div>
+<div class="card"><h3>Setup · Installer + Data Setup</h3><ul>
+<li>Categories marked "available for General Feedback"</li>
+<li>Staff linked to categories</li>
+<li>Per-condo auto-close and escalation settings</li>
+<li>Role permissions: 9 ticks under General Feedback</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="flow">
+<div class="in">
+<h2>The flow, step by step</h2>
+<ol class="steps">
+<li><div><b>Setup</b>The installer or PM creates feedback categories, links staff to them, and turns on the permissions each role needs.</div></li>
+<li><div><b>Resident raises it</b>The app lists active categories. With the Staff Assignment permission the resident also sees the staff linked to that category. The ticket is saved as <b>New</b> with the next number in the condo (<code>S00000001</code>, <code>S00000002</code>…).</div></li>
+<li><div><b>Everyone is told</b>The resident gets a confirmation email, property managers get a push, and the chosen staff member gets an email and push.</div></li>
+<li><div><b>Office works it</b>The PM opens it, assigns or changes staff, and moves it between Pending, In Progress and Rescheduled. Every status change needs a note; Rescheduled also needs a date and time.</div></li>
+<li><div><b>Both sides talk</b>Messages with text and files go back and forth. Each message notifies the other side and the assigned staff.</div></li>
+<li><div><b>It ends</b>The office sets Closed or Rejected, or the hourly auto-close job closes it when the office replied last and the resident has been silent for the configured days.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="rules">
+<div class="in">
+<h2>Business rules testers should know</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Area</th><th>Rule</th><th>Error shown</th></tr></thead>
+<tbody id="rulesBody"></tbody>
+</table>
+</div>
+<h3>Permissions (Manage Role Permissions → General Feedback)</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tick</th><th>Code</th><th>Allows</th></tr></thead>
+<tbody id="permBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="notify">
+<div class="in">
+<h2>Who is told, and how</h2>
+<p>Push goes to the app; email uses the "New General Feedback" template. The person who made the change is never notified of their own action.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Event</th><th>Resident</th><th>Assigned staff</th><th>Property managers</th></tr></thead>
+<tbody id="notifyBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="settings">
+<div class="in">
+<h2>Settings live in the Installer portal</h2>
+<p>Installer portal → Condo Management → Edit Condo → General Feedback section. Property managers cannot see or change these today.</p>
+<div class="grid">
+<div class="card"><h3>Auto-close <span class="tag t-ok">Working</span></h3><ul>
+<li>On/off</li><li>Days of resident silence, at least 1</li><li>Closing message, up to 5,000 characters. All three are required when on.</li>
+<li>Runs hourly; skips feedback with no messages and feedback raised by the office</li>
+<li>Adds the closing message to the thread and the note "Closed automatically: no reply from the resident."</li></ul></div>
+<div class="card gap"><h3>Escalation <span class="tag t-gap">Saved only</span></h3><ul>
+<li>On/off</li><li>Escalation days, at least 1</li><li>Interval between two reminders, 0 or more</li><li>Email roles (management and staff roles)</li>
+<li>Values save and reload, but no reminder email is sent</li></ul></div>
+<div class="card"><h3>Categories <span class="tag t-ok">Working</span></h3><ul>
+<li>Data Setup → Categories, flagged for General Feedback</li><li>Sorted alphabetically</li><li>The staff picker stays locked until a category is chosen</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Run these in SIT with one condo that has two categories, two staff linked to one category, one resident and one property manager. Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+<p class="small">Tests tagged "Gap" are expected to fail on the current build; they describe the iPlus behaviour the module should match.</p>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="in">
+<h2>Known gaps before sign-off</h2>
+<p>Reported as complete by the vendor; assessed at about 50% against the claim. The core ticket flow is about 95% done; the gaps are in the automation around it.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Status</th><th>What is missing</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+const rules=[
+["Status","Every feedback starts as New and can never be set back to New.","A feedback cannot be moved back to New."],
+["Status","Between Pending, In Progress and Rescheduled any move is allowed.",""],
+["Status","Closed and Rejected are final: no status change, no new message.","This feedback is Closed and its status can no longer change."],
+["Status","A status change by the office needs a note.","Please enter a note for the status change."],
+["Status","Rescheduled needs a preferred date and time.","Please select the preferred date/time."],
+["Ticket no.","S plus 8 digits, numbered per condo after the highest existing number; never reused.",""],
+["Resident form","Description is optional; title and category are required.",""],
+["Resident files","JPG, PNG, HEIC/HEIF; up to 2 MB each; up to 10.","The file is too large. Please upload a file within 2 MB."],
+["Office files","Photos or PDF up to 5 MB each; up to 10.","The file is too large. Please upload a file within 5 MB."],
+["Staff","Only staff linked to the chosen category and active can be assigned.",""],
+["Duplicates","A resend from the app with the same reference returns the first ticket instead of creating a second.",""],
+["Messages","You can delete only your own messages, and only with Delete Messages.",""],
+["Dashboard","The PM dashboard lists up to 10 New tickets.",""]
+];
+document.getElementById('rulesBody').innerHTML=rules.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]?`<code>${esc(r[2])}</code>`:''}</td></tr>`).join('');
+
+const perms=[
+["View","support:feedback:read","List, open, read messages, dashboard"],
+["Create","support:feedback:create","Raise feedback, upload files"],
+["Update","support:feedback:update","Edit title, description, category, files"],
+["Status Update","support:feedback:status","Change status"],
+["Staff Assignment","support:feedback:assign_staff","See and set the Staff field"],
+["Messages","support:feedback:message","Send messages"],
+["Delete Messages","support:feedback:delete_message","Delete own messages"],
+["Delete","support:feedback:delete","Delete a feedback"],
+["Export","support:feedback:export","CSV export"]
+];
+document.getElementById('permBody').innerHTML=perms.map(p=>`<tr><td>${esc(p[0])}</td><td><code>${esc(p[1])}</code></td><td>${esc(p[2])}</td></tr>`).join('');
+
+const notify=[
+["Resident raises feedback","Email confirmation","Email + push, if chosen","Push"],
+["Office raises feedback","","Email + push, if chosen",""],
+["Staff assigned or changed","","Push to the new staff",""],
+["Status changed","Push","Push",""],
+["Office sends a message","Notified","Notified",""],
+["Resident sends a message","","Notified","Notified"],
+["Auto-closed","Push","",""],
+["Escalation days passed","","Nothing sent (gap)","Nothing sent (gap)"]
+];
+document.getElementById('notifyBody').innerHTML=notify.map(n=>`<tr><td><b>${esc(n[0])}</b></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td>${esc(n[3])}</td></tr>`).join('');
+
+const tests=[
+["Setup","GF-01","Category available","Data Setup: create a category flagged for General Feedback; open the app form.","The category appears in the app list, sorted A–Z."],
+["Setup","GF-02","Staff by category","Link staff A to category 1 only. In the app, pick category 1, then category 2.","Staff A is listed for category 1 only; the staff picker is locked until a category is chosen."],
+["Create","GF-03","Resident raises feedback","App: Help & Support → General Feedback → New. Fill title and category, add 2 photos, submit.","Ticket shows as New with the next S-number; it appears in the PM list and dashboard."],
+["Create","GF-04","Description optional","Submit with no description.","Saved; the details screen hides the empty description card."],
+["Create","GF-05","Photo rules","Try a 3 MB JPG, a GIF, and an 11th photo.","Each is refused with a clear message; the ticket is not blocked."],
+["Create","GF-06","Offline submit","Turn on airplane mode, submit, turn it off.","One ticket is created when back online, not two."],
+["Create","GF-07","Draft kept","Start a feedback, leave the screen, come back.","The draft is still filled in."],
+["Create","GF-08","Office raises feedback","PM portal: New feedback with a staff member and a PDF.","Saved as New; staff gets an email and a push."],
+["Create","GF-09","Ticket numbers unique","Two users submit at the same moment in one condo; repeat in a second condo.","Numbers never repeat within a condo, and each condo counts on from its own highest number."],
+["Workflow","GF-10","Status needs a note","PM: change New → In Progress with the note empty, then with a note.","Refused without a note; saved with it; the note is in the history."],
+["Workflow","GF-11","Rescheduled needs a time","Change to Rescheduled without a date, then with one.","Refused, then saved; Rescheduled On shows the date."],
+["Workflow","GF-12","No going back to New","Try to set an In Progress ticket to New.","Not offered, or refused by the API."],
+["Workflow","GF-13","Final statuses","Close a ticket, then try to change status or send a message.","Both are blocked, in the portal and in the app."],
+["Workflow","GF-14","Reassign staff","Change staff from A to B.","B gets a push and is shown as the assigned staff on the ticket."],
+["Messages","GF-15","Two-way chat","Resident sends a message with a photo; PM replies.","Each side sees the other's message and files; counts update."],
+["Messages","GF-16","Delete own message","With Delete Messages, delete your own message; try someone else's.","Own message removed; the other is not deletable."],
+["Notify","GF-17","New feedback alerts","Resident submits with staff A chosen.","Resident gets a confirmation email; PMs get a push; staff A gets an email and a push."],
+["Notify","GF-18","Status change alerts","PM sets In Progress.","Resident and assigned staff get a push; the PM who changed it does not."],
+["Permissions","GF-19","No Staff Assignment","Remove the tick from the resident role; open the form.","The Staff field is hidden; a staffId sent to the API is refused."],
+["Permissions","GF-20","No Status Update","Remove the tick from a PM role; open a ticket.","The status control is hidden or disabled; the API refuses the change."],
+["Permissions","GF-21","No Export","Remove the tick; open the list.","The Export button is hidden; the API refuses export."],
+["Export","GF-22","CSV export","Filter the list, then export.","The CSV matches the filter and includes the 12 legacy iPlus columns."],
+["Auto-close","GF-23","Settings validation","Installer: turn auto-close on with no days or no message.","Save is refused until days ≥ 1 and the message are given."],
+["Auto-close","GF-24","Closes a silent ticket","Days = 1. PM replies; resident stays silent for more than a day (or move the reply date back in SIT).","Next hourly run: Closed, closing message in the thread, auto note in the history, resident pushed."],
+["Auto-close","GF-25","Does not close an active ticket","Resident replied last, or there are no messages at all.","The ticket stays open."],
+["Escalation","GF-26","Settings save","Turn escalation on: days 2, interval 1, pick 2 roles; save and reload.","Values are kept; roles are listed by name."],
+["Escalation","GF-27","Gap: first escalation email","Leave a New ticket untouched past the escalation days.","Selected roles get an escalation email, as in iPlus. Today nothing is sent."],
+["Escalation","GF-28","Gap: repeat reminders","Keep it untouched past days + interval.","A reminder is sent each interval. Today nothing is sent."],
+["Notify","GF-29","Gap: new-feedback role emails","Configure roles to be emailed on new feedback, as in iPlus.","Those roles get an email. Today there is no setting for it."],
+["Notify","GF-30","Gap: resident email wording","Read the resident's confirmation email.","Should thank the resident. Today it reads \"A new feedback has been submitted\", written for staff."],
+["Settings","GF-31","Gap: PM access to settings","Log in as a PM and look for the feedback settings.","Agree whether PMs should have them. Today they are Installer-only."]
+];
+const KEY='gf-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const gap=t[2].startsWith('Gap');const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" id="c-${esc(id)}" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${gap?'<span class="tag t-gap">Gap</span> ':''}${esc(t[2].replace(/^Gap: /,''))}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ const done=tests.filter(t=>ticks[t[1]]).length;
+ count.textContent=`${done} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+const gaps=[
+["Core ticket flow","t-ok","Done, about 95%","Nothing blocking. Passed QA rounds GEN-788 to GEN-848."],
+["Staff notifications","t-part","Mostly done, about 75%","No per-condo list of staff roles to email on new feedback, which iPlus has. PMs get push only, no email."],
+["Auto-responder","t-gap","Not built, about 30%","No configurable acknowledgement. Residents get the staff-worded email. iPlus has an auto-responder only for Construction Progress feedback, so confirm scope."],
+["Escalation reminders","t-gap","Settings only, about 25%","No job reads the settings, so nothing is sent. iPlus runs a cron with separate role lists for the first escalation and for repeat reminders."],
+["PM settings","t-part","In the wrong portal, about 60%","Settings sit in the Installer portal only; confirm whether PMs should manage them."]
+];
+document.getElementById('gapBody').innerHTML=gaps.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
