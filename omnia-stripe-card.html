@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit card payment (Stripe) guide</title>
+<meta name="claude:search" content="A guide to Omnia (Genio360) credit and debit card payments through Stripe: Stripe Connect setup, saving cards, paying wallet top-ups, MCST fees, facility bookings and online forms, card fees, money routing, refunds, disputes, reconciliation, decline messages, a test checklist and gaps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#b6975b;--golddk:#8c6f37;--goldbg:#fffbf2;--bg:#ffffff;--ice:#faf8f4;--ink:#1e293b;--mute:#5b6472;--line:#e6e3dc;--pink:#c0392b;--pinkbg:#fdecea;--ok:#067647}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ice{background:var(--ice)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ice);outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+figure{margin:24px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ice .card{border-color:transparent}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 18px "Public Sans",sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px}
+code{font-size:.9em;background:var(--ice);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ice code{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#ecfdf3;color:var(--ok)}
+.t-gap{background:var(--pinkbg);color:var(--pink)}
+.t-part{background:#fff6e5;color:#8a5a00}
+.gap{border-left:4px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.bar label{font-size:15px}
+select,input[type=search]{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+td.chk{width:56px}
+td.chk input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{opacity:.55}
+.count{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band ice">
+<div class="in">
+<h1>Credit card payment (Stripe): how it works, how to test it</h1>
+<p class="lede">Residents save a credit or debit card in the Omnia app and pay with it for wallet top-ups, the MCST fee, facility bookings and online forms. The card number goes only to Stripe; the money goes to the condo's own Stripe account. This guide covers the build on the <code>develop</code> branch as checked on 28 December 2026.</p>
+
+<figure>
+<svg viewBox="0 0 980 300" role="img" aria-label="The installer connects the condo to Stripe and ticks which flows accept cards. The resident saves a card with Stripe, then pays at checkout. Stripe charges the card and pays the condo; the platform keeps the handling fee. Webhooks and a 15-minute reconciliation keep Omnia's records in line. The office can refund from Stripe Transactions.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Public Sans, sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="20" width="180" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="100" y="43" text-anchor="middle" font-weight="600">1 · Installer</text>
+<text x="100" y="61" text-anchor="middle">connect Stripe, tick flows</text>
+<rect x="240" y="20" width="180" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="330" y="43" text-anchor="middle" font-weight="600">2 · Resident</text>
+<text x="330" y="61" text-anchor="middle">saves card with Stripe</text>
+<rect x="470" y="20" width="180" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="560" y="43" text-anchor="middle" font-weight="600">3 · Checkout</text>
+<text x="560" y="61" text-anchor="middle">amount + card fee</text>
+<rect x="700" y="20" width="180" height="54" rx="10" fill="currentColor"/>
+<text x="790" y="43" text-anchor="middle" font-weight="600" fill="var(--bg)">4 · Stripe charges</text>
+<text x="790" y="61" text-anchor="middle" fill="var(--bg)">succeeded / failed</text>
+<line x1="190" y1="47" x2="236" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="420" y1="47" x2="466" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="650" y1="47" x2="696" y2="47" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="580" y="140" width="200" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="680" y="163" text-anchor="middle" font-weight="600">Condo's Stripe account</text>
+<text x="680" y="181" text-anchor="middle" font-size="12">amount; platform keeps fee</text>
+<line x1="790" y1="74" x2="740" y2="136" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="820" y="140" width="150" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="895" y="163" text-anchor="middle" font-weight="600">Flow applied</text>
+<text x="895" y="181" text-anchor="middle" font-size="12">tokens, fee paid, booking</text>
+<line x1="820" y1="74" x2="880" y2="136" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="240" y="140" width="290" height="54" rx="10" fill="var(--ice)" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="385" y="163" text-anchor="middle" font-weight="600">Webhooks + reconciliation (15 min)</text>
+<text x="385" y="181" text-anchor="middle" font-size="12">keep Omnia in line with Stripe</text>
+<rect x="240" y="230" width="290" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="385" y="257" text-anchor="middle" font-weight="600">Office: Stripe Transactions · Refund</text>
+</g>
+</svg>
+<figcaption>Card payment flow. Card details never pass through Omnia; Omnia keeps only Stripe's ids, the brand and the last four digits.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#where">Where it is used</a><a href="#setup">Setup</a><a href="#cards">Saving cards</a><a href="#pay">Paying</a><a href="#fees">Fees</a><a href="#money">Where the money goes</a><a href="#refunds">Refunds</a><a href="#behind">Behind the scenes</a><a href="#errors">Messages</a><a href="#test">How to test</a><a href="#gaps">Gaps</a>
+</nav>
+
+<section class="band" id="where">
+<div class="in">
+<h2>Where card payment is used</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Flow</th><th>Where the resident pays</th><th>How the card is used</th></tr></thead>
+<tbody>
+<tr><td><b>Wallet token top-up</b></td><td>App → Wallet → Add Tokens → choose payment method</td><td>Charged at once</td></tr>
+<tr><td><b>MCST (maintenance) fee</b></td><td>App → Wallet → dues → Pay</td><td>Charged at once</td></tr>
+<tr><td><b>Facility booking fee</b></td><td>App → Facility → book → review → pay</td><td>Held on the card, then captured when the booking is made</td></tr>
+<tr><td><b>Facility deposit</b></td><td>Same checkout</td><td>Charged only for what the office keeps, as in iPlus since 2024</td></tr>
+<tr><td><b>Online form fee and deposit</b></td><td>App → Online Forms → submit → payment</td><td>Charged at once</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Property managers can also pay with their own saved cards for their own wallet and bookings.</p>
+</div>
+</section>
+
+<section class="band ice" id="setup">
+<div class="in">
+<h2>Setup (Installer portal)</h2>
+<ol class="steps">
+<li><div><b>Turn on the Stripe module</b>The condo needs the Stripe module through its whole chain (HQ → Distributor → Installer → condo). Without it the setup button is not offered.</div></li>
+<li><div><b>Set up Stripe</b>Edit Condo → Payment Settings → <b>Set up Stripe</b>. Omnia creates a Stripe Standard account in the condo's name and opens Stripe's own onboarding: business details, identity, bank account. Two clicks cannot create two accounts.</div></li>
+<li><div><b>Finish onboarding</b>If Stripe still needs something, the card shows <b>Continue setup</b> and the reasons. Payments are refused until Stripe says the account can take charges and pay out. A banner on the PM dashboard also says Stripe needs setting up.</div></li>
+<li><div><b>Start over if needed</b>An installer or HQ can reset a half-finished account that never went live. One that took money cannot be reset.</div></li>
+<li><div><b>Choose flows</b>Payment Methods Assignment: tick "&lt;flow&gt; via Stripe" for each flow that should accept cards. The ticks are greyed out until Stripe is connected; Wallet ticks need the Wallet module.</div></li>
+<li><div><b>Fees and notes</b>"Stripe Handling Fee absorbed by property management" decides who pays the card fee. Credit card payment note and deposit note are shown to residents at checkout.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="cards">
+<div class="in">
+<h2>Saving and managing cards (app)</h2>
+<div class="grid">
+<div class="card"><h3>Add a card</h3><ul>
+<li>App → Wallet → Payment Methods → <b>+ Add New Credit / Debit Card</b>, or from any checkout.</li>
+<li>Card number, expiry, CVC and cardholder name go straight to Stripe's form; 3-D Secure may be asked.</li>
+<li>Saved for later use without asking again ("off-session").</li>
+<li>Shown as brand and last four digits only.</li></ul></div>
+<div class="card"><h3>Default and remove</h3><ul>
+<li>One card is the default; it pays when no card is chosen.</li>
+<li>With no default, the only card is used.</li>
+<li>Remove detaches it at Stripe, so it can never be charged again.</li></ul></div>
+<div class="card"><h3>History</h3><ul>
+<li>App → Wallet → Payment Transactions: the resident's own card and PayNow payments, newest first.</li>
+<li>Cards are read live from Stripe; Omnia keeps no copy.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="pay">
+<div class="in">
+<h2>Paying</h2>
+<div class="grid">
+<div class="card"><h3>Charged at once</h3><ul>
+<li>Wallet, MCST and online forms charge the chosen card straight away.</li>
+<li>The amount always comes from Omnia's own pricing, never from the app.</li>
+<li>If the bank insists on 3-D Secure again, the payment fails with a clear message instead of hanging.</li>
+<li>A double tap cannot charge twice: each payment has its own key.</li></ul></div>
+<div class="card"><h3>Facility booking: hold, then charge</h3><ul>
+<li>The card is <b>held</b> (authorised, not charged) with 3-D Secure while the slot is held.</li>
+<li>When the booking is made, the hold is <b>captured</b> for exactly that amount.</li>
+<li>A retry with the same card reuses the hold; a different card releases the first hold.</li>
+<li>A hold never captured is released by reconciliation, so money is not held for days (iPlus left it for 7).</li></ul></div>
+<div class="card"><h3>When the condo cannot take cards</h3><ul>
+<li>Stripe not set up, onboarding unfinished, account restricted or disconnected: the card option is not offered, or the payment is refused with a plain message before anything is charged.</li>
+<li>A condo with no currency set cannot be charged at all.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fees">
+<div class="in">
+<h2>Card fees</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Case</th><th>Fee the resident pays</th></tr></thead>
+<tbody>
+<tr><td>Card issued in Singapore</td><td>$0.50 + 2.4%, grossed up so the condo receives the full amount</td></tr>
+<tr><td>Card issued outside Singapore</td><td>$0.50 + 3.4%, grossed up</td></tr>
+<tr><td>Card not yet chosen</td><td>Priced as a Singapore card</td></tr>
+<tr><td>Condo absorbs the handling fee</td><td>None</td></tr>
+<tr><td>Facility with its own card rate set</td><td>The facility's rate instead of Stripe's</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Worked example:</b> $100 booking, Singapore card: (100 + 0.50) ÷ (1 − 0.024) = $102.97, so the fee is <b>$2.97</b>. Overseas card: (100 + 0.50) ÷ 0.966 = $104.04, fee <b>$4.04</b>.</p>
+<p class="small">The processing fee is not refunded when a payment is refunded, as the card note tells the resident.</p>
+</div>
+</section>
+
+<section class="band ice" id="money">
+<div class="in">
+<h2>Where the money goes</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Condo's Stripe account</th><th>Charge type</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><b>Standard</b> (what Set up Stripe creates)</td><td>Destination charge</td><td>Charged on the platform, transferred to the condo. The platform keeps the handling fee: taken as an application fee if the condo bears it, or by transferring amount − fee if the resident bears it.</td></tr>
+<tr><td>Any other kind (for example the sandbox test account)</td><td>Direct charge</td><td>Charged on the condo's account with the card copied onto it; the fee is the platform's application fee.</td></tr>
+<tr><td>None</td><td>—</td><td>No Stripe options are offered, so money is never collected on the platform's own account by mistake.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Each payment remembers its charge type, so later checks, cancels and refunds go to the right account. The condo's Stripe dashboard shows what each transfer was for (booking code, unit and so on).</p>
+</div>
+</section>
+
+<section class="band" id="refunds">
+<div class="in">
+<h2>Refunds and disputes</h2>
+<div class="grid">
+<div class="card"><h3>Refund from the portal</h3><ul>
+<li>PM portal → Wallet Management → <b>Stripe Transactions</b> → Refund, full or partial.</li>
+<li>Cannot refund money already applied: a top-up whose tokens were credited, or an MCST fee recorded as paid. Use the wallet refund request or the MCST waiver instead.</li>
+<li>A payment that came in but could not be applied <b>can</b> be refunded.</li></ul></div>
+<div class="card"><h3>How a refund moves</h3><ul>
+<li>Recorded as pending, then Stripe's answer and webhooks finish it.</li>
+<li>For a destination charge, the condo's transfer is reversed first, so the condo bears the refund and the platform keeps its fee.</li>
+<li>If the condo's Stripe balance cannot cover it, the refund fails and can be retried later.</li>
+<li>A failed refund frees its amount to be asked again; duplicates are blocked.</li></ul></div>
+<div class="card"><h3>Facility and online forms</h3><ul>
+<li>Booking cancellations and rejections refund under the condo's cancellation refund policy.</li>
+<li>When the condo absorbs the fee and chose "net", the resident gets back what reached the condo.</li></ul></div>
+<div class="card"><h3>Disputes (chargebacks)</h3><ul>
+<li>Recorded on the payment.</li>
+<li>Property managers are told "Card payment disputed" when it opens and "Card payment dispute closed" when decided.</li>
+<li>The office must answer it in the Stripe dashboard before Stripe's deadline; Stripe takes the amount from the condo meanwhile.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band ice" id="behind">
+<div class="in">
+<h2>Behind the scenes</h2>
+<div class="grid">
+<div class="card"><h3>Webhooks</h3><ul>
+<li>Every Stripe event is checked against Stripe's signature; unverifiable events are refused.</li>
+<li>Each event is applied once; a repeat is skipped.</li>
+<li>A late event never moves a settled payment backwards.</li></ul></div>
+<div class="card"><h3>Reconciliation, every 15 minutes</h3><ul>
+<li>Re-reads payments and refunds left open.</li>
+<li>Closes as failed a payment that never reached Stripe.</li>
+<li>Releases card holds for bookings never made.</li>
+<li>Records Stripe's fee and the condo's net on settled payments.</li>
+<li>Lists card payments Stripe says succeeded that Omnia recorded otherwise, for someone to check.</li></ul></div>
+<div class="card"><h3>Transactions report</h3><ul>
+<li>Stripe Transactions tab: payments with their refunds and every Stripe reference, newest first.</li>
+<li>Export CSV: the whole filtered list, amounts in dollars; fee and net blank until Stripe settles.</li>
+<li>Shows who paid and for which unit.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="errors">
+<div class="in">
+<h2>What the resident is told when a card fails</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Stripe reason</th><th>Message</th></tr></thead>
+<tbody id="errBody"></tbody>
+</table>
+</div>
+<p class="small">The raw Stripe code is kept on the payment for the office and support.</p>
+</div>
+</section>
+
+<section class="band ice" id="test">
+<div class="in">
+<h2>Test checklist</h2>
+<p>Use the Omnia Stripe sandbox and Stripe's test cards (for example 4242 4242 4242 4242 succeeds, 4000 0000 0000 9995 is declined for insufficient funds, 4000 0027 6000 3184 asks for 3-D Secure). Ticks are kept in this browser only.</p>
+<div class="bar">
+<label for="area">Area</label>
+<select id="area"><option value="">All areas</option></select>
+<input type="search" id="q" placeholder="Search tests" aria-label="Search tests">
+<button type="button" class="ghost" id="reset">Clear ticks</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Done</th><th>ID</th><th>Test</th><th>Steps</th><th>Expected result</th></tr></thead>
+<tbody id="testBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="in">
+<h2>Known gaps and open points</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+<tbody id="gapBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fill=(id,rows,fn)=>{document.getElementById(id).innerHTML=rows.map(fn).join('')};
+
+fill('errBody',[
+["insufficient_funds","Your card has insufficient funds. Please use another card."],
+["card_declined / generic_decline / do_not_honor","Your card was declined. Please use another card or contact your bank."],
+["expired_card","Your card has expired. Please update it or use another card."],
+["incorrect_cvc / invalid_cvc","The card’s security code is incorrect."],
+["incorrect_number","The card number is incorrect."],
+["lost_card / stolen_card / pickup_card","This card cannot be used. Please use another card."],
+["card_not_supported","This card does not support this kind of payment. Please use another card."],
+["currency_not_supported","This card cannot pay in this currency. Please use another card."],
+["processing_error","The payment could not be processed. Please try again in a moment."],
+["card_velocity_exceeded","Your card has reached its limit. Please use another card."],
+["rate_limit","Too many payment attempts. Please wait a moment and try again."],
+["no_saved_card","No saved card to charge. Add a card first."]
+],e=>`<tr><td><code>${esc(e[0])}</code></td><td>${esc(e[1])}</td></tr>`);
+
+const tests=[
+["Setup","CC-01","Set up Stripe","Installer: Payment Settings → Set up Stripe; complete onboarding in the sandbox.","Returns to the screen; account shown as connected; flow ticks become available."],
+["Setup","CC-02","Unfinished onboarding","Leave onboarding half done.","'Continue setup' with reasons; card not offered to residents; PM dashboard banner shows."],
+["Setup","CC-03","Reset setup","Installer: reset a half-finished account.","Next Set up Stripe starts a fresh account. Reset refused on an account that took money."],
+["Setup","CC-04","Flow ticks","Untick 'Facility booking via Stripe'.","Card no longer offered at facility checkout."],
+["Cards","CC-05","Add a card","App: Payment Methods → add 4242…","Card listed with brand and last four; first card is default."],
+["Cards","CC-06","3-D Secure card","Add 4000 0027 6000 3184.","3-D Secure challenge shown; card saved after passing."],
+["Cards","CC-07","Default and remove","Add a second card, set it default, remove the first.","Default moves; removed card disappears and cannot be charged."],
+["Pay","CC-08","Wallet top-up","Add Tokens with the saved card.","Charged; tokens credited; payment in Payment Transactions."],
+["Pay","CC-09","MCST fee","Pay a due MCST fee by card.","Charged; fee marked paid."],
+["Pay","CC-10","Declined card","Pay with 4000 0000 0000 9995.","'Your card has insufficient funds…'; nothing applied; can pay again with another card."],
+["Pay","CC-11","Double tap","Tap Pay twice quickly.","Only one charge."],
+["Facility","CC-12","Booking hold and capture","Book a paid facility by card.","Card held during checkout, captured when the booking is made; amount matches."],
+["Facility","CC-13","Abandoned booking","Start a card booking, pass 3-D Secure, then leave.","Hold is released by reconciliation; no charge."],
+["Fees","CC-14","Local card fee","$100 booking, Singapore card, resident bears fee.","Fee $2.97, total $102.97."],
+["Fees","CC-15","Overseas card fee","Same with an overseas test card (e.g. 4000 0003 6000 0006).","Fee $4.04."],
+["Fees","CC-16","Fee absorbed","Turn on 'Stripe Handling Fee absorbed by property management'.","No fee shown; resident pays $100."],
+["Money","CC-17","Money reaches the condo","Check the condo's Stripe dashboard after a payment.","Transfer shows with booking or unit details."],
+["Refund","CC-18","Full refund","PM: Stripe Transactions → Refund a booking payment.","Refunded; row shows refunded; condo's transfer reversed."],
+["Refund","CC-19","Partial refund","Refund part of a payment, then the rest.","Partially refunded, then refunded; cannot exceed the amount."],
+["Refund","CC-20","Applied money not refundable","Try to refund a credited top-up or paid MCST fee.","Refund button refused; use wallet refund request or MCST waiver."],
+["Behind","CC-21","Webhook missed","Pay while webhooks are off; wait 15 minutes.","Reconciliation brings the payment up to date."],
+["Behind","CC-22","Export","Filter Stripe Transactions by date; export CSV.","CSV matches the filter; fee and net filled for settled rows."],
+["Disputes","CC-23","Dispute","Pay with 4000 0000 0000 0259 (dispute test card).","PMs get 'Card payment disputed'; payment shows the dispute."]
+];
+const KEY='cc-test-ticks-v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const areaSel=document.getElementById('area'),q=document.getElementById('q'),body=document.getElementById('testBody'),count=document.getElementById('count');
+[...new Set(tests.map(t=>t[0]))].forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSel.appendChild(o)});
+function draw(){
+ const a=areaSel.value,s=q.value.trim().toLowerCase();
+ const rows=tests.filter(t=>(!a||t[0]===a)&&(!s||t.join(' ').toLowerCase().includes(s)));
+ body.innerHTML=rows.map(t=>{const id=t[1];
+  return `<tr class="${ticks[id]?'done':''}"><td class="chk"><input type="checkbox" data-id="${esc(id)}" ${ticks[id]?'checked':''} aria-label="Done ${esc(id)}"></td><td><b>${esc(id)}</b><br><span class="small">${esc(t[0])}</span></td><td>${esc(t[2])}</td><td>${esc(t[3])}</td><td>${esc(t[4])}</td></tr>`}).join('');
+ count.textContent=`${tests.filter(t=>ticks[t[1]]).length} of ${tests.length} done`;
+}
+body.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();draw()});
+areaSel.addEventListener('change',draw);q.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();draw()});
+draw();
+
+fill('gapBody',[
+["Card payments for all flows","t-ok","Built","Wallet, MCST, facility fee and deposit, and online forms take real Stripe card payments."],
+["Refund of applied wallet or MCST payments","t-part","By design","Not from the Refund button; done through the wallet refund request or MCST waiver. Confirm the office knows."],
+["Live mode","t-part","Verify","Tested in the Omnia sandbox. Each live condo needs its own onboarding and Stripe approval before go-live."],
+["PayLah","t-gap","Not Stripe","PayLah is a separate DBS rail and is still a stub. See the PayNow guide for Stripe's QR payments."]
+],g=>`<tr><td><b>${esc(g[0])}</b></td><td><span class="tag ${g[1]}">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`);
+}
+</script>
+</body>
+</html>
